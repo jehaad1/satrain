@@ -1,0 +1,29 @@
+const EMPTY_SATRAIN_DOC :: JSONObject
+const VERSION :: string
+function colorFor :: (id: string) => string
+function convexSync :: (options: ConvexSyncOptions) => Promise<OtSync>
+function createConvexTransport :: (api: ConvexSyncApi, initialContent?: JSONObject) => OtTransport
+function createRoomProvider :: (o: RoomProviderOptions) => RoomProvider
+function roomSync :: (options: RoomSyncOptions) => RoomSync
+function transportPresence :: (options: TransportPresenceOptions) => PresenceAdapter
+function useRoom :: (options: RoomSyncOptions) => RoomSync
+function yjsCommentStore :: (options: YjsCommentStoreOptions) => YjsCommentStore
+function yjsPresence :: (awareness: Awareness, user: UserRef | undefined) => PresenceAdapter
+function yjsStorePersistence :: (store: KeyValueStore, key: string, options?: YjsStorePersistenceOptions) => (doc: Doc) => YjsPersistence
+function yjsSync :: (options: YjsSyncOptions) => YjsSync
+interface ConvexSyncApi { create, getSnapshot, getSteps, submitSnapshot, submitSteps, watch }
+interface ConvexSyncOptions { api, clientId, initialContent, onSyncError, presence, resilience, retryMs, schema, snapshotEvery, user, wake }
+interface PresenceRecord { avatarUrl, color, focusedBlock, name, selection, typing, updatedAt, userId }
+interface PresenceTransport { leave, publish, watch }
+interface RoomProvider { awareness, connect, destroy, synced }
+interface RoomProviderOptions { BroadcastChannel, WebSocket, awareness, doc, retryMs, room, tabs, url }
+interface RoomSync { doc }
+interface RoomSyncOptions { WebSocket, comments, content, onStoreError, retryMs, room, store, tabs, url, user }
+interface TransportPresenceOptions { clock, heartbeatMs, throttleMs, timers, transport, ttlMs, user }
+interface YProviderLike { awareness, off, on, synced }
+interface YjsCommentStore { destroy, react }
+interface YjsCommentStoreOptions { can, clock, doc, isMine, user }
+interface YjsPersistence { destroy, flush, whenLoaded }
+interface YjsStorePersistenceOptions { compactAfter, onError, onWrite, retryMs }
+interface YjsSync { awareness, kind, presence }
+interface YjsSyncOptions { awareness, deniedMessage, doc, fragment, onError, own, persistence, provider, seed, user, version }

@@ -1,0 +1,20 @@
+/*
+ * An iPhone zooms the page in when something with letters under 16 px takes the keys, and stays zoomed. Under a finger
+ * whatever is written in is that large, and so is the text it stands in for, so nothing jumps when writing starts.
+ * Last of all parts: it goes over the sizes the parts give.
+ */
+@layer satrain.ui {
+  @media (pointer: coarse) {
+    :where(.satrain-root)
+      :where(input, textarea, select):where(
+        :not(.satrain-db__name, .satrain-db-page__title, .satrain-db-page__title *)
+      ),
+    :where(.satrain-root .satrain-db-td),
+    :where(.satrain-root .satrain-db-card__title),
+    :where(.satrain-root .satrain-db-list__title),
+    :where(.satrain-root .satrain-comment-item__body .satrain-prose),
+    :where(.satrain-root .satrain-composer .satrain-prose) {
+      font-size: max(var(--satrain-text-base), 16px);
+    }
+  }
+}

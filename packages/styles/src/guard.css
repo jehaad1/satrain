@@ -1,0 +1,91 @@
+/*
+ * A rule of the page that names an element (`h1 { margin: 32px 0 }`, `button { padding: .6em 1.2em }`, an old reset) is in
+ * no layer, so it beats every layer of ours. These rules are in no layer either: they hand our own elements back to the
+ * layers. They weigh as much as three element names, which is more than such a rule and less than one class, so a class
+ * of the page, and `.satrain-prose h1 { … }`, still win. The sheet without layers has its own form of them (flatten.mjs).
+ * Never on what is editable: in Safari `contenteditable` is itself a style, and `all` would take it away.
+ */
+html
+  body
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ul,
+    ol,
+    li,
+    blockquote,
+    pre,
+    code,
+    a,
+    b,
+    strong,
+    i,
+    em,
+    u,
+    s,
+    del,
+    mark,
+    sub,
+    sup,
+    kbd,
+    table,
+    colgroup,
+    col,
+    thead,
+    tbody,
+    tr,
+    td,
+    th,
+    hr,
+    img,
+    figure,
+    figcaption,
+    video,
+    audio,
+    details,
+    summary,
+    label
+  ):where(.satrain-prose *) {
+  &,
+  &::before,
+  &::after {
+    all: revert-layer;
+  }
+  /*
+   * `a:hover` of the page. A pseudo-class weighs as much as a class, so this would also beat a class of the page while
+   * the pointer is on the element: only links, and only what such a rule paints. Nothing may change its size here.
+   */
+  &:is(a):is(:hover, :focus) {
+    background: revert-layer;
+    color: revert-layer;
+    text-decoration: revert-layer;
+  }
+}
+html
+  body
+  :where(.satrain-root, .satrain-root [class*="satrain-"], .satrain-prose li > label > input):not(
+    html,
+    :where([contenteditable])
+  ) {
+  &,
+  &::before,
+  &::after {
+    all: revert-layer;
+  }
+  &:is(:hover, :focus, :focus-visible, :active) {
+    border-color: revert-layer;
+    outline: revert-layer;
+  }
+}
+/*
+ * On its own, and never behind `[class*=…]`: a browser cannot tell which placeholders such a rule is about, so it would
+ * work out the style of the whole document again at every change of a class above it (80 ms with 5,000 blocks).
+ */
+html body :where(.satrain-root :is(input, textarea))::placeholder {
+  all: revert-layer;
+}

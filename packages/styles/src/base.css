@@ -1,0 +1,95 @@
+@layer satrain.base {
+  :where(.satrain-root) {
+    box-sizing: border-box;
+    corner-shape: squircle;
+    /* In a flex or grid layout the editor takes the room it is given; its toolbar and tables scroll or fold inside it. */
+    min-inline-size: 0;
+    color: var(--satrain-fg);
+    background: var(--satrain-bg);
+    font-family: var(--satrain-font-sans);
+    font-size: var(--satrain-text-base);
+    line-height: var(--satrain-lh-normal);
+    /* What a page sets on its body or around the editor comes down to the text otherwise. */
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: start;
+    text-indent: 0;
+    text-transform: none;
+    text-shadow: none;
+    white-space: normal;
+    cursor: auto;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    color-scheme: light;
+    /* A slim bar in the ink of the page on no ground of its own, the same in every list, table and field. */
+    scrollbar-color: color-mix(in srgb, var(--satrain-fg) 24%, transparent) transparent;
+  }
+  @media screen {
+    :where(.satrain-root[data-satrain-theme~="dark"]) {
+      color-scheme: dark;
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :where(.satrain-root:not([data-satrain-theme])) {
+      color-scheme: dark;
+    }
+  }
+  :where(.satrain-root *, .satrain-root *::before, .satrain-root *::after) {
+    box-sizing: inherit;
+    corner-shape: squircle; /* one kind of corner everywhere; what is a circle or a pill says so itself */
+    scrollbar-width: thin; /* the color is inherited from the root (EC-CSS-09) */
+  }
+  /* Two quick taps on two controls are two taps, not a zoom that swallows the first. It stands here so that every grip,
+     which keeps the finger to itself (`none`), overrules it. */
+  :where(.satrain-root .satrain-btn) {
+    touch-action: manipulation;
+  }
+  /* Two parts on purpose: the sheet without layers gives this rule the weight of the element only (flatten.mjs). */
+  :where(.satrain-root) :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+  }
+  :where(.satrain-root :focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  /* The text itself shows where the focus is with its caret, and the frame around it with its border: a ring around the
+     whole page of text is neither. Every control keeps its ring. */
+  :where(.satrain-root .ProseMirror:focus-visible) {
+    box-shadow: none;
+  }
+  /* The surface behind a framed editor is rounded with it: a square one would show at every corner. */
+  :where(.satrain-root:has(> .satrain-editor:not([data-frame="none"]))) {
+    border-radius: var(--satrain-radius-lg);
+  }
+  :where(.satrain-root .satrain-sr-only) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    /* No negative margin: at the edge of a right-to-left page it made the page one pixel too wide. */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(.satrain-root *, .satrain-root *::before, .satrain-root *::after) {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      /* None at all: any other duration gives a transition of every property to all that never asked for one, and each
+         change of a margin or a place is painted a frame late. */
+      transition-duration: 0s;
+      scroll-behavior: auto;
+    }
+  }
+  @media (forced-colors: active) {
+    :where(.satrain-root :focus-visible) {
+      outline: 2px solid Highlight;
+      box-shadow: none;
+    }
+  }
+}

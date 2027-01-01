@@ -1,0 +1,59 @@
+/* On paper. The dark looks are for screens only (`tokens.css`), so paper is always light. A browser leaves out every fill
+   unless it is asked for, and here fills are signs: a tick, a callout, a marked word, the head of a table. */
+@layer satrain.content {
+  @media print {
+    :where(.satrain-prose) {
+      print-color-adjust: exact;
+      orphans: 2;
+      widows: 2;
+    }
+    /* A heading stays with what it is the heading of. */
+    :where(.satrain-prose :is(h1, h2, h3, h4, h5, h6)) {
+      break-after: avoid;
+    }
+    :where(
+        .satrain-prose
+          :is(
+            .satrain-callout,
+            .satrain-figure,
+            .satrain-math,
+            .satrain-bookmark,
+            img,
+            li[data-checked]
+          )
+      ) {
+      break-inside: avoid;
+    }
+    /* Paper does not scroll sideways. */
+    :where(.satrain-prose pre, .satrain-prose pre code) {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    :where(.satrain-prose .tableWrapper) {
+      overflow: visible;
+      mask-image: none;
+    }
+    /* Columns with a width of their own give way in proportion when they are wider than the page. The limit is a length:
+       Safari takes no percentage for a table. */
+    :where(.satrain-prose, .satrain-prose .tableWrapper) {
+      container-type: inline-size;
+    }
+    :where(.satrain-prose table[style^="width"]) {
+      table-layout: auto;
+      max-inline-size: 100cqi;
+    }
+    /* What only helps to write. */
+    :where(
+        .satrain-prose :is(.is-editor-empty, .is-block-empty, div.satrain-toggle__summary)
+      )::before,
+    :where(.satrain-prose .is-searching)::after {
+      content: none;
+    }
+    :where(.satrain-prose .ProseMirror-selectednode) {
+      outline: 0;
+    }
+    :where(.satrain-presence-marks) {
+      display: none;
+    }
+  }
+}

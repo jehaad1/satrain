@@ -1,0 +1,335 @@
+@layer satrain.ui {
+  /* Toolbar: the name and the tools in one line, the views under them, what is filtered under those ---------------- */
+  :where(.satrain-root .satrain-db-toolbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--satrain-space-3);
+    padding-block-end: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-tabs) {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 2px;
+    min-inline-size: min(8rem, 100%);
+  }
+  :where(.satrain-root .satrain-db-toolbar[data-titled] .satrain-db-tabs) {
+    flex: 1 0 100%;
+    max-inline-size: 100%;
+  }
+  :where(.satrain-root .satrain-db-tabs > .satrain-btn) {
+    flex: none;
+    min-inline-size: var(--satrain-control-sm);
+    block-size: var(--satrain-control-sm);
+    min-block-size: 0;
+    padding: 0;
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-root .satrain-db-tablist) {
+    display: flex;
+    gap: 2px;
+    min-inline-size: 0;
+    padding-block: var(--satrain-space-1);
+    padding-inline-end: var(--satrain-space-3); /* the fade falls on it where every name fits */
+    margin-inline-end: calc(-1 * var(--satrain-space-2));
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+    mask-image: linear-gradient(to right, black calc(100% - var(--satrain-space-3)), transparent);
+  }
+  :where(.satrain-root .satrain-db-tablist:dir(rtl)) {
+    mask-image: linear-gradient(to left, black calc(100% - var(--satrain-space-3)), transparent);
+  }
+  /* The edge that is cut fades, and only while there is more that way (see scroll-edges.css). */
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-root .satrain-db-tablist) {
+      --satrain-fade-size: var(--satrain-space-8);
+      --satrain-fade-to: right;
+      mask-image: linear-gradient(
+        to var(--satrain-fade-to),
+        transparent,
+        black var(--satrain-fade-start),
+        black calc(100% - var(--satrain-fade-end)),
+        transparent
+      );
+      animation: satrain-scroll-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
+    :where(.satrain-root .satrain-db-tablist:dir(rtl)) {
+      --satrain-fade-to: left;
+    }
+  }
+  :where(.satrain-root .satrain-db-tab) {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: var(--satrain-space-2);
+    min-block-size: var(--satrain-control-sm);
+    padding-block: 0;
+    padding-inline: var(--satrain-space-2);
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-tab .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-tab[aria-selected="true"]) {
+    background: var(--satrain-bg-muted);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-db-tab:not([aria-selected="true"]):hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-tab:focus-visible) {
+    outline: 2px solid var(--satrain-accent);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-db-tab-name) {
+    inline-size: 9rem;
+    min-block-size: var(--satrain-control-sm);
+  }
+  :where(.satrain-root .satrain-db-toolbar__tools) {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 2px;
+    min-inline-size: 0;
+    margin-inline-start: auto;
+  }
+  :where(.satrain-root .satrain-db-toolbar__tools > .satrain-btn:not(.satrain-db-new)) {
+    position: relative;
+    flex: none;
+    inline-size: var(--satrain-control-sm);
+    min-inline-size: 0;
+    block-size: var(--satrain-control-sm);
+    min-block-size: 0;
+    padding: 0;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-toolbar__tools .satrain-icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(.satrain-root .satrain-db-toolbar .satrain-btn[data-active]) {
+    color: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-db-new) {
+    flex: none;
+    min-block-size: 0;
+    block-size: var(--satrain-control-sm);
+    margin-inline-start: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-3);
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-new:hover) {
+    background: var(--satrain-accent-hover, var(--satrain-accent));
+  }
+  :where(.satrain-root .satrain-db-toolbar__status) {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--satrain-space-3);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  /* Nothing to say to the eye: the live region stays, without a line of its own. */
+  :where(.satrain-root .satrain-db-toolbar__status[data-quiet]) {
+    position: absolute;
+  }
+  /* An icon until it is used: then a field that grows toward the name. */
+  :where(.satrain-root .satrain-db-search) {
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    inline-size: var(--satrain-control-sm);
+    min-inline-size: var(--satrain-control-sm);
+    block-size: var(--satrain-control-sm);
+    padding-inline: calc((var(--satrain-control-sm) - 1.125rem) / 2);
+    border-radius: var(--satrain-radius-sm);
+    color: var(--satrain-fg-muted);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-search .satrain-icon) {
+    flex: none;
+  }
+  :where(.satrain-root .satrain-db-search:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-search:is(:focus-within, [data-open])) {
+    inline-size: 13rem;
+    background: var(--satrain-bg-muted);
+    cursor: text;
+  }
+  :where(.satrain-root .satrain-db-search__input),
+  :where(.satrain-root .satrain-db-search__input:focus-visible) {
+    flex: 1;
+    min-inline-size: 1px;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+    appearance: none;
+    background: transparent;
+    color: var(--satrain-fg);
+    font: inherit;
+  }
+  :where(.satrain-root .satrain-db-search__input)::placeholder {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-root .satrain-db-search__input)::-webkit-search-cancel-button {
+    display: none;
+  }
+  :where(.satrain-root .satrain-db-search__clear) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-subtle);
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-search__clear .satrain-icon) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+
+  /* What is filtered or sorted right now, in words. */
+  :where(.satrain-root .satrain-db-active) {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--satrain-space-1) var(--satrain-space-3);
+    padding-block-start: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-active__chips) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: var(--satrain-space-1);
+    min-inline-size: 0;
+  }
+  :where(.satrain-root .satrain-db-active__chip) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    max-inline-size: 100%;
+    min-block-size: 1.625rem;
+    padding-block: 0;
+    padding-inline: var(--satrain-space-2);
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: color-mix(in srgb, var(--satrain-accent) 9%, transparent);
+    color: var(--satrain-accent);
+    font: inherit;
+    font-size: var(--satrain-text-xs);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-active__chip:hover) {
+    background: color-mix(in srgb, var(--satrain-accent) 14%, transparent);
+  }
+  :where(.satrain-root .satrain-db-active__chip > button) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-active__chip bdi) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-active__chip .satrain-icon),
+  :where(.satrain-root .satrain-db-active__chip .satrain-db-field-icon) {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    color: inherit;
+  }
+  :where(.satrain-root .satrain-db-active__remove) {
+    opacity: 0.7;
+  }
+  :where(.satrain-root .satrain-db-active__remove:hover) {
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-dirty) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    margin-inline-start: auto;
+  }
+  :where(.satrain-root .satrain-db-dirty .satrain-btn) {
+    min-block-size: 1.625rem;
+    padding-block: 0;
+    font-size: var(--satrain-text-xs);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.satrain-root .satrain-db-search) {
+      transition:
+        inline-size var(--satrain-duration-slow) var(--satrain-ease-out),
+        background-color var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+  }
+  /* Closed, the field is there for the keyboard and a screen reader only. */
+  :where(
+    .satrain-root .satrain-db-search:not(:focus-within, [data-open]) .satrain-db-search__input
+  ) {
+    opacity: 0;
+  }
+  /* Narrow: the name and New in one line, the tools under them, then the views. */
+  @container satrain-db (inline-size < 26rem) {
+    :where(.satrain-db-toolbar[data-titled] .satrain-db-toolbar__tools) {
+      display: contents;
+    }
+    :where(.satrain-db-toolbar[data-titled]) {
+      column-gap: 2px;
+    }
+    :where(.satrain-db-toolbar[data-titled] .satrain-db__title) {
+      flex: 1 1 0;
+      min-inline-size: 0;
+    }
+    /* Ends the first line, however wide New is in the language of the page. */
+    :where(.satrain-db-toolbar[data-titled])::before {
+      flex: 0 0 100%;
+      order: 1;
+      content: "";
+    }
+    :where(.satrain-db-toolbar[data-titled] .satrain-db-search),
+    :where(.satrain-db-toolbar[data-titled] .satrain-btn:not(.satrain-db-new)) {
+      order: 1;
+    }
+    :where(
+        .satrain-db-toolbar[data-titled] > :not(.satrain-db__title, .satrain-db-toolbar__tools)
+      ) {
+      order: 2;
+    }
+    :where(.satrain-db-search:is(:focus-within, [data-open])) {
+      inline-size: 9rem;
+    }
+  }
+}

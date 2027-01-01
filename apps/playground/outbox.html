@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outbox</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body {
+        max-inline-size: 40rem;
+        margin-inline: auto;
+        padding: 3rem 1.25rem;
+        color-scheme: light dark;
+        background: light-dark(#fff, #161719);
+        color: light-dark(#1d1e21, #ecedee);
+        font: 16px/1.5 system-ui, sans-serif;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        font-size: 1.75rem;
+        line-height: 1.25;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        padding-block: 0.625rem;
+        border-block-end: 1px solid light-dark(#e6e7e9, #2c2e31);
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      #queue:empty::before,
+      li span {
+        color: light-dark(#6a6d72, #9a9da2);
+      }
+      #queue:empty::before {
+        content: attr(data-empty);
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">Outbox</h1>
+    <ul id="queue" aria-labelledby="title" data-empty="Everything has been sent."></ul>
+    <script type="module" src="/src/outbox.ts"></script>
+  </body>
+</html>

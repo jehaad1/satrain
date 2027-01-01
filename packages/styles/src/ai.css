@@ -1,0 +1,455 @@
+@layer satrain.content {
+  /* Blocks the AI proposes to change / is editing right now (decorations; never document content). */
+  :where(.satrain-prose [data-flag-ai-pending]) {
+    background: color-mix(in srgb, var(--satrain-accent) 10%, transparent);
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--satrain-accent) 60%, transparent);
+  }
+  :where(.satrain-prose [data-flag-ai-pending]:dir(rtl)) {
+    box-shadow: inset -3px 0 0 color-mix(in srgb, var(--satrain-accent) 60%, transparent);
+  }
+  :where(.satrain-prose [data-flag-ai-active]) {
+    background: color-mix(in srgb, var(--satrain-accent) 14%, transparent);
+    border-radius: var(--satrain-radius-sm);
+  }
+  /* The words a request is about: light goes over them while the answer is written, and what came glows once. */
+  :where(.satrain-prose [data-flag-ai-working]) {
+    border-radius: var(--satrain-radius-sm);
+    background-image: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--satrain-accent) 16%, transparent) 50%,
+      transparent 70%
+    );
+    background-size: 250% 100%;
+    animation: satrain-ai-sweep 1.8s linear infinite;
+  }
+  :where(.satrain-prose [data-flag-ai-fresh]) {
+    border-radius: var(--satrain-radius-sm);
+    animation: satrain-ai-fresh 1.4s var(--satrain-ease-in-out);
+  }
+  @keyframes satrain-ai-sweep {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -60% 0;
+    }
+  }
+  @keyframes satrain-ai-fresh {
+    from {
+      background-color: color-mix(in srgb, var(--satrain-accent) 20%, transparent);
+    }
+  }
+  :where(.satrain-prose [data-flag-highlight]) {
+    background: color-mix(in srgb, var(--satrain-sign) 18%, transparent);
+  }
+}
+
+@layer satrain.ui {
+  /* One surface for the question, the answer and the agent. It has no room of its own: its parts reach its edges. */
+  :where(.satrain-popover:has(> .satrain-ai)) {
+    padding: 0;
+    min-inline-size: 0;
+    border-radius: var(--satrain-radius-xl);
+    box-shadow: var(--satrain-shadow-lg);
+  }
+  :where(.satrain-root .satrain-ai) {
+    --_pad: var(--satrain-space-2);
+    inline-size: min(27rem, 100vw - var(--satrain-space-4));
+    overflow: clip;
+    border-radius: inherit;
+  }
+  :where(.satrain-root .satrain-ai[data-eased]) {
+    transition: block-size var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai__in) {
+    display: flex;
+    flex-direction: column;
+    padding: var(--_pad);
+  }
+
+  /* The field: no frame in the frame. One line that grows with the words; the round button at its end. */
+  :where(.satrain-root .satrain-ai-field) {
+    --_line: var(--satrain-control-lg);
+    --_send: calc(var(--_line) - 8px);
+    display: flex;
+    align-items: flex-end;
+    gap: var(--satrain-space-1);
+    min-block-size: var(--_line);
+  }
+  :where(.satrain-root .satrain-ai-field__lead) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: calc(var(--_line) - 4px);
+    block-size: var(--_line);
+    color: var(--satrain-accent);
+  }
+  /* The words again, unseen, in the same cell as the field: the row is as high as they are, in every browser. */
+  :where(.satrain-root .satrain-ai-field__grow) {
+    display: grid;
+    flex: 1;
+    min-inline-size: 0;
+    max-block-size: 9rem;
+    overflow-y: auto;
+  }
+  :where(.satrain-root .satrain-ai-field__grow)::after {
+    content: attr(data-words);
+    visibility: hidden;
+  }
+  :where(.satrain-root .satrain-ai-field__grow)::after,
+  :where(.satrain-root .satrain-ai-field__grow > textarea) {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: calc((var(--_line) - 1lh) / 2) var(--satrain-space-1);
+    border: 0;
+    font: inherit;
+    font-size: var(--satrain-text-base);
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  :where(.satrain-root .satrain-ai-field__grow > textarea) {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: hidden;
+    background: transparent;
+    color: var(--satrain-fg);
+    resize: none;
+  }
+  :where(.satrain-root .satrain-ai-field__grow > textarea:is(:focus, :focus-visible)) {
+    outline: none;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-ai-field__grow > textarea)::placeholder {
+    color: var(--satrain-fg-muted);
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-ai-field__grow)::after,
+    :where(.satrain-root .satrain-ai-field__grow > textarea) {
+      font-size: max(1rem, 16px);
+    }
+  }
+  :where(.satrain-root .satrain-ai-send) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_send);
+    block-size: var(--_send);
+    margin: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+    cursor: pointer;
+    transition:
+      opacity var(--satrain-duration-fast) var(--satrain-ease-out),
+      background-color var(--satrain-duration-base) var(--satrain-ease-out),
+      scale var(--satrain-duration-base) var(--satrain-ease-spring);
+  }
+  :where(.satrain-root .satrain-ai-send:not([data-shown])) {
+    opacity: 0;
+    scale: 0.5;
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-ai-send:active) {
+    scale: 0.92;
+  }
+  :where(.satrain-root .satrain-ai-send:hover) {
+    background: color-mix(in srgb, var(--satrain-accent) 88%, var(--satrain-fg));
+  }
+  :where(.satrain-root .satrain-ai-send[data-stop]) {
+    background: var(--satrain-fg);
+    color: var(--satrain-bg-elevated);
+  }
+  :where(.satrain-root .satrain-ai-send[data-stop] path) {
+    fill: currentColor;
+  }
+  /* The action that waits for a value: back with a press on it. */
+  :where(.satrain-root .satrain-ai-step) {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    block-size: calc(var(--_line) - 8px);
+    padding-inline: var(--satrain-space-1) var(--satrain-space-3);
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-accent-subtle);
+    color: var(--satrain-fg);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+
+  /* The rows under it: the look of a menu, without its box. */
+  :where(.satrain-root .satrain-ai-rows) {
+    margin: var(--_pad) calc(-1 * var(--_pad)) calc(-1 * var(--_pad));
+    padding: var(--satrain-space-1) var(--_pad) var(--_pad);
+    max-block-size: min(26rem, 52vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+    outline: none;
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-rows .satrain-menu-item) {
+    border-radius: calc(var(--satrain-radius-xl) - var(--_pad));
+  }
+  :where(.satrain-root .satrain-ai-none) {
+    margin: 0;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    color: var(--satrain-fg-muted);
+  }
+
+  /* The answer --------------------------------------------------------------------------------------------------- */
+  /* It holds the focus while it is written; the ring is for its buttons. */
+  :where(.satrain-root .satrain-ai-result) {
+    display: flex;
+    flex-direction: column;
+    outline: none;
+  }
+  :where(.satrain-root .satrain-ai-result__head) {
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    min-block-size: var(--satrain-control-md);
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-ai-result__title) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--satrain-fg);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-ai-spark) {
+    display: inline-flex;
+    color: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-ai-spark[data-busy] > svg) {
+    animation: satrain-ai-breathe 1.4s var(--satrain-ease-in-out) infinite alternate;
+  }
+  @keyframes satrain-ai-breathe {
+    from {
+      opacity: 0.45;
+      scale: 0.82;
+    }
+    to {
+      scale: 1.08;
+    }
+  }
+  /* Light goes over the word while it writes. */
+  :where(.satrain-root .satrain-ai-result__status, .satrain-root .satrain-agent__outcome) {
+    font-size: var(--satrain-text-sm);
+  }
+  @supports (background-clip: text) {
+    :where(
+        .satrain-root .satrain-ai-result[data-status="streaming"] .satrain-ai-result__status,
+        .satrain-root .satrain-agent__log > li[data-now]
+      ) {
+      background:
+        linear-gradient(
+          100deg,
+          var(--satrain-fg-muted) 40%,
+          var(--satrain-fg) 50%,
+          var(--satrain-fg-muted) 60%
+        )
+        120% 0 / 250% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: satrain-ai-sweep 1.8s linear infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    :where(
+        .satrain-root .satrain-ai-result[data-status="streaming"] .satrain-ai-result__status,
+        .satrain-root .satrain-agent__log > li[data-now]
+      ) {
+      background: none;
+      color: inherit;
+    }
+  }
+  :where(.satrain-root .satrain-ai-result__error),
+  :where(.satrain-root .satrain-agent__fail) {
+    margin: 0;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    color: var(--satrain-danger);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-ai-result__body) {
+    max-block-size: min(20rem, 40vh);
+    padding: var(--satrain-space-1) var(--satrain-space-2) var(--satrain-space-2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--satrain-radius-md);
+    transition: opacity var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-result__body[data-old]) {
+    opacity: 0.4;
+  }
+  :where(.satrain-root .satrain-ai-answer) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+  }
+  :where(.satrain-root .satrain-ai-block) {
+    animation: satrain-calm-in var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-word) {
+    animation: satrain-ai-word 320ms var(--satrain-ease-out) backwards;
+  }
+  @keyframes satrain-ai-word {
+    from {
+      opacity: 0;
+    }
+  }
+  /* The answer lies on the panel itself: no box in the box, and no taller than its text. */
+  :where(
+    .satrain-root .satrain-ai-block .satrain-prose,
+    .satrain-root .satrain-agent__card .satrain-prose
+  ) {
+    min-block-size: 0;
+    padding-block: 0;
+    font-size: var(--satrain-text-base);
+  }
+  :where(.satrain-root .satrain-ai-block .satrain-prose > *) {
+    margin-block: 0;
+  }
+  :where(
+    .satrain-root .satrain-ai-block .satrain-content,
+    .satrain-root .satrain-agent__card .satrain-content
+  ) {
+    background: transparent;
+  }
+  /* Nothing is there yet: two lines of what is coming. */
+  :where(.satrain-root .satrain-ai-wait) {
+    display: grid;
+    gap: var(--satrain-space-2);
+    padding: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-ai-wait > span) {
+    block-size: 0.625rem;
+    border-radius: var(--satrain-radius-full);
+    background:
+      linear-gradient(
+        100deg,
+        color-mix(in srgb, var(--satrain-fg) 7%, transparent) 35%,
+        color-mix(in srgb, var(--satrain-accent) 26%, transparent) 50%,
+        color-mix(in srgb, var(--satrain-fg) 7%, transparent) 65%
+      )
+      120% 0 / 250% 100%;
+    animation: satrain-ai-sweep 1.8s linear infinite;
+  }
+  :where(.satrain-root .satrain-ai-wait > span:last-child) {
+    inline-size: 62%;
+  }
+  :where(.satrain-root .satrain-ai-result__actions) {
+    /* One row on every screen: what does not fit is in the "more" menu. */
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    padding: var(--satrain-space-1) 0 var(--_pad);
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-result__gap) {
+    flex: 1;
+  }
+  :where(.satrain-root .satrain-ai .satrain-btn:not([data-icon-only])) {
+    padding-inline: var(--satrain-space-3);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  /* The next wish: under a line, reaching the edges of the panel. */
+  :where(.satrain-root .satrain-ai-follow, .satrain-root .satrain-agent .satrain-ai-field) {
+    margin-inline: calc(-1 * var(--_pad));
+    margin-block-end: calc(-1 * var(--_pad));
+    padding: 4px var(--_pad);
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+    background: color-mix(in srgb, var(--satrain-fg) 3%, transparent);
+  }
+  :where(.satrain-root .satrain-ai-chips) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 2px 4px;
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-chip) {
+    min-block-size: calc(var(--satrain-control-sm) - 2px);
+    padding-inline: var(--satrain-space-3);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-bg-elevated);
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      border-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      color var(--satrain-duration-fast) var(--satrain-ease-out),
+      scale var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-chip:hover) {
+    border-color: var(--satrain-border-strong);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-ai-chip:active) {
+    scale: 0.97;
+  }
+
+  :where(.satrain-root .satrain-ai-diff) {
+    margin: 0;
+    line-height: var(--satrain-lh-normal);
+    animation: satrain-calm-in var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-ai-result__body > .satrain-ai-diff) {
+    font-size: var(--satrain-text-base);
+  }
+  :where(.satrain-root .satrain-ai-diff :is(ins, del)) {
+    /* Arabic letters of an old word and a new one do not join. */
+    unicode-bidi: isolate;
+    padding-inline: 2px;
+    border-radius: var(--satrain-radius-xs);
+    box-decoration-break: clone;
+    text-decoration: none;
+  }
+  :where(.satrain-root .satrain-ai-diff ins) {
+    background: color-mix(in srgb, var(--satrain-success) 20%, transparent);
+  }
+  :where(.satrain-root .satrain-ai-diff del) {
+    background: color-mix(in srgb, var(--satrain-danger) 12%, transparent);
+    color: var(--satrain-fg-muted);
+    text-decoration: line-through;
+  }
+
+  :where(.satrain-root .satrain-ai-toggle) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-ai-toggle > input) {
+    accent-color: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-editor > .satrain-ai-toggle) {
+    padding: var(--satrain-space-1) var(--satrain-space-3) var(--satrain-space-2);
+  }
+  /* AI among the other tools: in the color of the accent. */
+  :where(.satrain-root .satrain-btn[data-tool="ai"], .satrain-root .satrain-ai-button) {
+    color: var(--satrain-accent);
+  }
+}

@@ -1,0 +1,135 @@
+@layer satrain.ui {
+  /* Version history ------------------------------------------------------------------------------------------ */
+  :where(.satrain-root .satrain-versions, .satrain-root.satrain-versions) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    min-inline-size: 16rem;
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-versions__start) {
+    display: flex;
+    flex-direction: column;
+    gap: inherit;
+    outline: none;
+  }
+  :where(.satrain-root .satrain-versions__title),
+  :where(.satrain-root .satrain-versions__subtitle) {
+    margin: 0;
+    font-size: var(--satrain-text-base);
+    font-weight: 600;
+  }
+  :where(.satrain-root .satrain-versions__subtitle) {
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-versions__save) {
+    display: flex;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-versions__save .satrain-input) {
+    flex: 1;
+    min-inline-size: 0;
+    border-color: var(--satrain-border);
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-root :is(.satrain-versions__save, .satrain-versions__detail) > .satrain-btn) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-versions__list) {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    max-block-size: 20rem;
+    /* What a row lights up with reaches past its words, which stand under the title. */
+    margin-inline: calc(-1 * var(--satrain-space-3));
+    margin-block: 0;
+    padding: 0;
+    overflow-block: auto;
+    list-style-type: none;
+  }
+  :where(.satrain-root .satrain-versions__item) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    padding-block: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-3);
+    border: 0;
+    border-radius: var(--satrain-radius-md);
+    background: transparent;
+    color: var(--satrain-fg);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-versions__item:is(:hover, [aria-pressed="true"])) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-versions__item:focus-visible) {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--satrain-border-focus);
+  }
+  :where(.satrain-root .satrain-versions__label) {
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-versions__meta > span + span) {
+    margin-inline-start: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-versions__meta),
+  :where(.satrain-root .satrain-versions__empty) {
+    margin: 0;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-versions__error) {
+    margin: 0;
+    color: var(--satrain-danger);
+  }
+  :where(.satrain-root .satrain-versions__detail) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-versions__restore) {
+    align-self: flex-start;
+    padding-inline: var(--satrain-space-3);
+  }
+  :where(.satrain-root .satrain-diff) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    max-block-size: 20rem;
+    margin: 0;
+    padding: 0;
+    overflow-block: auto;
+    list-style-type: none;
+  }
+  :where(.satrain-root .satrain-diff__row) {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+  }
+  :where(.satrain-root .satrain-diff__kind) {
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-root .satrain-diff :is(ins, del)) {
+    /* Arabic letters of an old word and a new one do not join. */
+    unicode-bidi: isolate;
+  }
+  :where(.satrain-root .satrain-diff ins) {
+    border-radius: var(--satrain-radius-xs);
+    background: color-mix(in srgb, var(--satrain-success) 22%, transparent);
+    text-decoration: none;
+  }
+  :where(.satrain-root .satrain-diff del) {
+    background: color-mix(in srgb, var(--satrain-danger) 18%, transparent);
+    text-decoration: line-through;
+  }
+  /* A word that took the place of another: two words, not one. */
+  :where(.satrain-root .satrain-diff :is(del + ins, ins + del)) {
+    margin-inline-start: 0.25em;
+  }
+}

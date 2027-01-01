@@ -1,0 +1,365 @@
+/* Links between notes, #tags and due dates (`features/note-link`, `tag`, `due`): soft accent squircles, never pills. */
+/* A labeled due chip's size, fixed on the chip (registered, so `1em` is resolved there, not inside its hidden words). */
+@property --satrain-due-size {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 16px;
+}
+@layer satrain.content {
+  :where(.satrain-root) {
+    --satrain-ref-bg: color-mix(in srgb, var(--satrain-accent) 12%, transparent);
+    --satrain-ref-bg-hover: color-mix(in srgb, var(--satrain-accent) 20%, transparent);
+    --satrain-ref-fg: color-mix(in srgb, var(--satrain-accent) 70%, var(--satrain-fg));
+  }
+  :where(.satrain-prose .satrain-note-link) {
+    display: inline;
+    padding-block: 0.05em;
+    padding-inline: 0.3em 0.35em;
+    color: var(--satrain-fg);
+    background: var(--satrain-ref-bg);
+    border-radius: var(--satrain-radius-md);
+    text-decoration: none;
+    box-decoration-break: clone;
+    cursor: pointer;
+    transition: background-color var(--satrain-duration-fast) ease;
+  }
+  :where(.satrain-prose .satrain-note-link)::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    margin-inline-end: 0.25em;
+    vertical-align: -0.05em;
+    background: var(--satrain-ref-fg);
+    mask: var(--satrain-icon-file) center / contain no-repeat;
+  }
+  :where(.satrain-prose .satrain-note-link:hover) {
+    background: var(--satrain-ref-bg-hover);
+  }
+  :where(.satrain-prose .satrain-note-link[data-note-id=""]) {
+    color: var(--satrain-fg-muted);
+    text-decoration: line-through;
+  }
+  :where(.satrain-prose .satrain-tag) {
+    padding-inline: 0.15em;
+    color: var(--satrain-ref-fg);
+    background: var(--satrain-ref-bg);
+    border-radius: var(--satrain-radius-sm);
+    box-decoration-break: clone;
+  }
+  /* A soft squircle that never changes the line's height (inline padding only), with a calm press. */
+  :where(.satrain-prose .satrain-due) {
+    padding-inline: 0.3em;
+    color: var(--satrain-ref-fg);
+    background: var(--satrain-ref-bg);
+    border-radius: var(--satrain-radius-sm);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--satrain-duration-fast) var(--satrain-ease-out);
+    box-decoration-break: clone;
+  }
+  :where(.satrain-prose .satrain-due:hover) {
+    background: var(--satrain-ref-bg-hover);
+  }
+  :where(.satrain-prose .satrain-due:active) {
+    background: color-mix(in srgb, var(--satrain-accent) 26%, transparent);
+  }
+  /* A host's label (`due.label`) stands in for the words as typed, which stay in the text but take no room. */
+  :where(.satrain-prose .satrain-due) {
+    --satrain-due-size: 1em;
+  }
+  :where(.satrain-prose .satrain-due__words) {
+    font-size: 0;
+  }
+  :where(.satrain-prose .satrain-due__words[data-label])::before {
+    font-size: var(--satrain-due-size);
+    content: attr(data-label);
+  }
+  :where(.satrain-prose li[data-checked="true"] > div > :not(ul, ol) .satrain-due) {
+    color: var(--satrain-fg-muted);
+    background: transparent;
+  }
+}
+
+@layer satrain.ui {
+  /* The `[[` picker's rows: a drawn page for a note, a plus for "New note". */
+  :where(.satrain-inline-note) {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    background: var(--satrain-fg-muted);
+    mask: var(--satrain-icon-file) center / contain no-repeat;
+  }
+  :where(.satrain-inline-note[data-kind="new"]) {
+    background: var(--satrain-accent);
+    mask-image: var(--satrain-icon-plus);
+  }
+  :where(.satrain-inline-note[data-kind="date"]) {
+    mask-image: var(--satrain-icon-due);
+  }
+  :where(.satrain-inline-note[data-kind="person"]) {
+    mask-image: var(--satrain-icon-person);
+  }
+  /* The `@` menu's due rows: a drawn calendar page in the accent. */
+  :where(.satrain-inline-note[data-kind="due"]) {
+    background: var(--satrain-accent);
+    mask-image: var(--satrain-icon-due);
+  }
+}
+
+@layer satrain.ui {
+  /* The date popover of a due chip: a month, quick picks, a time and Remove. Soft squares, never pills. */
+  :where(.satrain-due-pop) {
+    display: grid;
+    gap: var(--satrain-space-2);
+    inline-size: min(17.5rem, calc(100vw - var(--satrain-space-6)));
+    padding: var(--satrain-space-3);
+  }
+  :where(.satrain-due-pop__head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-due-pop__month) {
+    font-size: var(--satrain-text-sm);
+    font-weight: 600;
+  }
+  :where(
+    .satrain-due-pop__step,
+    .satrain-due-pop__day,
+    .satrain-due-pop__pick,
+    .satrain-due-pop__remove
+  ) {
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-due-pop__step) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    color: var(--satrain-fg-muted);
+  }
+  /* A chevron that points to its side of the line, in either direction. */
+  :where(.satrain-due-pop__step)::before {
+    content: "";
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-block-end: 1.5px solid currentColor;
+  }
+  :where(.satrain-due-pop__step[data-side="start"])::before {
+    border-inline-start: 1.5px solid currentColor;
+    rotate: 45deg;
+    translate: 0.1rem 0;
+  }
+  :where(.satrain-due-pop__step[data-side="end"])::before {
+    border-inline-end: 1.5px solid currentColor;
+    rotate: -45deg;
+    translate: -0.1rem 0;
+  }
+  :where(.satrain-due-pop__step[data-side="start"]:dir(rtl))::before {
+    rotate: -45deg;
+    translate: -0.1rem 0;
+  }
+  :where(.satrain-due-pop__step[data-side="end"]:dir(rtl))::before {
+    rotate: 45deg;
+    translate: 0.1rem 0;
+  }
+  :where(.satrain-due-pop__grid) {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+  :where(.satrain-due-pop__weekday) {
+    padding-block: var(--satrain-space-1);
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    text-align: center;
+  }
+  :where(.satrain-due-pop__day) {
+    aspect-ratio: 1;
+    font-size: var(--satrain-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-due-pop__day[data-outside]) {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-due-pop__day[data-today]) {
+    color: var(--satrain-accent);
+    font-weight: 600;
+  }
+  :where(.satrain-due-pop__step, .satrain-due-pop__day, .satrain-due-pop__remove):hover {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-due-pop__day[aria-pressed="true"]) {
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+  }
+  :where(.satrain-due-pop__day[aria-pressed="true"]):hover {
+    background: var(--satrain-accent-hover);
+  }
+  :where(.satrain-due-pop__picks) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-due-pop__pick) {
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    text-align: start;
+    font-size: var(--satrain-text-sm);
+  }
+  /* Words and no box: only the day in the month is filled. Its name, and under it the day in the reader's words. */
+  :where(.satrain-due-pop__picks .satrain-due-pop__pick) {
+    display: grid;
+    gap: 1px;
+    padding-block: var(--satrain-space-1);
+  }
+  :where(.satrain-due-pop__pick-date) {
+    color: var(--satrain-fg-muted);
+    font-weight: 400;
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-due-pop__pick):hover {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-due-pop__time) {
+    display: grid;
+    gap: var(--satrain-space-1);
+    container: satrain-due-time / inline-size;
+  }
+  /* The field keeps the whole row; its reading is a quiet hint inside it, at the end side in either direction. */
+  :where(.satrain-due-pop__time-row) {
+    position: relative;
+    display: grid;
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-due-pop__time-field) {
+    min-inline-size: 0;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-bg);
+    color: var(--satrain-fg);
+    font: inherit;
+    font-size: var(--satrain-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-due-pop__time-field:has(+ .satrain-due-pop__time-read:not(:empty, [data-bad]))) {
+    padding-inline-end: 5.5rem;
+  }
+  :where(.satrain-due-pop__time-field)::placeholder {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-due-pop__time-field[aria-invalid="true"]) {
+    border-color: var(--satrain-red-fg);
+  }
+  :where(.satrain-due-pop__time-read) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--satrain-space-2);
+    display: flex;
+    align-items: center;
+    max-inline-size: 5rem;
+    overflow: hidden;
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  :where(.satrain-due-pop__time-read:empty) {
+    display: none;
+  }
+  :where(.satrain-due-pop__time-read[data-bad]) {
+    position: static;
+    max-inline-size: none;
+    color: var(--satrain-red-fg);
+    white-space: normal;
+  }
+  /* Four quick times share a row; "No time" is a fifth when the row has room for it, else a bar beneath. */
+  :where(.satrain-due-pop__times) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-due-pop__times .satrain-due-pop__pick) {
+    padding-inline: var(--satrain-space-1);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  :where(.satrain-due-pop__pick[data-clear]) {
+    grid-column: 1 / -1;
+    color: var(--satrain-fg-muted);
+  }
+  @container satrain-due-time (inline-size >= 22rem) {
+    :where(.satrain-due-pop__times) {
+      grid-template-columns: repeat(4, 1fr) auto;
+    }
+    :where(.satrain-due-pop__pick[data-clear]) {
+      grid-column: auto;
+      padding-inline: var(--satrain-space-2);
+    }
+  }
+  :where(.satrain-due-pop__pick[aria-pressed="true"]) {
+    background: var(--satrain-accent-subtle);
+    font-weight: 500;
+  }
+  :where(.satrain-due-pop__foot) {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: var(--satrain-space-2);
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-due-pop__remove) {
+    white-space: nowrap;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    color: var(--satrain-red-fg);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-due-pop button, .satrain-due-pop input):focus-visible {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  /* By finger every day, arrow and time is a 44 px target (a day is as wide as a seventh of a 320 px window allows). */
+  @media (pointer: coarse) {
+    :where(.satrain-due-pop) {
+      inline-size: min(20rem, calc(100vw - 2.75rem));
+      padding: 0;
+    }
+    /* As a sheet the month is as wide as the sheet, the same space on both sides. */
+    :where(.satrain-dock .satrain-due-pop) {
+      inline-size: auto;
+    }
+    :where(.satrain-due-pop__step) {
+      inline-size: 44px;
+      block-size: 44px;
+    }
+    :where(.satrain-due-pop__day) {
+      aspect-ratio: auto;
+      min-block-size: 44px;
+    }
+    :where(.satrain-due-pop__grid) {
+      gap: 0;
+    }
+    :where(
+        .satrain-due-pop__pick,
+        .satrain-due-pop__times .satrain-due-pop__pick,
+        .satrain-due-pop__time-field,
+        .satrain-due-pop__remove
+      ) {
+      min-block-size: 44px;
+    }
+    :where(.satrain-due-pop__time-field) {
+      font-size: max(1rem, 16px);
+    }
+  }
+}

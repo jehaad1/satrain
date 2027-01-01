@@ -1,0 +1,52 @@
+import type { AIMessages } from "./index.ts";
+
+/** Arabic messages of the AI panels. */
+export const arMessages: AIMessages = {
+  "ai.more": "المزيد",
+  "ai.askPlaceholder": "اطلب كتابة أي شيء…",
+  "ai.askSelection": "اطلب تعديل النص المحدد…",
+  "ai.askSearch": "ابحث في الإجراءات…",
+  "ai.askRow": "اسأل الذكاء الاصطناعي: «{text}»",
+  "ai.useOption": "استخدم «{text}»",
+  "ai.send": "إرسال",
+  "ai.back": "رجوع",
+  "ai.groupChange": "تعديل النص",
+  "ai.groupWrite": "كتابة",
+  "ai.groupRead": "فهم",
+  "ai.groupMore": "المزيد",
+  "ai.thinking": "جاري التفكير…",
+  "ai.follow": "اطلب تعديلا على الإجابة…",
+  "ai.followShorter": "أقصر",
+  "ai.followLonger": "أطول",
+  "ai.followSimpler": "أبسط",
+  "ai.agentPlaceholder": "ما الذي تريد تغييره في الصفحة؟",
+  "ai.agentNext": "ماذا بعد؟",
+  "ai.agentHello": "يقرأ الصفحة ثم يعرض كل تغيير قبل تنفيذه.",
+  "ai.ideaSummary": "أضف ملخصا في النهاية",
+  "ai.ideaTidy": "رتب العناوين",
+  "ai.ideaSpelling": "صحح الإملاء في كل الصفحة",
+  "ai.tone.professional": "مهنية",
+  "ai.tone.casual": "عفوية",
+  "ai.tone.friendly": "ودية",
+  "ai.tone.confident": "واثقة",
+  "ai.tone.formal": "رسمية",
+  "ai.tone.direct": "مباشرة",
+  "ai.tone.empathetic": "متعاطفة",
+  "ai.copied": "تم النسخ",
+  "ai.errorCut": "انقطعت الإجابة قبل نهايتها.",
+  "ai.log.read": "قراءة الصفحة",
+  "ai.log.search": "البحث عن «{query}»",
+  "ai.log.insert":
+    "{count, plural, one {كتابة كتلة واحدة} two {كتابة كتلتين} few {كتابة # كتل} many {كتابة # كتلة} other {كتابة # كتلة}}",
+  "ai.log.update": "تعديل كتلة",
+  "ai.log.replace": "استبدال «{find}»",
+  "ai.log.delete":
+    "{count, plural, one {حذف كتلة واحدة} two {حذف كتلتين} few {حذف # كتل} many {حذف # كتلة} other {حذف # كتلة}}",
+  "ai.log.move":
+    "{count, plural, one {نقل كتلة واحدة} two {نقل كتلتين} few {نقل # كتل} many {نقل # كتلة} other {نقل # كتلة}}",
+  "ai.log.turn":
+    "{count, plural, one {تغيير نوع كتلة واحدة} two {تغيير نوع كتلتين} few {تغيير نوع # كتل} many {تغيير نوع # كتلة} other {تغيير نوع # كتلة}}",
+  "ai.log.comment": "إضافة تعليق",
+  "ai.log.failed": "{step}: لم ينجح",
+  "ai.log.refused": "{step}: غير مسموح",
+};

@@ -1,0 +1,99 @@
+{
+  "name": "@satrain/react",
+  "version": "0.1.0",
+  "description": "Satrain for React and Next.js: <Editor>, <Content>, hooks and the default UI.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://satrain.jehaad.com",
+  "bugs": {
+    "url": "https://github.com/jehaad1/satrain/issues"
+  },
+  "keywords": [
+    "satrain",
+    "rich-text",
+    "block-editor",
+    "arabic",
+    "rtl",
+    "react",
+    "nextjs",
+    "hooks"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "imports": {
+    "#editor-before": {
+      "edge-light": "./dist/components/editor-before.js",
+      "workerd": "./dist/components/editor-before.js",
+      "worker": "./dist/components/editor-before.js",
+      "node": "./dist/components/editor-before.js",
+      "browser": "./dist/components/editor-before.browser.js",
+      "default": "./dist/components/editor-before.js"
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./lean": {
+      "types": "./dist/lean.d.ts",
+      "import": "./dist/lean.js"
+    },
+    "./profiles": {
+      "types": "./dist/profiles.d.ts",
+      "import": "./dist/profiles.js"
+    },
+    "./ssr": {
+      "types": "./dist/ssr.d.ts",
+      "import": "./dist/ssr.js"
+    },
+    "./plain": {
+      "types": "./dist/plain.d.ts",
+      "import": "./dist/plain.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/satrain.git",
+    "directory": "packages/react"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "1.8.0",
+    "@satrain/core": "0.1.0",
+    "@satrain/database": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

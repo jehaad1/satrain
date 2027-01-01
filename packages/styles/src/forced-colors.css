@@ -1,0 +1,69 @@
+/* High contrast (the system's own few colors). There every background is painted over and every shadow is gone, so
+   whatever this look says with a wash or a fill alone is said again with a system color. */
+@layer satrain.ui {
+  @media (forced-colors: active) {
+    :where(.satrain-prose .satrain-callout) {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::before,
+    :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::after,
+    :where(.satrain-prose .satrain-toggle__chevron, .satrain-prose details > summary)::before,
+    :where(.satrain-prose li[data-checked] > label > input)::after,
+    :where(.satrain-prose li[data-checked] > label > input:checked),
+    :where(
+        .satrain-prose hr,
+        .satrain-swatch-ink,
+        .satrain-drop-indicator,
+        .satrain-table-drop,
+        .satrain-table-guide,
+        .satrain-menu-item[data-highlighted="true"],
+        .satrain-look__cell[aria-selected="true"]
+      ) {
+      forced-color-adjust: none;
+    }
+    :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::before,
+    :where(.satrain-prose .satrain-toggle__chevron, .satrain-prose details > summary)::before,
+    :where(.satrain-prose hr) {
+      background: CanvasText;
+    }
+    :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::after {
+      background: Canvas;
+    }
+    :where(
+        .satrain-prose li[data-checked] > label > input:checked,
+        .satrain-drop-indicator,
+        .satrain-table-drop,
+        .satrain-table-guide
+      ) {
+      background: Highlight;
+      border-color: Highlight;
+    }
+    :where(.satrain-prose li[data-checked] > label > input)::after {
+      background: HighlightText;
+    }
+    :where(
+        .satrain-menu-item[data-highlighted="true"],
+        .satrain-menu-item[data-highlighted="true"] > .satrain-icon,
+        .satrain-menu-item[data-highlighted="true"] kbd,
+        .satrain-look__cell[aria-selected="true"]
+      ) {
+      background: Highlight;
+      color: HighlightText;
+    }
+    :where(.satrain-menu-item[data-highlighted="true"] :is(.satrain-icon, kbd)) {
+      background: transparent;
+    }
+    :where(
+        .satrain-swatch[data-highlighted="true"],
+        .satrain-swatch[aria-checked="true"],
+        .satrain-btn[aria-expanded="true"],
+        .satrain-prose .satrain-block-selected,
+        .satrain-prose .satrain-toggle--covered,
+        .satrain-prose .ProseMirror-selectednode
+      ) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

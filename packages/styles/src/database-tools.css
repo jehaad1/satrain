@@ -1,0 +1,264 @@
+/* Databases: the panels behind the tools (filter, sort, fields, the options of a field). After database-direct.css. */
+@layer satrain.ui {
+  /* What a list ends with: the next line of it, not a button of its own. */
+  :where(.satrain-root .satrain-db-add) {
+    justify-content: flex-start;
+    align-self: flex-start;
+    gap: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-weight: 400;
+  }
+  :where(.satrain-root .satrain-db-add .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-picked) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-picked[data-empty]) {
+    color: var(--satrain-fg-subtle);
+  }
+
+  /* On and off: a switch at the end of its line. */
+  :where(.satrain-root .satrain-db-check-row) {
+    flex-wrap: nowrap;
+    min-block-size: var(--satrain-control-sm);
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-check-row > input) {
+    flex: none;
+    order: 1;
+    inline-size: 1.75rem;
+    block-size: 1rem;
+    margin: 0;
+    margin-inline-start: auto;
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    appearance: none;
+    background: var(--satrain-border-strong);
+    cursor: inherit;
+  }
+  :where(.satrain-root .satrain-db-check-row > input)::before {
+    display: block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    margin: 0.125rem;
+    border-radius: inherit;
+    background: var(--satrain-bg);
+    content: "";
+  }
+  :where(.satrain-root .satrain-db-check-row > input:checked) {
+    background: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-db-check-row > input:checked)::before {
+    translate: 0.75rem 0;
+  }
+  :where(.satrain-root .satrain-db-check-row > input:checked:dir(rtl))::before {
+    translate: -0.75rem 0;
+  }
+  :where(.satrain-root .satrain-db-check-row > input:disabled) {
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.satrain-root .satrain-db-check-row > input),
+    :where(.satrain-root .satrain-db-check-row > input)::before {
+      transition:
+        background-color var(--satrain-duration-fast) var(--satrain-ease-out),
+        translate var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+  }
+
+  /* A value reads from the start, whatever stands before it. */
+  :where(.satrain-root .satrain-db-choice[data-look="field"] > .satrain-db-choice__value) {
+    flex: 1;
+    text-align: start;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-choice > .satrain-db-field-icon) {
+    flex: none;
+    margin-inline-end: var(--satrain-space-1);
+  }
+  /* Beside the editor's own icons a field's icon is as large as they are. */
+  :where(.satrain-root .satrain-menu .satrain-db-field-icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(.satrain-root .satrain-dock .satrain-menu .satrain-db-field-icon) {
+    inline-size: 22px; /* satrain-allow: as dock.css has it */
+    block-size: 22px; /* satrain-allow: as dock.css has it */
+  }
+
+  /* The panels of the tools ----------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-popover:has(> .satrain-db-fields)) {
+    min-inline-size: 0;
+    padding: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-popover .satrain-db-fields) {
+    gap: var(--satrain-space-1);
+    min-inline-size: 0;
+    inline-size: 15rem;
+    padding: 0;
+  }
+  :where(.satrain-root .satrain-db-fields .satrain-db-fieldlist) {
+    position: relative;
+    max-block-size: min(24rem, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.satrain-root .satrain-db-fields__line) {
+    block-size: 2rem;
+    border-radius: var(--satrain-radius-sm);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.satrain-root .satrain-db-fields__line > .satrain-db-check-row) {
+    block-size: 100%;
+    min-block-size: 0;
+    padding-inline: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-fields__line .satrain-icon) {
+    flex: none;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-fields__line bdi) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-check-row[data-off] > bdi) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-fields__line:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-fields__line[data-lifted]) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-db-fields__line[data-lifted] > *) {
+    visibility: hidden;
+  }
+
+  /* One line per condition: what, how, with what. */
+  :where(.satrain-root .satrain-popover .satrain-db-filters) {
+    inline-size: min(33rem, calc(100vw - 3.5rem));
+  }
+  :where(.satrain-root .satrain-popover .satrain-db-sorts) {
+    inline-size: min(22rem, calc(100vw - 3.5rem));
+  }
+  :where(.satrain-root .satrain-db-filters),
+  :where(.satrain-root .satrain-db-sorts) {
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-condition) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-condition[data-kind="filter"]) {
+    grid-template-columns: minmax(0, 9.5rem) minmax(0, 8.5rem) minmax(0, 1fr) auto;
+  }
+  :where(.satrain-root .satrain-db-condition[data-kind="filter"] > .satrain-db-condition__remove) {
+    grid-area: 1 / 4;
+  }
+  :where(.satrain-root .satrain-db-condition__value) {
+    display: grid;
+    grid-area: 1 / 3;
+    min-inline-size: 0;
+  }
+  :where(.satrain-root .satrain-db-condition__value .satrain-db-input) {
+    inline-size: 100%;
+    min-block-size: var(--satrain-control-md);
+    min-inline-size: 0;
+  }
+  :where(.satrain-root .satrain-db-relative) {
+    flex-wrap: nowrap;
+  }
+  /* A share is typed as it is read: the sign stands right behind the number, whichever side the line starts at. */
+  :where(.satrain-root .satrain-db-percent) {
+    display: grid;
+    align-items: center;
+  }
+  :where(.satrain-root .satrain-db-percent > *) {
+    grid-area: 1 / 1;
+  }
+  :where(.satrain-root .satrain-db-percent > span) {
+    justify-self: start;
+    padding-inline: calc(var(--satrain-space-3) + var(--satrain-border-width));
+    color: var(--satrain-fg-subtle);
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-percent > span > span) {
+    visibility: hidden;
+  }
+  :where(.satrain-root .satrain-db-percent:dir(rtl) > span > span) {
+    display: none;
+  }
+  /* The field itself runs from left to right, so its end is where an Arabic line starts. */
+  :where(.satrain-root .satrain-db-percent:dir(rtl) > input) {
+    padding-inline-end: calc(var(--satrain-space-3) + 1em);
+    text-align: end;
+  }
+  :where(.satrain-root .satrain-db-filters__add) {
+    display: flex;
+    align-items: center;
+  }
+  :where(
+    .satrain-root .satrain-db-subgroup .satrain-db-filters__add > .satrain-db-condition__remove
+  ) {
+    margin-inline-start: auto;
+  }
+  @media (max-width: 36rem) {
+    :where(.satrain-root .satrain-db-condition[data-kind="filter"]) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+    :where(
+        .satrain-root .satrain-db-condition[data-kind="filter"] > .satrain-db-condition__remove
+      ) {
+      grid-area: 1 / 3;
+    }
+    :where(.satrain-root .satrain-db-condition__value) {
+      grid-area: 2 / 1 / auto / 3;
+    }
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-fields__line) {
+      block-size: 2.75rem;
+    }
+  }
+
+  /* The options of a select field. */
+  :where(.satrain-root .satrain-db-option-row) {
+    flex-wrap: nowrap;
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-option-row > .satrain-db-input) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  :where(.satrain-root .satrain-db-choice[data-swatch-only]) {
+    justify-content: center;
+    inline-size: var(--satrain-control-sm);
+    padding: 0;
+    background: transparent;
+  }
+  :where(.satrain-root .satrain-db-group-editor > .satrain-db-choice) {
+    align-self: flex-start;
+  }
+  /* A finger gets its 44 px; the eye a button as tall as the words around it need. */
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-new) {
+      border: 0 solid transparent;
+      border-block-width: 5px;
+      border-radius: calc(var(--satrain-radius-sm) + 5px);
+      background-clip: padding-box;
+    }
+  }
+}

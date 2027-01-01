@@ -1,0 +1,17 @@
+{
+  "name": "@satrain/example-convex-reference",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference Convex backend for @satrain/collab convexSync: step log, snapshots, access control. The model is tested without a deployment.",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@satrain/collab": "0.1.0",
+    "@satrain/core": "0.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,229 @@
+@layer satrain.content {
+  /* Font size and family marks (M-09/M-10): tokens only; custom pixel sizes carry an inline style. */
+  :where(.satrain-prose) span[data-size="xs"] {
+    font-size: 0.75em;
+  }
+  :where(.satrain-prose) span[data-size="sm"] {
+    font-size: 0.875em;
+  }
+  :where(.satrain-prose) span[data-size="lg"] {
+    font-size: 1.25em;
+  }
+  :where(.satrain-prose) span[data-size="xl"] {
+    font-size: 1.5em;
+  }
+  :where(.satrain-prose) span[data-size="2xl"] {
+    font-size: 2em;
+  }
+  :where(.satrain-prose) span[data-size="3xl"] {
+    font-size: 3em;
+  }
+  :where(.satrain-root) [data-font="sans"] {
+    font-family: var(--satrain-font-sans);
+  }
+  :where(.satrain-root) [data-font="serif"] {
+    font-family: var(--satrain-font-serif);
+  }
+  :where(.satrain-root) [data-font="mono"] {
+    font-family: var(--satrain-font-mono);
+  }
+
+  /* Colors (tokens only), indent. In the dark a warm tint is nearly gray (else it is brown): the words carry its color. */
+  :where(.satrain-prose) [data-color="gray"] {
+    color: var(--satrain-gray-fg);
+  }
+  :where(.satrain-prose) [data-bg="gray-bg"] {
+    background-color: var(--satrain-gray-bg);
+  }
+  :where(.satrain-prose) [data-bg="gray-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-gray-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="gray"] {
+    background-color: var(--satrain-gray-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="brown"] {
+    color: var(--satrain-brown-fg);
+  }
+  :where(.satrain-prose) [data-bg="brown-bg"] {
+    background-color: var(--satrain-brown-bg);
+  }
+  :where(.satrain-prose) [data-bg="brown-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-brown-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="brown"] {
+    background-color: var(--satrain-brown-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="red"] {
+    color: var(--satrain-red-fg);
+  }
+  :where(.satrain-prose) [data-bg="red-bg"] {
+    background-color: var(--satrain-red-bg);
+  }
+  :where(.satrain-prose) [data-bg="red-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-red-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="red"] {
+    background-color: var(--satrain-red-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="orange"] {
+    color: var(--satrain-orange-fg);
+  }
+  :where(.satrain-prose) [data-bg="orange-bg"] {
+    background-color: var(--satrain-orange-bg);
+  }
+  :where(.satrain-prose) [data-bg="orange-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-orange-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="orange"] {
+    background-color: var(--satrain-orange-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="yellow"] {
+    color: var(--satrain-yellow-fg);
+  }
+  :where(.satrain-prose) [data-bg="yellow-bg"] {
+    background-color: var(--satrain-yellow-bg);
+  }
+  :where(.satrain-prose) [data-bg="yellow-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-yellow-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="yellow"] {
+    background-color: var(--satrain-yellow-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="green"] {
+    color: var(--satrain-green-fg);
+  }
+  :where(.satrain-prose) [data-bg="green-bg"] {
+    background-color: var(--satrain-green-bg);
+  }
+  :where(.satrain-prose) [data-bg="green-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-green-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="green"] {
+    background-color: var(--satrain-green-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="teal"] {
+    color: var(--satrain-teal-fg);
+  }
+  :where(.satrain-prose) [data-bg="teal-bg"] {
+    background-color: var(--satrain-teal-bg);
+  }
+  :where(.satrain-prose) [data-bg="teal-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-teal-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="teal"] {
+    background-color: var(--satrain-teal-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="sky"] {
+    color: var(--satrain-sky-fg);
+  }
+  :where(.satrain-prose) [data-bg="sky-bg"] {
+    background-color: var(--satrain-sky-bg);
+  }
+  :where(.satrain-prose) [data-bg="sky-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-sky-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="sky"] {
+    background-color: var(--satrain-sky-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="blue"] {
+    color: var(--satrain-blue-fg);
+  }
+  :where(.satrain-prose) [data-bg="blue-bg"] {
+    background-color: var(--satrain-blue-bg);
+  }
+  :where(.satrain-prose) [data-bg="blue-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-blue-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="blue"] {
+    background-color: var(--satrain-blue-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="indigo"] {
+    color: var(--satrain-indigo-fg);
+  }
+  :where(.satrain-prose) [data-bg="indigo-bg"] {
+    background-color: var(--satrain-indigo-bg);
+  }
+  :where(.satrain-prose) [data-bg="indigo-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-indigo-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="indigo"] {
+    background-color: var(--satrain-indigo-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="purple"] {
+    color: var(--satrain-purple-fg);
+  }
+  :where(.satrain-prose) [data-bg="purple-bg"] {
+    background-color: var(--satrain-purple-bg);
+  }
+  :where(.satrain-prose) [data-bg="purple-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-purple-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="purple"] {
+    background-color: var(--satrain-purple-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="magenta"] {
+    color: var(--satrain-magenta-fg);
+  }
+  :where(.satrain-prose) [data-bg="magenta-bg"] {
+    background-color: var(--satrain-magenta-bg);
+  }
+  :where(.satrain-prose) [data-bg="magenta-bg"]:not([data-color]) {
+    color: color-mix(
+      in oklab,
+      var(--satrain-magenta-fg) var(--satrain-tint-ink),
+      var(--satrain-fg)
+    );
+  }
+  :where(.satrain-prose) mark[data-color="magenta"] {
+    background-color: var(--satrain-magenta-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-color="pink"] {
+    color: var(--satrain-pink-fg);
+  }
+  :where(.satrain-prose) [data-bg="pink-bg"] {
+    background-color: var(--satrain-pink-bg);
+  }
+  :where(.satrain-prose) [data-bg="pink-bg"]:not([data-color]) {
+    color: color-mix(in oklab, var(--satrain-pink-fg) var(--satrain-tint-ink), var(--satrain-fg));
+  }
+  :where(.satrain-prose) mark[data-color="pink"] {
+    background-color: var(--satrain-pink-mark);
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose) [data-indent="1"] {
+    margin-inline-start: 1.5em;
+  }
+  :where(.satrain-prose) [data-indent="2"] {
+    margin-inline-start: 3em;
+  }
+  :where(.satrain-prose) [data-indent="3"] {
+    margin-inline-start: 4.5em;
+  }
+  :where(.satrain-prose) [data-indent="4"] {
+    margin-inline-start: 6em;
+  }
+  :where(.satrain-prose) [data-indent="5"] {
+    margin-inline-start: 7.5em;
+  }
+  :where(.satrain-prose) [data-indent="6"] {
+    margin-inline-start: 9em;
+  }
+  :where(.satrain-prose) [data-indent="7"] {
+    margin-inline-start: 10.5em;
+  }
+  :where(.satrain-prose) [data-indent="8"] {
+    margin-inline-start: 12em;
+  }
+}

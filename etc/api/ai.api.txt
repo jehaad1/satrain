@@ -1,0 +1,90 @@
+const AIAssistantContext :: Context<AIAssistantControls | null>
+const AI_MESSAGES :: Readonly<Record<string, Readonly<Record<string, string>>>>
+const CHARS_PER_TOKEN :: number
+const DATA_NOT_INSTRUCTIONS :: string
+const TONES :: readonly string[]
+const VERSION :: string
+const defaultActions :: readonly AIAction<unknown>[]
+const toSpec :: (t: AgentTool) => AIToolSpec
+function AIAssistant :: ({ provider, ghost, actions, agent, beforeAI, instructions, context, children, }: AIAssistantProps) => Element | null
+function AIField :: ({ label, placeholder, value, onChange, onSend, sendLabel, onStop, stopLabel, lead, first, fieldRef, onKeyDown, list, }: AIFieldProps) => Element
+function AIPanel :: ({ editor, anchor, actions, session, onRun, more, open, onAway, onClose, }: AIPanelProps) => Element
+function AISuggestionsToggle :: () => Element | null
+function AIToolbarButton :: () => Element
+function AgentPanel :: ({ editor, provider, anchor, autoApply, tools, beforeAI, confirm, open, onAway, onClose, ...rest }: AgentPanelProps) => Element
+function aiErrorText :: (editor: SatrainEditor, error: { readonly code: string; readonly retryAfterMs?: number; }) => string
+function autoClose :: (text: string) => string
+function buildContext :: (editor: SatrainEditor, options: ContextOptions) => AIContext
+function builtinTools :: (editor: SatrainEditor) => readonly AgentTool[]
+function cleanCompletion :: (raw: string, before?: string) => string
+function collect :: (stream: AsyncIterable<AIStreamEvent>) => Promise<AIResult>
+function createAIController :: (editor: SatrainEditor, options: AIControllerOptions) => AIController
+function createGhostController :: (editor: SatrainEditor, options: GhostOptions) => GhostController
+function createMarkdownPreview :: (options: MarkdownPreviewOptions) => { push(delta: string): PreviewState; state(): PreviewState; finish(): readonly JSONObject[]; }
+function createSseParser :: () => { push(chunk: string | Uint8Array<ArrayBufferLike>): SseEvent[]; end(): SseEvent[]; }
+function databaseTools :: (source: DatabaseToolSource) => readonly AgentTool[]
+function defineAIAction :: <Value = unknown>(action: AIAction<Value>) => AIAction<Value>
+function defineAgentTool :: (tool: AgentTool) => AgentTool
+function ensureAIMessages :: (t: Translator) => void
+function gateAI :: (editor: SatrainEditor, info: { readonly feature: "ghost" | "menu" | "agent"; readonly action?: string; }, beforeAI?: BeforeAI | undefined) => Promise<SatrainError | null>
+function openRouter :: (options: OpenRouterOptions) => AIProvider
+function readableDiff :: (ops: readonly TextOp[]) => readonly TextOp[]
+function runAgent :: (editor: SatrainEditor, options: AgentRunOptions) => AgentRun
+function scriptedProvider :: (turns: readonly ScriptedTurn[]) => AIProvider & { readonly requests: AIRequest[]; }
+function untilAborted :: (stream: AsyncIterable<AIStreamEvent>, signal: AbortSignal) => AsyncGenerator<AIStreamEvent, any, any>
+function useAI :: () => AIAssistantControls
+function validateArgs :: (schema: JSONObject, value: unknown, path?: string, depth?: number) => string[]
+interface AIAction { Value, freePrompt, id, label, output, params, prompt, schema, scope, temperature, toMarkdown, toOperations }
+interface AIAssistantControls { agentEnabled, open, openAgent, openMenu }
+interface AIAssistantProps { actions, agent, beforeAI, children, ghost, provider }
+interface AIContext { document, outline, selectedBlockIds, selection, system, truncated }
+interface AIController { available, start }
+interface AIControllerOptions { actions, beforeAI, budgetTokens, newId, provider }
+interface AIFieldProps { fieldRef, first, label, lead, list, onChange, onKeyDown, onSend, onStop, placeholder, sendLabel, stopLabel, value }
+interface AIKnowledge { context, instructions }
+interface AIPanelProps { actions, anchor, editor, more, onAway, onClose, onRun, open, session }
+interface AIProvider { stream }
+interface AIRequest { feature, maxTokens, messages, requestId, responseFormat, temperature, tools }
+interface AIRequestInfo { action, editor, feature, selection }
+interface AIResult { error, finish, text, toolCalls, usage }
+interface AISession { abort, commit, discard, refine, regenerate, settled, state }
+interface AISessionState { action, diff, error, preview, status, text, usage, value }
+interface AIToolSpec { description, inputSchema, name }
+interface ActionInput { params, selection, userPrompt }
+interface ActionParam { default, free, label, name, options }
+interface ActionPlace { blockId, editor }
+interface AgentPanelProps { anchor, autoApply, beforeAI, confirm, editor, onAway, onClose, open, provider, tools }
+interface AgentResult { edits, error, finish, log, message, toolCalls, turns, usage }
+interface AgentRun { abort, done, review }
+interface AgentRunOptions { autoApply, beforeAI, budgetTokens, confirm, goal, maxEdits, maxToolCalls, maxTurns, newId, onEvent, provider, signal, tools }
+interface AgentTool { description, destructive, inputSchema, label, name, readOnly, run }
+interface AskInput { params, prompt }
+interface AskRow { checked, deeper, hint, icon, id, label, run }
+interface ContextOptions { budgetTokens, feature, ghostWindow, instructions, markers, title }
+interface DatabaseToolSource { list, query, schema }
+interface GhostController { calls, destroy, enabled, setEnabled }
+interface GhostOptions { beforeAI, clock, enabled, idleMs, maxCallsPerMinute, maxCallsPerSession, maxTokens, minChars, newId, provider, timers }
+interface MarkdownPreviewOptions { parse }
+interface OpenRouterOptions { endpoint, fallbackModels, fetch, getAuthToken, headers, models }
+interface PreviewState { blocks, stable, text }
+interface ReviewItem { blockIds, error, id, operations, status, summary }
+interface ReviewQueue { accept, items, reject, subscribe }
+interface ScriptedTurn { delayMs, error, text, toolCalls }
+interface SseEvent { data, event }
+interface StartInput { params, prompt }
+interface ToolCondition { field, op, value }
+interface ToolContext { edit, editor, signal }
+interface ToolField { name, options, type }
+interface ToolQuery { fields, filter, limit, search, sort }
+type AIFeature
+type AIMessage
+type AIMessages
+type AIStreamEvent
+type ActionOutput
+type ActionScope
+type AgentEvent
+type AgentFinish
+type BeforeAI
+type FinishReason
+type JSONSchema
+type ToolResult

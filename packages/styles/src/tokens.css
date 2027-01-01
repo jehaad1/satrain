@@ -1,0 +1,310 @@
+/* Non-color design tokens. Colors are generated: see palette.generated.css. */
+/* Arabic inside code. No monospace font the stack names has Arabic, and the generic `monospace` falls back to one that
+   draws every Arabic letter on a fixed cell, unjoined and stretched. This face covers only the Arabic blocks (by
+   `unicode-range`) with a proportional system font, so the letters join and Latin code stays monospace. Nothing is
+   downloaded: `local()` names fonts already on the device (Tahoma on macOS and Windows, Noto on Linux and Android). */
+@font-face {
+  font-family: "Satrain Mono Arabic";
+  src:
+    local("Tahoma"), local("Segoe UI"), local("Geeza Pro"), local("Noto Sans Arabic"),
+    local("NotoSansArabic-Regular"), local("Noto Naskh Arabic");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+@layer satrain.tokens {
+  :where(.satrain-root) {
+    /* Typography: no webfonts are bundled; the host owns brand fonts (the `fonts` prop, or your own @font-face).
+       Arial, Helvetica Neue and Times are left out on purpose: they hold thin Arabic letters of their own, and a browser
+       takes the first font that has the letter, so naming them hid the system's own Arabic (SF Arabic on Apple). */
+    --satrain-font-sans:
+      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic",
+      sans-serif;
+    --satrain-font-serif:
+      ui-serif, "New York", "Iowan Old Style", Charter, Georgia, "Noto Naskh Arabic", "Geeza Pro",
+      serif;
+    --satrain-font-mono:
+      "Satrain Mono Arabic", ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo,
+      Consolas, monospace;
+    --satrain-font-ui: var(--satrain-font-sans);
+    --satrain-text-xs: 0.75rem;
+    --satrain-text-sm: 0.875rem;
+    --satrain-text-base: 1rem;
+    --satrain-text-lg: 1.125rem;
+    --satrain-text-xl: 1.25rem;
+    /* The size of the text of a document. The page presets set it a step larger than the controls around it. */
+    --satrain-prose-size: var(--satrain-text-base);
+    --satrain-lh-tight: 1.35;
+    --satrain-lh-normal: 1.65;
+    --satrain-lh-relaxed: 1.8;
+    --satrain-lh-loose: 2;
+    --satrain-h1-size: 1.75rem;
+    --satrain-h2-size: 1.4375rem;
+    --satrain-h3-size: 1.1875rem;
+    --satrain-h4-size: 1.0625rem;
+    --satrain-h5-size: 1rem;
+    --satrain-h6-size: 0.9375rem;
+    --satrain-h1-weight: 700;
+    --satrain-h2-weight: 700;
+    --satrain-h3-weight: 680;
+    --satrain-h4-weight: 650;
+    --satrain-h5-weight: 650;
+    --satrain-h6-weight: 650;
+    --satrain-h-lh: 1.25;
+
+    /* Space (4px base) */
+    --satrain-space-0: 0;
+    --satrain-space-1: 0.25rem;
+    --satrain-space-2: 0.5rem;
+    --satrain-space-3: 0.75rem;
+    --satrain-space-4: 1rem;
+    --satrain-space-5: 1.25rem;
+    --satrain-space-6: 1.5rem;
+    --satrain-space-8: 2rem;
+    --satrain-space-10: 2.5rem;
+    --satrain-space-12: 3rem;
+    --satrain-space-16: 4rem;
+    /* One rhythm (docs/internals/design-system.md §3.5): lines of text, items of a list, blocks with a surface, headings. */
+    --satrain-block-gap: calc(var(--satrain-prose-size) * 0.6);
+    --satrain-item-gap: calc(var(--satrain-prose-size) * 0.2);
+    --satrain-surface-gap: calc(var(--satrain-prose-size) * 1.1);
+    /* The column every marker is centered in: bullet, number, checkbox, toggle arrow. Text after it always lines up. */
+    --satrain-marker: calc(var(--satrain-prose-size) * 1.625);
+    --satrain-gutter: var(--satrain-space-4);
+    /* Air above and below the text of a page. */
+    --satrain-page-start: var(--satrain-space-4);
+    --satrain-page-end: var(--satrain-space-4);
+
+    /* Layout */
+    --satrain-width-narrow: 640px;
+    --satrain-width-default: 720px;
+    --satrain-width-wide: 960px;
+    --satrain-content-width: var(--satrain-width-default);
+
+    /* Shape */
+    --satrain-radius-xs: 4px;
+    --satrain-radius-sm: 6px;
+    --satrain-radius-md: 8px;
+    --satrain-radius-lg: 12px;
+    --satrain-radius-xl: 16px;
+    --satrain-radius-full: 999px;
+    --satrain-border-width: 1px;
+
+    /* A warning sign is yellow with ink on it, in both themes. How much of a tint's color its words take (dark only). */
+    --satrain-sign: #f8c02c;
+    --satrain-sign-orange: #f0924a; /* a sign or a dot, never words */
+    --satrain-sign-ink: #1d1e21;
+    --satrain-sign-bg: #fefaec;
+    /* The words a comment is about. */
+    --satrain-comment-bg: color-mix(in srgb, var(--satrain-sign) 18%, transparent);
+    --satrain-comment-line: color-mix(in srgb, var(--satrain-sign) 75%, transparent);
+    --satrain-comment-active: color-mix(in srgb, var(--satrain-sign) 30%, transparent);
+    --satrain-tint-ink: 0%;
+
+    /* Elevation: a hairline of shade right at the edge, then soft light falling away. */
+    --satrain-shadow-color: 220 9% 12%;
+    --satrain-shadow-strength: 1;
+    --satrain-shadow-sm: 0 1px 2px
+      hsl(var(--satrain-shadow-color) / calc(0.06 * var(--satrain-shadow-strength)));
+    --satrain-shadow-md:
+      0 1px 2px hsl(var(--satrain-shadow-color) / calc(0.05 * var(--satrain-shadow-strength))),
+      0 4px 10px -2px hsl(var(--satrain-shadow-color) / calc(0.07 * var(--satrain-shadow-strength))),
+      0 14px 32px -6px hsl(var(--satrain-shadow-color) / calc(0.1 * var(--satrain-shadow-strength)));
+    --satrain-shadow-lg:
+      0 2px 4px hsl(var(--satrain-shadow-color) / calc(0.05 * var(--satrain-shadow-strength))),
+      0 12px 28px -6px
+      hsl(var(--satrain-shadow-color) / calc(0.12 * var(--satrain-shadow-strength))),
+      0 32px 72px -12px
+      hsl(var(--satrain-shadow-color) / calc(0.2 * var(--satrain-shadow-strength)));
+    /* On a phone's keyboard Safari stops painting a few pixels lower: this light falls upward and ends before that. */
+    --satrain-shadow-docked:
+      0 1px 3px hsl(var(--satrain-shadow-color) / calc(0.08 * var(--satrain-shadow-strength))),
+      0 -6px 24px -6px hsl(var(--satrain-shadow-color) / calc(0.1 * var(--satrain-shadow-strength)));
+
+    /* Behind a dialog: always darker than the page, in both themes (ink mixed from the text would light a dark one). */
+    --satrain-backdrop: rgb(0 0 0 / 0.18);
+
+    /* Motion */
+    --satrain-duration-fast: 100ms;
+    --satrain-duration-base: 160ms;
+    --satrain-duration-slow: 240ms;
+    --satrain-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --satrain-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --satrain-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    --satrain-press-scale: 0.97;
+
+    /* Controls */
+    --satrain-control-sm: 28px;
+    --satrain-control-md: 32px;
+    --satrain-control-lg: 36px;
+    --satrain-hit-target: var(--satrain-control-md);
+    /* A row of a list of choices, and the space around the rows. */
+    --satrain-row-height: 34px;
+    --satrain-menu-inset: 6px;
+    /* The face of a person in a comment. */
+    --satrain-face: 28px;
+    --satrain-handle-size: 24px;
+
+    /* Z-index (scoped to the root stacking context) */
+    /* The height of a header of the page that stays at the top: the toolbar stops below it. */
+    --satrain-sticky-top: 0px;
+    --satrain-z-handle: 10;
+    --satrain-z-popover: 40;
+    --satrain-z-menu: 50;
+    --satrain-z-dialog: 60;
+    --satrain-z-toast: 70;
+  }
+
+  /* Reduced motion: every animation and transition built on the duration tokens collapses (0.01 ms keeps `animationend`). */
+  @media (prefers-reduced-motion: reduce) {
+    :where(.satrain-root) {
+      --satrain-duration-fast: 0.01ms;
+      --satrain-duration-base: 0.01ms;
+      --satrain-duration-slow: 0.01ms;
+    }
+  }
+
+  :where(.satrain-root[data-satrain-density="compact"]) {
+    --satrain-control-sm: 24px;
+    --satrain-control-md: 28px;
+    --satrain-control-lg: 32px;
+    --satrain-block-gap: calc(var(--satrain-prose-size) * 0.35);
+    --satrain-surface-gap: calc(var(--satrain-prose-size) * 0.8);
+  }
+  :where(.satrain-root[data-satrain-density="touch"]) {
+    --satrain-control-sm: 36px;
+    --satrain-control-md: 40px;
+    --satrain-control-lg: 44px;
+  }
+
+  /* After the densities: whatever the host picked, a finger gets 44 px. */
+  @media (pointer: coarse) {
+    :where(.satrain-root) {
+      --satrain-hit-target: 44px;
+      --satrain-handle-size: 44px;
+      --satrain-control-sm: 44px;
+      --satrain-control-md: 44px;
+      --satrain-control-lg: 48px;
+      --satrain-row-height: 44px;
+    }
+  }
+
+  /* Shade is hard to see on a dark page: more of it there. */
+  @media screen {
+    :where(.satrain-root[data-satrain-theme~="dark"]) {
+      --satrain-shadow-color: 220 15% 2%;
+      --satrain-shadow-strength: 4;
+      --satrain-tint-ink: 45%;
+      --satrain-sign-bg: #242528;
+      --satrain-comment-bg: color-mix(in srgb, var(--satrain-fg) 12%, transparent);
+      --satrain-comment-active: color-mix(in srgb, var(--satrain-fg) 26%, transparent);
+      --satrain-backdrop: rgb(0 0 0 / 0.44);
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :where(.satrain-root:not([data-satrain-theme])) {
+      --satrain-shadow-color: 220 15% 2%;
+      --satrain-shadow-strength: 4;
+      --satrain-tint-ink: 45%;
+      --satrain-sign-bg: #242528;
+      --satrain-comment-bg: color-mix(in srgb, var(--satrain-fg) 12%, transparent);
+      --satrain-comment-active: color-mix(in srgb, var(--satrain-fg) 26%, transparent);
+      --satrain-backdrop: rgb(0 0 0 / 0.44);
+    }
+  }
+
+  /* Text that is only shown (a message, a comment, a cell) is as tall as itself; what holds it decides about the air. */
+  :where(.satrain-root.satrain-content) {
+    --satrain-page-start: 0px;
+    --satrain-page-end: 0px;
+  }
+
+  /* A page to write on (`blocks`, `article`, `document`; `<Content scale="page">`): larger text, a wide scale of headings
+     and air at the top. On the root, so the tokens a host sets there win. */
+  :where(.satrain-root[data-satrain-scale="page"]) {
+    --satrain-prose-size: 1.0625rem;
+    --satrain-h1-size: 2.375rem;
+    --satrain-h2-size: 1.75rem;
+    --satrain-h3-size: 1.375rem;
+    --satrain-h4-size: 1.1875rem;
+    --satrain-h5-size: 1.0625rem;
+    --satrain-h6-size: 1rem;
+    --satrain-h-lh: 1.22;
+    --satrain-page-start: var(--satrain-space-12);
+    --satrain-page-end: var(--satrain-space-16);
+  }
+  @media (max-width: 40rem) {
+    :where(.satrain-root[data-satrain-scale="page"]) {
+      --satrain-h1-size: 1.9375rem;
+      --satrain-h2-size: 1.5rem;
+      --satrain-h3-size: 1.25rem;
+      --satrain-h4-size: 1.125rem;
+      --satrain-page-start: var(--satrain-space-6);
+      --satrain-page-end: var(--satrain-space-12);
+    }
+  }
+
+  /* Soft squircles where the browser can draw them: the same corner reads tighter, so it gets a little more room. */
+  @supports (corner-shape: squircle) {
+    :where(.satrain-root) {
+      --satrain-radius-xs: 5px;
+      --satrain-radius-sm: 7px;
+      --satrain-radius-md: 9px;
+      --satrain-radius-lg: 15px;
+      --satrain-radius-xl: 20px;
+    }
+  }
+
+  /* Interaction colors derived from the generated palette. */
+  :where(.satrain-root) {
+    --satrain-fg-link: var(--satrain-accent);
+    --satrain-border-focus: var(--satrain-accent);
+    --satrain-hover: color-mix(in srgb, var(--satrain-fg) 5.5%, transparent);
+    --satrain-active: color-mix(in srgb, var(--satrain-fg) 10%, transparent);
+    --satrain-selection-bg: color-mix(in srgb, var(--satrain-accent) 22%, transparent);
+    /* Opaque: the tints of neighbors meet, and where they overlap there must be no darker band. */
+    --satrain-block-selected-bg: color-mix(in srgb, var(--satrain-accent) 11%, var(--satrain-bg));
+    /*
+     * With blocks selected an iPhone draws its own handles and marking in the color of the caret. It drops the handles
+     * of a color with no opacity but still marks with the color itself, so that is the tint the block already has.
+     */
+    --satrain-caret-hidden: rgb(
+      from color-mix(in srgb, var(--satrain-accent) 11%, var(--satrain-bg)) r g b /
+      0
+    );
+    --satrain-caret: var(--satrain-accent);
+    --satrain-code-comment: var(--satrain-fg-subtle);
+    --satrain-code-keyword: var(--satrain-purple-fg);
+    --satrain-code-string: var(--satrain-green-fg);
+    --satrain-code-number: var(--satrain-pink-fg);
+    --satrain-code-name: var(--satrain-blue-fg);
+    --satrain-tooltip-bg: color-mix(in oklab, var(--satrain-fg) 94%, var(--satrain-bg));
+    --satrain-tooltip-fg: var(--satrain-bg);
+    --satrain-focus-ring: 0 0 0 2px var(--satrain-bg), 0 0 0 4px var(--satrain-accent);
+    --satrain-danger: var(--satrain-red-fg);
+    --satrain-success: var(--satrain-green-fg);
+    --satrain-warning: var(--satrain-yellow-fg);
+    --satrain-info: var(--satrain-blue-fg);
+    --satrain-bg-overlay: color-mix(in srgb, var(--satrain-bg) 80%, transparent);
+  }
+  /* After a tap a phone goes on "hovering" what was tapped: only the press itself shows there. */
+  @media (hover: none) {
+    :where(.satrain-root) {
+      --satrain-hover: transparent;
+    }
+  }
+}
+
+@layer satrain.tokens {
+  :where(.satrain-root[data-satrain-appearance="docs"]) {
+    --satrain-font-ui: var(--satrain-font-sans);
+    --satrain-radius-md: 4px;
+    --satrain-radius-lg: 6px;
+  }
+  :where(.satrain-root[data-satrain-appearance="plain"]) {
+    --satrain-radius-sm: 2px;
+    --satrain-radius-md: 3px;
+    --satrain-radius-lg: 4px;
+    --satrain-shadow-md: none;
+    --satrain-shadow-docked: none;
+    --satrain-shadow-lg: 0 0 0 1px var(--satrain-border-strong);
+  }
+}

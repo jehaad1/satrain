@@ -1,0 +1,184 @@
+@layer satrain.ui {
+  /* Block frame ------------------------------------------------------------------------------------------------ */
+  :where(.satrain-root .satrain-database) {
+    position: relative;
+    /* It begins with a title of its own: more room before it than before a picture. */
+    margin-block: calc(var(--satrain-block-gap) * 2) var(--satrain-block-gap);
+    border-radius: var(--satrain-radius-md);
+    /* Not "content": what a control shows around itself (hover, focus) may reach past the text edge. */
+    contain: layout style;
+  }
+  :where(.satrain-root .satrain-database__placeholder) {
+    padding: var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-database__placeholder:not(:only-child)) {
+    display: none;
+  }
+  /* The code of the views did not come: said in the block, which has a ring of its own when it is selected. */
+  :where(.satrain-root .satrain-database__host > .satrain-block-error) {
+    border: 0;
+  }
+  :where(.satrain-root .satrain-database__host[inert]) {
+    pointer-events: none;
+  }
+
+  /* Database shell --------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db) {
+    /* Its content (wide tables, tab bars) scrolls inside it: it never makes the page around it wider. */
+    container: satrain-db / inline-size;
+    /* How tall a view grows before it scrolls inside: a dozen rows and more, never the whole window. */
+    --satrain-db-tall: min(40rem, 75vh);
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+  }
+  /* A finger gets a full touch target from every control of the block and of its popovers. */
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db),
+    :where(.satrain-root .satrain-db-dialog) {
+      --satrain-control-sm: var(--satrain-hit-target);
+      --satrain-control-md: var(--satrain-hit-target);
+    }
+  }
+  :where(.satrain-root .satrain-db__title) {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    min-inline-size: 6rem;
+  }
+  :where(.satrain-root .satrain-db__name) {
+    min-inline-size: 0;
+    margin-inline-start: calc(-1 * var(--satrain-space-2));
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: var(--satrain-fg);
+    font: inherit;
+    font-size: var(--satrain-text-lg);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  :where(.satrain-root .satrain-db__name:lang(ar)) {
+    letter-spacing: normal;
+  }
+  :where(.satrain-root button.satrain-db__name) {
+    cursor: text;
+  }
+  :where(.satrain-root button.satrain-db__name:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db__name[data-empty]),
+  :where(.satrain-root .satrain-db__name--edit)::placeholder {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-root .satrain-db__name--edit),
+  :where(.satrain-root .satrain-db__name--edit:focus-visible) {
+    flex: 0 1 22rem;
+    background: var(--satrain-bg-subtle);
+    outline: none;
+    box-shadow: none;
+  }
+  :where(.satrain-root button.satrain-db__name:focus-visible) {
+    outline: 2px solid var(--satrain-accent);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-db__count) {
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-db--unavailable),
+  :where(.satrain-root .satrain-db-empty) {
+    padding: var(--satrain-space-6) var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+    text-align: center;
+  }
+  :where(.satrain-root .satrain-db-empty) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-empty .satrain-btn) {
+    background: var(--satrain-bg-muted);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-db-empty .satrain-btn:hover) {
+    background: var(--satrain-hover);
+  }
+  /* Bars where the rows will be, after a moment: a quick store never shows them. */
+  :where(.satrain-root .satrain-db-skeleton) {
+    padding-block: var(--satrain-space-2) var(--satrain-space-4);
+    animation: satrain-db-wait var(--satrain-duration-slow) var(--satrain-ease-out) 200ms both;
+  }
+  @keyframes satrain-db-wait {
+    from {
+      opacity: 0;
+    }
+  }
+  :where(.satrain-root .satrain-db-skeleton i) {
+    display: block;
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-db-skeleton > i) {
+    inline-size: 9rem;
+    block-size: 1.25rem;
+    margin-block-end: var(--satrain-space-6);
+  }
+  :where(.satrain-root .satrain-db-skeleton[data-shape="rows"] > div) {
+    display: grid;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-skeleton[data-shape="rows"] > div > i) {
+    inline-size: 38%;
+    block-size: 0.625rem;
+    margin-block: 0.8125rem;
+    margin-inline: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-skeleton[data-shape="rows"] > div > i:nth-child(even)) {
+    inline-size: 26%;
+  }
+  :where(.satrain-root .satrain-db-skeleton:not([data-shape="rows"]) > div) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--satrain-space-3);
+  }
+  :where(.satrain-root .satrain-db-skeleton:not([data-shape="rows"]) > div > i) {
+    block-size: 9rem;
+    border-radius: var(--satrain-radius-lg);
+    background: var(--satrain-bg-subtle);
+  }
+  /* A name in the other script stands where every name stands, also while it is typed. */
+  :where(.satrain-root .satrain-db [dir="auto"]),
+  :where(.satrain-root .satrain-db-page__in [dir="auto"]) {
+    text-align: match-parent;
+  }
+  @supports (text-align: -webkit-match-parent) {
+    :where(.satrain-root .satrain-db [dir="auto"]),
+    :where(.satrain-root .satrain-db-page__in [dir="auto"]) {
+      text-align: -webkit-match-parent;
+    }
+  }
+  :where(.satrain-root .satrain-db-group__name[data-none]),
+  :where(.satrain-root .satrain-db-muted) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-loading) {
+    padding: var(--satrain-space-2) var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+  }
+}

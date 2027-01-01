@@ -1,0 +1,328 @@
+@layer satrain.ui {
+  /* Virtual scroller (table, list, gallery) -------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-scroll) {
+    position: relative;
+    max-block-size: var(--satrain-database-height, var(--satrain-db-tall));
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+  }
+  :where(.satrain-root .satrain-db-body) {
+    position: relative;
+  }
+
+  /* Groups */
+  :where(.satrain-root .satrain-db-row--group) {
+    align-items: end;
+  }
+  :where(.satrain-root .satrain-db-group) {
+    grid-column: 1 / -1;
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    max-inline-size: 100cqi;
+    box-sizing: border-box;
+    block-size: 100%;
+    padding-inline: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-group button) {
+    min-inline-size: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    padding-inline-start: var(--satrain-space-1);
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-group button:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-group__chev) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--satrain-fg-subtle);
+    rotate: -90deg;
+  }
+  :where(.satrain-root .satrain-db-group__chev:dir(rtl)) {
+    rotate: 90deg;
+  }
+  :where(.satrain-root .satrain-db-group__chev[data-open]) {
+    rotate: 0deg;
+  }
+  /* An address or a whole sentence may head a group: one line, and the count stays in sight. */
+  :where(.satrain-root .satrain-db-group__name) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-group__chev, .satrain-root .satrain-db-group__count) {
+    flex: none;
+  }
+  :where(.satrain-root .satrain-db-group__count) {
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sums */
+  :where(.satrain-root .satrain-db-sum) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--satrain-space-1);
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-subtle);
+    font: inherit;
+    font-size: var(--satrain-text-xs);
+    cursor: pointer;
+  }
+  /* The sum stands under its digits, its name beside it. */
+  :where(.satrain-root .satrain-db-td[data-numbers] .satrain-db-sum:dir(rtl)) {
+    flex-direction: row-reverse;
+  }
+  :where(.satrain-root .satrain-db-sum:disabled) {
+    cursor: default;
+  }
+  :where(.satrain-root .satrain-db-sum__hint) {
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-sum:is(:hover, :focus-visible) .satrain-db-sum__hint) {
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-sum__label) {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-root .satrain-db-sum__value) {
+    color: var(--satrain-fg);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  /* The sums of columns that are scrolled out of view, said at the start of the row. */
+  :where(.satrain-root .satrain-db-sum-away) {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-sum-away > *) {
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    padding-inline: var(--satrain-db-start, var(--satrain-space-3)) var(--satrain-space-3);
+    background: var(--satrain-bg);
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    white-space: nowrap;
+  }
+
+  :where(.satrain-root .satrain-db-addrow) {
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    inline-size: 100%;
+    min-block-size: var(--satrain-control-lg);
+    padding: 0 var(--satrain-space-2);
+    padding-inline-start: var(--satrain-db-start, var(--satrain-space-2));
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-subtle);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  /* Its words stay in view while a wide table scrolls sideways. */
+  :where(.satrain-root .satrain-db-addrow > span) {
+    position: sticky;
+    inset-inline-start: var(--satrain-db-start, var(--satrain-space-2));
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-addrow .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-addrow:hover) {
+    background: color-mix(in srgb, var(--satrain-fg) 2.5%, transparent);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-drop) {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 4;
+    block-size: 2px;
+    border-radius: 1px;
+    background: var(--satrain-accent);
+    pointer-events: none;
+  }
+  /* What can be done to the picked rows: over the table's lower edge, out of the way of the rows' names. */
+  :where(.satrain-root .satrain-db-bulk) {
+    position: absolute;
+    inset-block-end: var(--satrain-space-3);
+    inset-inline: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    inline-size: fit-content;
+    max-inline-size: calc(100% - var(--satrain-space-4));
+    margin-inline: auto;
+    padding: var(--satrain-space-1);
+    padding-inline-start: var(--satrain-space-3);
+    border-radius: var(--satrain-radius-md);
+    background: var(--satrain-fg);
+    color: var(--satrain-bg);
+    box-shadow: var(--satrain-shadow-md);
+  }
+  :where(.satrain-root .satrain-db-bulk .satrain-btn) {
+    block-size: var(--satrain-control-sm);
+    min-block-size: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: inherit;
+  }
+  :where(.satrain-root .satrain-db-bulk .satrain-btn:hover),
+  :where(.satrain-root .satrain-db-bulk .satrain-btn[aria-expanded="true"]) {
+    background: color-mix(in srgb, var(--satrain-bg) 16%, transparent);
+  }
+  :where(.satrain-root .satrain-db-bulk .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-bulk__count) {
+    padding-inline-end: var(--satrain-space-2);
+    font-weight: 500;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-db-bulk__field) {
+    min-inline-size: 14rem;
+  }
+
+  /* What was not saved, over the end of the database that is in sight; above the bar of the selection. */
+  :where(.satrain-root .satrain-db-unsaved) {
+    z-index: 7;
+    inset-block-end: calc(var(--satrain-space-3) + var(--satrain-db-below, 0px));
+  }
+  :where(
+    .satrain-root .satrain-db:has(.satrain-db-bulk:not(.satrain-db-unsaved)) .satrain-db-unsaved
+  ) {
+    margin-block-end: calc(var(--satrain-space-3) + var(--satrain-control-md));
+  }
+  :where(.satrain-root .satrain-db-unsaved .satrain-btn[aria-disabled="true"]) {
+    opacity: 0.5;
+  }
+
+  /* List and gallery -------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-list__row) {
+    position: absolute;
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-4);
+    padding-inline: var(--satrain-space-2);
+    border-radius: var(--satrain-radius-sm);
+    cursor: pointer;
+  }
+  /* A hairline between rows, gone where the row under the pointer has its own ground. */
+  :where(.satrain-root .satrain-db-list__row)::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+    content: "";
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-list__row:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-list__row:has(> .satrain-db-cell-input:focus)),
+  :where(.satrain-root .satrain-db-list__row:focus-visible) {
+    outline: 2px solid var(--satrain-accent);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-db-list__row > .satrain-db-cell-input) {
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-list__title) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-list__props) {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-list__cell) {
+    display: inline-flex;
+    flex: none;
+    overflow: hidden;
+  }
+  :where(.satrain-root .satrain-db-list__cell > .satrain-db-list__prop) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-root .satrain-db-list__row[data-narrow]) {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-list__row[data-narrow] .satrain-db-list__title) {
+    flex: none;
+  }
+  :where(.satrain-root .satrain-db-list__row[data-narrow] .satrain-db-list__props) {
+    /* One line: a value that does not fit goes to a second one, out of sight, instead of being cut mid-word. */
+    flex-wrap: wrap;
+    gap: var(--satrain-space-3);
+    block-size: 1.5rem;
+    overflow: hidden;
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-root .satrain-db-list__row[data-narrow] .satrain-db-list__prop) {
+    max-inline-size: 100%;
+    block-size: 1.5rem;
+    line-height: 1.5rem; /* a day, a number and an option stand on one line */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.satrain-root .satrain-db-bulk) {
+      transition:
+        opacity var(--satrain-duration-base) var(--satrain-ease-out),
+        translate var(--satrain-duration-base) var(--satrain-ease-out);
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
+    }
+    :where(.satrain-root .satrain-db-card__more) {
+      transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+  }
+}

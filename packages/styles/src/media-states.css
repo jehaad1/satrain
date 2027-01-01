@@ -1,0 +1,251 @@
+/* What stands in for media: while it goes up, while its address answers slowly, and when it does not come. */
+@layer satrain.content {
+  /* Media that is still going up. Without the file at hand: a quiet box with one line of words (set by the uploads plugin
+     through `--satrain-upload-label`). */
+  :where(
+    .satrain-prose [data-upload-state] > .satrain-media__frame:not(:has(> :is(img, video, audio)))
+  ) {
+    display: grid;
+    min-block-size: 8rem;
+    background: var(--satrain-gray-bg);
+    line-height: 1.4;
+  }
+  :where(.satrain-prose .satrain-media__frame:has(.satrain-media__preview)) {
+    min-block-size: 0;
+    background: transparent;
+  }
+  :where(.satrain-prose .satrain-audio[data-upload-state] > .satrain-media__frame) {
+    min-block-size: calc(2.25rem + 2 * var(--satrain-space-2));
+  }
+  :where(
+    .satrain-prose
+      [data-upload-state]
+      > .satrain-media__frame:not(:has(> :is(img, video, audio, .satrain-media__pending)))
+  )::after {
+    place-self: center;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    content: var(--satrain-upload-label, "");
+  }
+  /* The file itself stands there. It comes in softly, for the text under it is still on its way down, and turns pale
+     only when the upload takes a moment. */
+  :where(.satrain-prose .satrain-media__pending) {
+    display: grid;
+    min-inline-size: 0;
+  }
+  :where(.satrain-prose .satrain-media__pending > *) {
+    grid-area: 1 / 1;
+    min-inline-size: 0;
+  }
+  :where(.satrain-prose .satrain-media__preview) {
+    background: var(--satrain-media-preview, none) center / contain no-repeat;
+    animation:
+      satrain-media-line var(--satrain-duration-slow) var(--satrain-ease-out) backwards,
+      satrain-media-wait var(--satrain-duration-slow) var(--satrain-ease-out) 400ms both;
+  }
+  :where(.satrain-prose .satrain-media__preview > video) {
+    display: block;
+    inline-size: 100%;
+  }
+  @keyframes satrain-media-wait {
+    to {
+      opacity: 0.55;
+    }
+  }
+  :where(.satrain-prose .satrain-media__progress) {
+    --satrain-media-fill: calc(var(--satrain-media-part, 0) * 100%);
+
+    align-self: end;
+    block-size: 3px;
+    margin: var(--satrain-space-2);
+    background:
+      linear-gradient(var(--satrain-accent), var(--satrain-accent)) 0 0 / var(--satrain-media-fill)
+      100% no-repeat var(--satrain-bg);
+    border-radius: 2px;
+    animation: satrain-media-line var(--satrain-duration-slow) var(--satrain-ease-out) 400ms
+      backwards;
+  }
+  :where(.satrain-prose .satrain-media__progress:dir(rtl)) {
+    background-position: 100% 0;
+  }
+  :where(.satrain-prose .satrain-media__progress[hidden]) {
+    display: none;
+  }
+  /* The cross that stops it: at the upper end corner, where the picture's tools stand later. */
+  :where(.satrain-prose .satrain-media__cancel) {
+    position: relative; /* above the paler picture */
+    display: grid;
+    place-items: center;
+    align-self: start;
+    justify-self: end;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin: var(--satrain-space-2);
+    padding: 0;
+    color: var(--satrain-fg);
+    background: var(--satrain-bg-elevated);
+    border: 0;
+    border-radius: var(--satrain-radius-md);
+    box-shadow: var(--satrain-shadow-sm);
+    cursor: pointer;
+    animation: satrain-media-line var(--satrain-duration-slow) var(--satrain-ease-out) 400ms
+      backwards;
+  }
+  /* A finger needs more room than the eye. */
+  :where(.satrain-prose .satrain-media__cancel)::after {
+    position: absolute;
+    inset: -0.5rem;
+    content: "";
+  }
+  @media (hover: hover) {
+    :where(.satrain-prose .satrain-media__cancel:hover) {
+      background: var(--satrain-gray-bg);
+    }
+  }
+  :where(.satrain-prose .satrain-media__cancel:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-prose .satrain-media__cancel[hidden]) {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-media__cancel-mark) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  @keyframes satrain-media-line {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Load states (EC-MED-18/19): a quiet skeleton while the URL is signed or retried, a clear box when it gives up. */
+  :where(
+    .satrain-prose
+      .satrain-figure:is([data-load-state="loading"], [data-load-state="retrying"])
+      > .satrain-media__frame:not(:has(> :is(img, video, audio)[src]))
+  ) {
+    min-block-size: 8rem;
+    background: var(--satrain-gray-bg);
+  }
+  /* A picture whose place is known and that takes its time: the place shows after a moment, never as a flash. */
+  :where(
+    .satrain-prose .satrain-image[data-load-state="loading"][data-ratio] > .satrain-media__frame
+  )::before {
+    position: absolute;
+    inset: 0;
+    background: var(--satrain-gray-bg);
+    content: "";
+    animation: satrain-media-line var(--satrain-duration-slow) var(--satrain-ease-out) 300ms both;
+  }
+  /* While a failed load is retried the browser would draw its broken-picture glyph and the alternative text: the
+     skeleton stands in until the picture arrives or the error box replaces it. */
+  :where(
+    .satrain-prose
+      .satrain-figure[data-load-state="retrying"]
+      > .satrain-media__frame:has(> :is(img, video))
+  ) {
+    min-block-size: 8rem;
+    background: var(--satrain-gray-bg);
+  }
+  :where(
+    .satrain-prose
+      .satrain-figure[data-load-state="retrying"]
+      > .satrain-media__frame
+      > :is(img, video)
+  ) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  :where(
+    .satrain-prose
+      .satrain-figure[data-load-state="error"]
+      > .satrain-media__frame
+      > :is(img, video, audio)
+  ) {
+    display: none;
+  }
+  /* Gave up loading: one calm, centered composition (a drawn mark, the name, one line, "Try again"). */
+  :where(.satrain-prose .satrain-media__error) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    align-items: center;
+    justify-content: center;
+    min-block-size: 8rem;
+    padding-block: var(--satrain-space-5);
+    padding-inline: var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    line-height: 1.4;
+    text-align: center;
+    background: var(--satrain-gray-bg);
+    border-radius: var(--satrain-radius-md);
+  }
+  /* Over the picture that could not go up: it stays in sight, and says so itself. */
+  :where(.satrain-prose .satrain-media__pending:has(> .satrain-media__preview))
+  > .satrain-media__error {
+    position: relative; /* above the paler picture */
+    color: var(--satrain-fg);
+    background: color-mix(in srgb, var(--satrain-bg) 82%, transparent);
+  }
+  :where(.satrain-prose .satrain-media__pending:has(> .satrain-media__preview))
+    > .satrain-media__error
+    > .satrain-media__error-mark {
+    display: none;
+  }
+  /* A small picture makes room for the words. */
+  :where(.satrain-prose .satrain-figure:has(.satrain-media__error)) {
+    min-inline-size: min(100%, 18rem);
+  }
+  :where(.satrain-prose .satrain-media__error-mark) {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+  :where(.satrain-prose .satrain-media__error-text) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    align-items: center;
+    max-inline-size: 100%;
+  }
+  :where(.satrain-prose .satrain-media__error-name) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    color: var(--satrain-fg);
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-prose .satrain-media__error[hidden]) {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-media__retry) {
+    padding-block: var(--satrain-space-1);
+    padding-inline: var(--satrain-space-3);
+    color: var(--satrain-accent);
+    font: inherit;
+    background: var(--satrain-bg);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    cursor: pointer;
+  }
+  :where(.satrain-prose .satrain-media__retry:hover) {
+    background: var(--satrain-gray-bg);
+  }
+  :where(.satrain-prose .satrain-media__retry:focus-visible) {
+    box-shadow: var(--satrain-focus-ring);
+    outline: none;
+  }
+}

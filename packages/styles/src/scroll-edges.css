@@ -1,0 +1,91 @@
+/*
+ * Content that scrolls sideways inside the page (a wide equation or table): a soft fade on the edge that is cut, and only while
+ * there is more to scroll that way. Pure CSS: a scroll-driven animation moves two mask stops with the scroll position;
+ * where the content fits, the timeline is inactive and nothing fades. Browsers without scroll timelines show the plain
+ * cut. The equation scrolls inside its card (`.satrain-math__out`), so the card's own edge stays put. An equation
+ * reads left to right in either page direction (`direction: ltr`), so its cut end is on the right in Arabic too; the
+ * scroll timeline follows the computed direction, not `dir` (`:dir()` would wrongly flip it in a right-to-left note).
+ */
+@property --satrain-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --satrain-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@layer satrain.content {
+  :where(.satrain-prose div.satrain-math__out) {
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    /* Room for what stands above and below the line, so nothing is cut and nothing scrolls up and down. */
+    padding-block: 0.35em;
+  }
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-prose div.satrain-math__out, .satrain-prose .tableWrapper) {
+      --satrain-fade-size: var(--satrain-space-8);
+      --satrain-fade-to: right;
+      mask-image: linear-gradient(
+        to var(--satrain-fade-to),
+        transparent,
+        black var(--satrain-fade-start),
+        black calc(100% - var(--satrain-fade-end)),
+        transparent
+      );
+      animation: satrain-scroll-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
+    /* A table starts where the page starts. */
+    :where([dir="rtl"] .satrain-prose .tableWrapper) {
+      --satrain-fade-to: left;
+    }
+  }
+  @keyframes satrain-scroll-edges {
+    0% {
+      --satrain-fade-start: 0px;
+      --satrain-fade-end: var(--satrain-fade-size);
+    }
+    8% {
+      --satrain-fade-start: var(--satrain-fade-size);
+    }
+    92% {
+      --satrain-fade-end: var(--satrain-fade-size);
+    }
+    100% {
+      --satrain-fade-start: var(--satrain-fade-size);
+      --satrain-fade-end: 0px;
+    }
+  }
+}
+
+/*
+ * The header row of a long table stays in sight while the page scrolls. The table scrolls sideways in a box of its own, so
+ * `position: sticky` would stick to that box: the header cells go with the page along the view timeline of the box
+ * instead, one pixel for one pixel, and leave with the end of the table. What sticks at the top of the page is known from
+ * its `scroll-padding`. The row itself stays where it is, so what is measured from it is right. Browsers without view
+ * timelines show the header at the top only.
+ */
+@layer satrain.content {
+  @supports (animation-timeline: view()) {
+    :where(.satrain-prose .tableWrapper) {
+      overflow-y: hidden;
+      view-timeline: --satrain-table block;
+      view-timeline-inset: var(--_top, auto) auto;
+    }
+    @media screen {
+      :where(.satrain-prose tr:first-child:not(:has(> td), :only-child) > th) {
+        z-index: 2;
+        animation: satrain-table-head linear both;
+        animation-timeline: --satrain-table;
+        animation-range: exit-crossing 0% exit-crossing calc(0% + 100000px);
+      }
+    }
+  }
+  @keyframes satrain-table-head {
+    to {
+      transform: translateY(100000px);
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["@satrain/core#build"]
+    },
+    "typecheck": {
+      "dependsOn": ["@satrain/core#build"]
+    },
+    "test": {
+      "dependsOn": ["@satrain/core#build"]
+    }
+  }
+}

@@ -1,0 +1,468 @@
+@layer satrain.content {
+  /* Media blocks: image / video / audio / file ----------------------------------------------------------------- */
+  :where(.satrain-prose .satrain-figure) {
+    inline-size: var(--satrain-media-width, auto);
+    max-inline-size: 100%;
+    margin-inline: 0;
+  }
+  /* A picture has its own size: a small one is not blown up to the width of the page, and a tall one is not larger than
+     the window. The width a person gave it comes first (EC-MED-45). */
+  :where(.satrain-prose :is(.satrain-image, .satrain-video)[data-ratio]) {
+    inline-size: var(
+      --satrain-media-width,
+      min(100%, var(--satrain-media-natural, 9999) * 1px, 80vh * var(--satrain-media-ratio))
+    );
+  }
+  /* Its shape is not known (an address was pasted): it takes the size it comes with. */
+  :where(
+    .satrain-prose
+      .satrain-image:not([data-ratio], [data-width], [data-upload], [data-align="full"])
+  ) {
+    inline-size: var(--satrain-media-width, fit-content);
+  }
+  :where(
+      .satrain-prose
+        .satrain-image:not([data-ratio], [data-width], [data-upload], [data-align="full"])
+    )
+    > .satrain-media__frame
+    > img {
+    inline-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 80vh;
+  }
+  :where(
+    .satrain-prose
+      .satrain-image:is(
+        [data-load-state="loading"],
+        [data-load-state="retrying"],
+        [data-load-state="error"]
+      ):not([data-ratio], [data-width])
+  ) {
+    inline-size: 100%;
+  }
+  :where(.satrain-prose .satrain-figure[data-align="center"]) {
+    margin-inline: auto;
+  }
+  :where(.satrain-prose .satrain-figure[data-align="end"]) {
+    margin-inline: auto 0;
+  }
+  :where(.satrain-prose .satrain-figure[data-align="start"]) {
+    margin-inline: 0 auto;
+  }
+  :where(.satrain-prose .satrain-figure[data-align="full"]) {
+    inline-size: 100%;
+  }
+  /* A picture of a few pixels has room for the pointer. */
+  :where(.satrain-prose .satrain-figure) {
+    min-inline-size: 1.5rem;
+  }
+  :where(.satrain-prose .satrain-media__frame) {
+    position: relative;
+    min-block-size: 1.5rem;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--satrain-media-ratio, auto);
+    background: var(--satrain-media-preview, none) center / contain no-repeat;
+    /* A small picture has a small corner: never more than an eighth of a side (EC-MED-58). */
+    border-radius: min(var(--satrain-radius-md), 12%);
+    line-height: 0;
+  }
+  :where(.satrain-prose .satrain-media__frame > :is(img, video)) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: contain;
+  }
+  :where(.satrain-prose .satrain-media__frame > audio) {
+    display: block;
+    inline-size: 100%;
+  }
+  /* A static rendering's native controls take the player's height, so the page does not move when enhanceAudio swaps
+     them for it. */
+  :where(.satrain-prose .satrain-media__frame > audio[controls]) {
+    block-size: calc(2.25rem + 2 * var(--satrain-space-2));
+  }
+  /* The caption stands under the middle of a wide picture. A small one gives it more width than its own, and its lines
+     then follow the place of the picture: from its start, from its middle or to its end. */
+  :where(.satrain-prose .satrain-figure) {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  :where(.satrain-prose .satrain-media__caption) {
+    justify-self: center;
+    inline-size: max-content;
+    max-inline-size: max(100%, min(20rem, 80vw));
+    margin-block: var(--satrain-space-2) calc(-1 * var(--satrain-caption-line, 0px));
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    line-height: 1.4;
+    text-align: center;
+    white-space: pre-wrap; /* the space at the end of a line is no part of it */
+  }
+  /* Measured for the place of its caption, so only one whose caption shows; and one whose size comes with its picture
+     cannot be measured: it would measure nothing. */
+  :where(
+    .satrain-prose
+      .satrain-figure:is(
+        [data-ratio],
+        [data-width],
+        [data-upload],
+        [data-align="full"],
+        .satrain-audio,
+        .satrain-embed
+      ):is(
+        [data-caption-open],
+        :not(
+          :has(
+            > .satrain-media__caption:empty,
+            > .satrain-media__caption > br.ProseMirror-trailingBreak:only-child
+          )
+        )
+      )
+  ) {
+    --satrain-caption-line: calc(1.4 * var(--satrain-text-sm) + var(--satrain-space-2));
+
+    container: satrain-figure / inline-size;
+    box-sizing: content-box;
+    padding-block-end: var(--satrain-caption-line);
+  }
+  /* Safari lays out what is measured once without its content: with the height of its picture and one line of a caption
+     from the start, the page is not shorter for a moment and does not scroll away when the block is drawn anew
+     (EC-MED-56). */
+  :where(.satrain-prose :is(.satrain-image, .satrain-video)[data-ratio]) {
+    grid-template-rows: max-content; /* a caption makes it taller, not the picture smaller */
+    aspect-ratio: var(--satrain-media-ratio, auto);
+  }
+  @container satrain-figure (inline-size < 20rem) {
+    :where(.satrain-prose .satrain-figure:not([data-align="center"]) > .satrain-media__caption) {
+      justify-self: start;
+      text-align: start;
+    }
+    :where(.satrain-prose .satrain-figure[data-align="end"] > .satrain-media__caption) {
+      justify-self: end;
+      text-align: end;
+    }
+  }
+  :where(.satrain-prose :is(td, th, .satrain-column) .satrain-media__caption) {
+    max-inline-size: 100%;
+  }
+  /* The words an empty one shows; the caret stands before them. */
+  :where(.satrain-prose .satrain-media__caption:has(> br.ProseMirror-trailingBreak:only-child)) {
+    text-align: start;
+  }
+  :where(
+    .satrain-prose .satrain-media__caption:has(> br.ProseMirror-trailingBreak:only-child)
+  )::before {
+    float: inline-start;
+    block-size: 0;
+    color: var(--satrain-fg-subtle);
+    white-space: nowrap;
+    content: var(--satrain-caption-label, "");
+    pointer-events: none;
+  }
+  /* The outline is the picture's: the caption under it is not part of what is selected. */
+  :where(
+    .satrain-prose
+      .satrain-figure:is(.ProseMirror-selectednode, .satrain-block-selected)
+      > .satrain-media__frame
+  ) {
+    outline: 1.5px solid var(--satrain-accent);
+    outline-offset: 1.5px;
+  }
+  /* The picture's frame says that it is selected: no text tint over its empty caption. */
+  :where(.satrain-prose .satrain-figure.ProseMirror-selectednode) ::selection {
+    background: transparent;
+  }
+  /* An empty one is not there until it is written in: selecting a picture moves nothing (EC-MED-22). In a saved page it
+     has nothing in it at all, not even the browser's line break. */
+  :where(.satrain-prose .satrain-figure:not([data-caption-open]))
+  > .satrain-media__caption:is(:empty, :has(> br.ProseMirror-trailingBreak:only-child)) {
+    display: none;
+  }
+
+  /* File attachment row */
+  :where(.satrain-prose .satrain-file) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    align-items: center;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    background: var(--satrain-gray-bg);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose .satrain-file)::before {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: currentcolor;
+    content: "";
+    mask: var(--satrain-icon-file) center / contain no-repeat;
+  }
+  /* Its tools stand in the row, at its end: the words keep clear of them (EC-MED-47). */
+  :where(.satrain-prose .satrain-file.ProseMirror-selectednode) {
+    padding-inline-end: calc(var(--satrain-media-bar, 0px) + var(--satrain-space-3));
+  }
+  /* The name sits beside the icon in either direction (it reads in its own direction) and takes only its width; the
+     size goes to the far end. A long name gives way in the middle so its extension stays in sight. */
+  :where(.satrain-prose .satrain-file__link) {
+    display: flex;
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: var(--satrain-fg);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  :where(.satrain-prose .satrain-file__base) {
+    --satrain-file-fade: linear-gradient(
+      to right,
+      var(--satrain-fg) calc(100% - var(--satrain-space-6)),
+      transparent
+    );
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-prose .satrain-file__link[dir="rtl"] .satrain-file__base) {
+    --satrain-file-fade: linear-gradient(
+      to left,
+      var(--satrain-fg) calc(100% - var(--satrain-space-6)),
+      transparent
+    );
+  }
+  /* Where the browser can tell, a cut name fades out at its end instead of an ellipsis, so the extension follows it
+     with no gap: the fade runs on the name's own scroll timeline, which is only live while the name overflows. */
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-prose .satrain-file__base) {
+      text-overflow: clip;
+      animation: satrain-file-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @keyframes satrain-file-fade {
+    from,
+    to {
+      mask-image: var(--satrain-file-fade);
+    }
+  }
+  :where(.satrain-prose .satrain-file__ext) {
+    flex: none;
+  }
+  /* "12 kB" in a page from the right, not "kB 12". */
+  :where(.satrain-prose .satrain-file__size) {
+    unicode-bidi: plaintext;
+    margin-inline-start: auto;
+  }
+  :where(.satrain-prose .satrain-file__link[href]:hover) {
+    text-decoration: underline;
+  }
+  :where(.satrain-prose .satrain-file__size),
+  :where(.satrain-prose .satrain-file[data-upload-state])::after {
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    white-space: nowrap;
+  }
+  /* While it goes up, waits or has failed, that stands where the size will be: the name stays readable in a phone's
+     width and in a column. */
+  :where(.satrain-prose) .satrain-file[data-upload-state] .satrain-file__size {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-file[data-upload-state])::after {
+    margin-inline-start: auto;
+  }
+  :where(.satrain-prose .satrain-file[data-upload-state])::after {
+    content: var(--satrain-upload-label, "");
+  }
+  :where(.satrain-prose .satrain-file[data-upload-state="failed"])::after {
+    color: var(--satrain-danger);
+  }
+  /* A line along its lower edge fills while it goes up; not for one that is there at once. */
+  :where(.satrain-prose) .satrain-file[data-upload-state="uploading"] {
+    --satrain-media-fill: calc(var(--satrain-media-part, 0) * 100%);
+
+    background:
+      linear-gradient(var(--satrain-accent), var(--satrain-accent)) 0 100% /
+      var(--satrain-media-fill) 2px no-repeat var(--satrain-gray-bg);
+    transition: background-size var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose) .satrain-file[data-upload-state="uploading"]:dir(rtl) {
+    background-position: 100% 100%;
+  }
+
+  /* Embeds: the frame keeps the provider's aspect ratio; the iframe only takes the pointer once the block is selected
+     (EC-EMB-04: a page scroll or drag must never be swallowed by a third-party frame). */
+  :where(.satrain-prose .satrain-embed .satrain-media__frame) {
+    aspect-ratio: var(--satrain-media-ratio, 1.7778);
+    background: var(--satrain-gray-bg);
+  }
+  :where(.satrain-prose .satrain-embed iframe) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+  :where(
+    .satrain-prose .satrain-embed:not(.ProseMirror-selectednode, [data-click-to-load]) iframe
+  ) {
+    pointer-events: none;
+  }
+  :where(.satrain-prose .satrain-embed .satrain-media__frame:has(.satrain-embed__fallback)) {
+    aspect-ratio: auto;
+    background: transparent;
+  }
+
+  /* Bookmark card (also the embed fallback) */
+  :where(.satrain-prose .satrain-bookmark) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    align-items: stretch;
+    justify-content: space-between;
+    overflow: hidden;
+    color: var(--satrain-fg);
+    text-decoration: none;
+    background: var(--satrain-bg);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose .satrain-bookmark[href]:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-prose .satrain-bookmark__body) {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    min-inline-size: 0;
+    padding: var(--satrain-space-3);
+  }
+  :where(.satrain-prose .satrain-bookmark__title) {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-prose .satrain-bookmark__description) {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  :where(.satrain-prose .satrain-bookmark__site) {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-prose .satrain-bookmark__site img) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-prose .satrain-bookmark__image) {
+    flex: none;
+    inline-size: 30%;
+    max-inline-size: 12rem;
+    background: var(--satrain-gray-bg);
+  }
+  :where(.satrain-prose .satrain-bookmark__image img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Inline atoms: mention, date, emoji. Each is isolated from the line around it and reads in the direction of its
+     own first letter (EC-BID-07): "@Sara Ali" inside Arabic must not show its @ after the name, nor "@سارة" inside
+     English before it. */
+  :where(.satrain-prose .satrain-mention) {
+    unicode-bidi: plaintext;
+    padding-inline: 0.25em;
+    color: var(--satrain-accent);
+    background: var(--satrain-accent-subtle);
+    border-radius: var(--satrain-radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* A mention is a link inside a line of text: a soft underline tells it apart without relying on color (the tint
+     alone fails WCAG 1.4.1 on dark, where the accent and the text are close in lightness). */
+  :where(.satrain-prose a.satrain-mention) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  :where(.satrain-prose a.satrain-mention:hover) {
+    text-decoration-color: currentColor;
+  }
+  :where(.satrain-prose .satrain-date) {
+    unicode-bidi: plaintext;
+    padding-inline: 0.25em;
+    color: var(--satrain-fg-muted);
+    background: var(--satrain-gray-bg);
+    border-radius: var(--satrain-radius-sm);
+    white-space: nowrap;
+  }
+  :where(.satrain-prose .satrain-date[data-invalid]) {
+    color: var(--satrain-danger);
+    text-decoration: line-through;
+  }
+  :where(.satrain-prose .satrain-emoji) {
+    unicode-bidi: isolate;
+    font-family: var(--satrain-font-emoji, inherit);
+    line-height: 1;
+  }
+  :where(.satrain-prose .satrain-emoji__img) {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+    vertical-align: -0.2em;
+  }
+
+  /* Media tools and the bars that resize (UI layer): the bar is thin, what can be pressed around it is not. */
+  :where(.satrain-media-handle) {
+    position: fixed;
+    z-index: var(--satrain-z-handle);
+    display: grid;
+    place-items: center;
+    inline-size: 1.25rem;
+    block-size: 4rem;
+    cursor: ew-resize;
+    touch-action: none;
+  }
+  :where(.satrain-media-handle)::before {
+    inline-size: 0.3125rem;
+    block-size: 2.5rem;
+    border: 1px solid rgb(255 255 255 / 0.85); /* satrain-allow: lies on a picture, not on the page */
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: rgb(20 20 24 / 0.6); /* satrain-allow: lies on a picture, not on the page */
+    content: "";
+    transition: background-color var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-media-handle:is(:hover, :active))::before {
+    background: rgb(20 20 24 / 0.9); /* satrain-allow: lies on a picture, not on the page */
+  }
+  :where(.satrain-media-handle[data-short]) {
+    block-size: 1.75rem;
+  }
+  :where(.satrain-media-handle[data-short])::before {
+    block-size: 1.125rem;
+  }
+  /* Not in its place yet: seen, it would flash at the corner of the page. */
+  :where(.satrain-media-handle:not([data-ready])) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-media-handle)::after {
+      position: absolute;
+      inset: -0.75rem;
+      content: "";
+    }
+  }
+  :where(.satrain-media-alt) {
+    inline-size: 14rem;
+  }
+}

@@ -1,0 +1,249 @@
+@layer satrain.content {
+  /* An equation is part of the page: no box, only a soft one under the pointer and while it is edited. */
+  :where(.satrain-prose .satrain-math) {
+    font-family: math, var(--satrain-font-serif);
+  }
+  :where(.satrain-prose .satrain-math__out) {
+    transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose .satrain-math[data-stale] .satrain-math__out) {
+    opacity: 0.45;
+  }
+  :where(.ProseMirror .satrain-math[data-waiting] .satrain-math__out) {
+    visibility: hidden;
+  }
+  /* A page to read shows the source until then, or for good where nothing draws it: in one line, in the same room. */
+  :where(.satrain-prose div.satrain-math[data-waiting] .satrain-math__out > code) {
+    white-space: nowrap;
+  }
+  :where(.satrain-prose div.satrain-math) {
+    padding: var(--satrain-space-1) var(--satrain-space-4);
+    border-radius: var(--satrain-radius-lg);
+    direction: ltr;
+    font-size: 1.12em;
+    text-align: center;
+  }
+  /* Never lower than a line of text, so a small formula takes the same room before and after it is drawn. */
+  :where(.satrain-prose div.satrain-math__out) {
+    align-content: center;
+    box-sizing: border-box;
+    min-block-size: 1lh;
+  }
+  /* On its way: hidden, and as tall as its source says it will be, so the page below does not move when it comes. */
+  :where(.satrain-prose div.satrain-math[data-waiting] .satrain-math__out) {
+    block-size: 1lh;
+  }
+  :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="sqrt"] .satrain-math__out) {
+    block-size: 2.04em;
+  }
+  :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="frac"] .satrain-math__out) {
+    block-size: 2.58em;
+  }
+  /* One in another (a raised one is small), and one with a root. `\7b` is a brace: the flat build counts braces. */
+  :where(
+    .satrain-prose
+      div.satrain-math[data-waiting][data-latex*="\7b \\frac"]:not([data-latex*="^\7b \\frac"])
+      .satrain-math__out
+  ) {
+    block-size: 3.5em;
+  }
+  /* One over another. */
+  :where(
+    .satrain-prose
+      div.satrain-math[data-waiting][data-latex*="\\frac\7b \\frac"][data-latex*="\7d \7d \7b \\frac"]
+      .satrain-math__out
+  ) {
+    block-size: 4.3em;
+  }
+  /* Only a raised one. */
+  :where(
+    .satrain-prose
+      div.satrain-math[data-waiting][data-latex*="^\7b \\frac"]:not(
+        [data-latex^="\\frac"],
+        [data-latex*=" \\frac"],
+        [data-latex*="=\\frac"]
+      )
+      .satrain-math__out
+  ) {
+    block-size: 2.07em;
+  }
+  :where(
+    .satrain-prose
+      div.satrain-math[data-waiting][data-latex*="frac"][data-latex*="sqrt"]
+      .satrain-math__out
+  ) {
+    block-size: 3.3em;
+  }
+  :where(
+    .satrain-prose
+      div.satrain-math[data-waiting]:is(
+        [data-latex*="sum"],
+        [data-latex*="int"],
+        [data-latex*="prod"],
+        [data-latex*="lim"]
+      )
+      .satrain-math__out
+  ) {
+    block-size: 3.5em;
+  }
+  /* As high as its rows, which `data-rows` says as lines of text; the source stands over them. */
+  :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="begin"] .satrain-math__out) {
+    display: grid;
+    grid-template-columns: 100%;
+    place-items: center;
+    block-size: auto;
+  }
+  :where(
+    .satrain-prose div.satrain-math[data-waiting][data-latex*="begin"] .satrain-math__out
+  )::before {
+    grid-area: 1 / 1;
+    padding-block-end: 0.02em;
+    visibility: hidden;
+    line-height: 1.26em;
+    white-space: pre;
+    content: attr(data-rows);
+  }
+  :where(
+    .satrain-prose div.satrain-math[data-waiting][data-latex*="begin"] .satrain-math__out > code
+  ) {
+    grid-area: 1 / 1;
+  }
+  /* Firefox makes each sign as high as a line of its font, not as its ink, so an equation takes more there. */
+  @supports (-moz-appearance: none) {
+    :where(.satrain-prose div.satrain-math[data-waiting] .satrain-math__out) {
+      margin-block: 0.21em;
+    }
+    :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="frac"] .satrain-math__out) {
+      margin-block: 0.26em;
+    }
+    :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="sqrt"] .satrain-math__out) {
+      margin-block: 0.04em;
+    }
+    :where(.satrain-prose div.satrain-math[data-waiting][data-latex*="begin"] .satrain-math__out) {
+      margin-block: -0.19em;
+    }
+    :where(
+        .satrain-prose div.satrain-math[data-waiting][data-latex*="begin"] .satrain-math__out
+      )::before {
+      line-height: 1.82em;
+    }
+  }
+  /* Named, because the browser's own `math` may be a text font: brackets and sums grow only in one made for it. */
+  :where(.satrain-prose .satrain-math math) {
+    font-family:
+      "STIX Two Math", "Cambria Math", "Latin Modern Math", "Noto Sans Math", "STIXGeneral", math;
+    font-size: 1.06em;
+  }
+  /* Selected with the words around it: one tint over the whole of it, not one for each symbol. */
+  :where(.satrain-prose .satrain-math *)::selection {
+    background: transparent;
+  }
+  :where(.satrain-prose span.satrain-math[data-marked]) {
+    position: relative;
+    isolation: isolate;
+  }
+  /* As high as the tint of the words beside it. */
+  :where(.satrain-prose span.satrain-math[data-marked])::before {
+    position: absolute;
+    inset-block-start: calc(50% - 0.5lh);
+    inset-inline: 0;
+    z-index: -1;
+    block-size: 1lh;
+    background: var(--satrain-selection-bg);
+    content: "";
+  }
+  :where(.satrain-prose div.satrain-math[data-marked] > .satrain-math__out > *) {
+    inline-size: max-content;
+    margin-inline: auto;
+    background: var(--satrain-selection-bg);
+  }
+  :where(.satrain-prose .satrain-math__edit *)::selection {
+    background: var(--satrain-selection-bg);
+  }
+  :where(.satrain-prose span.satrain-math) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  :where(.satrain-prose .satrain-math code) {
+    padding: 0;
+    background: transparent;
+    font-family: var(--satrain-font-mono);
+  }
+  :where(.satrain-prose .satrain-math) {
+    cursor: pointer;
+  }
+  :where(.satrain-prose span.satrain-math) {
+    padding-inline: 0.12em;
+    border-radius: var(--satrain-radius-sm);
+  }
+  :where(.satrain-prose[contenteditable="true"] .satrain-math:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-prose .satrain-math__empty) {
+    color: var(--satrain-fg-subtle);
+    font-family: var(--satrain-font-sans, inherit);
+    font-style: italic;
+  }
+  /* The TeX field, on a panel under the formula: the page keeps its place. */
+  :where(.satrain-prose .satrain-math.is-editing) {
+    background: var(--satrain-accent-subtle);
+  }
+  :where(.satrain-prose .satrain-math__edit) {
+    position: absolute;
+    z-index: var(--satrain-z-popover);
+    display: flex;
+    gap: var(--satrain-space-1);
+    align-items: flex-end;
+    inline-size: 26rem;
+    max-inline-size: 100%;
+    margin-block-start: var(--satrain-space-2);
+    padding: var(--satrain-space-1);
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+    box-shadow: var(--satrain-shadow-md);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    text-align: start;
+    cursor: auto;
+    animation: satrain-pop var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose .satrain-math__edit[data-leaving]) {
+    opacity: 0;
+    pointer-events: none;
+    animation: satrain-math-leave var(--satrain-duration-fast) ease-out;
+  }
+  @keyframes satrain-math-leave {
+    from {
+      opacity: 1;
+    }
+  }
+  :where(.satrain-prose .satrain-math__field) {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0.375rem var(--satrain-space-2);
+    resize: none;
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-mono);
+    font-size: var(--satrain-text-sm);
+    line-height: 1.5;
+    background: transparent;
+    border: 0;
+    outline: none;
+    field-sizing: content;
+    max-block-size: 12lh;
+  }
+  /* The panel around it is the ring. */
+  :where(.satrain-prose .satrain-math__field):focus-visible {
+    box-shadow: none;
+  }
+  :where(.satrain-prose .satrain-math__edit > .satrain-btn) {
+    flex: none;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-prose .satrain-math__field) {
+      font-size: 1rem; /* smaller, and an iPhone zooms in */
+      padding-block: 0.625rem;
+    }
+  }
+}

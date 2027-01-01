@@ -1,0 +1,76 @@
+{
+  "name": "@satrain/shadow",
+  "version": "0.1.0",
+  "description": "ShadowJS components for editing and reading Satrain documents, with selectors and a headless surface.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://satrain.jehaad.com",
+  "bugs": {
+    "url": "https://github.com/jehaad1/satrain/issues"
+  },
+  "keywords": [
+    "satrain",
+    "rich-text",
+    "block-editor",
+    "arabic",
+    "rtl",
+    "shadowjs",
+    "dusk",
+    "signals"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/index.js",
+      "node": "./dist/server.js",
+      "worker": "./dist/server.js",
+      "deno": "./dist/server.js",
+      "bun": "./dist/server.js",
+      "default": "./dist/index.js"
+    },
+    "./headless": {
+      "types": "./dist/headless.d.ts",
+      "import": "./dist/headless.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/satrain.git",
+    "directory": "packages/shadow"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@satrain/core": "0.1.0",
+    "@satrain/element": "0.1.0"
+  },
+  "devDependencies": {
+    "@shadow-js/core": "1.3.0",
+    "@shadow-js/vite": "1.3.0",
+    "@shadow-js/web": "1.3.0",
+    "jsdom": "^29.1.1"
+  },
+  "peerDependencies": {
+    "@shadow-js/core": "^1.3.0",
+    "@shadow-js/web": "^1.3.0"
+  }
+}

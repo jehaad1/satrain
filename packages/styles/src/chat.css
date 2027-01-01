@@ -1,0 +1,109 @@
+@layer satrain.ui {
+  /* Chat composer -------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-chat) {
+    --satrain-chat-rows-min: 1;
+    --satrain-chat-rows-max: 8;
+    /* One line: what goes in, the words, what sends them. The words grow upward between the two buttons. */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "tray tray tray tray"
+      ". . . ."
+      "add words count send";
+    column-gap: var(--satrain-space-1);
+    align-items: end;
+    padding: var(--satrain-space-1);
+    border: 1px solid var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-xl);
+    background: var(--satrain-bg);
+  }
+  :where(.satrain-root .satrain-chat:focus-within) {
+    border-color: var(--satrain-border-focus);
+  }
+  :where(.satrain-root .satrain-chat__input) {
+    --_pad: calc((var(--satrain-hit-target) - 1lh) / 2);
+    grid-area: words;
+    box-sizing: border-box;
+    min-block-size: calc(var(--satrain-chat-rows-min) * 1lh + 2 * var(--_pad));
+    max-block-size: calc(var(--satrain-chat-rows-max) * 1lh + 2 * var(--_pad));
+    overflow-block: auto;
+    padding-block: var(--_pad);
+    padding-inline: var(--satrain-space-2);
+  }
+  /* The container's focus ring (`.satrain-chat:focus-within`) is the indicator: an outline or ring on the surface itself would
+     be clipped by the scrolling input and show as two stray lines. */
+  :where(.satrain-root .satrain-chat__input .satrain-prose) {
+    /* A message starts at the composer's own edge: no reading column inside a one-line field. */
+    max-inline-size: none;
+    min-block-size: 0;
+    padding-block: 0;
+    outline: none;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-chat[data-busy] .satrain-chat__input) {
+    opacity: 0.6;
+  }
+  :where(.satrain-root .satrain-chat__bar) {
+    display: contents;
+  }
+  :where(.satrain-root .satrain-chat__bar > .satrain-btn) {
+    grid-area: add;
+  }
+  :where(.satrain-root .satrain-chat__spacer) {
+    display: none;
+  }
+  :where(.satrain-root .satrain-chat__counter) {
+    grid-area: count;
+    align-self: center;
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-chat__counter[data-over]) {
+    color: var(--satrain-danger);
+    font-weight: 600;
+  }
+  :where(.satrain-root .satrain-chat__error) {
+    grid-column: 1 / -1; /* the first row that is free: there can be two */
+    margin: 0;
+    padding: var(--satrain-space-2);
+    color: var(--satrain-danger);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-chat__tray) {
+    grid-area: tray;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--satrain-space-2);
+    margin: 0;
+    padding: var(--satrain-space-1) var(--satrain-space-1) var(--satrain-space-2);
+    list-style: none;
+  }
+  :where(.satrain-root .satrain-chat__file) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    max-inline-size: 16rem;
+    padding-block: var(--satrain-space-1);
+    padding-inline: var(--satrain-space-2);
+    border: 1px solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-chat__file[data-status="failed"]) {
+    border-color: var(--satrain-danger);
+  }
+  :where(.satrain-root .satrain-chat__file-name) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-chat__file progress) {
+    inline-size: 4rem;
+  }
+  :where(.satrain-root .satrain-chat__send) {
+    grid-area: send;
+    border-radius: var(--satrain-radius-lg);
+  }
+}

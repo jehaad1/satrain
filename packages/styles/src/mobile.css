@@ -1,0 +1,249 @@
+@layer satrain.ui {
+  /* Safe areas (notch, home indicator): from the platform, or set inline by hosts that know better (Expo `safeArea`). */
+  :where(.satrain-root) {
+    --satrain-safe-top: env(safe-area-inset-top, 0px);
+    --satrain-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --satrain-safe-left: env(safe-area-inset-left, 0px);
+    --satrain-safe-right: env(safe-area-inset-right, 0px);
+    --satrain-safe-inline-start: var(--satrain-safe-left);
+    --satrain-safe-inline-end: var(--satrain-safe-right);
+  }
+  /* Hosts that know the OS preference (Expo webviews) can force reduced motion: every animation reads these tokens. */
+  :where(.satrain-root[data-satrain-motion="reduce"]) {
+    --satrain-duration-fast: 0ms;
+    --satrain-duration-base: 0ms;
+    --satrain-duration-slow: 0ms;
+  }
+  :where(.satrain-root:dir(rtl)) {
+    --satrain-safe-inline-start: var(--satrain-safe-right);
+    --satrain-safe-inline-end: var(--satrain-safe-left);
+  }
+  /* MobileToolbar: floats just above the on-screen keyboard (`--satrain-keyboard-inset` is set inline from
+     visualViewport). It is one row of buttons that scrolls sideways, and the way to put the keyboard away. */
+  :where(.satrain-root .satrain-mobile-toolbar) {
+    --_gap: 8px; /* also in react/ui/mobile-toolbar.tsx */
+    position: fixed;
+    inset-block-end: calc(var(--satrain-keyboard-inset, 0px) + var(--_gap) + var(--_home, 0px));
+    inset-inline: max(var(--_gap), var(--satrain-safe-inline-start, 0px))
+      max(var(--_gap), var(--satrain-safe-inline-end, 0px));
+    z-index: var(--satrain-z-popover);
+    display: flex;
+    align-items: center;
+    max-inline-size: 34rem;
+    margin-inline: auto;
+    padding: 4px;
+    color: var(--satrain-fg);
+    border-radius: var(--satrain-radius-lg);
+    font-family: var(--satrain-font-ui);
+    /* The page never moves under a finger that rests on the bar; the row of buttons goes sideways. */
+    touch-action: none;
+    transition:
+      opacity var(--satrain-duration-base) var(--satrain-ease-out),
+      translate var(--satrain-duration-base) var(--satrain-ease-out),
+      visibility var(--satrain-duration-base);
+  }
+  :where(.satrain-root .satrain-mobile-toolbar)::before,
+  :where(.satrain-root .satrain-mobile-toolbar > *) {
+    transition: opacity var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* The bar itself, solid: nothing is readable between its signs. */
+  :where(.satrain-root .satrain-mobile-toolbar)::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: inherit;
+    corner-shape: inherit;
+    box-shadow: var(--satrain-shadow-md);
+    content: "";
+  }
+  /* At the edge of the screen its shade is short: Safari paints the strip behind its own buttons in the color of the last
+     pixels of the page, and a long shade there turned the strip gray. */
+  :where(.satrain-root .satrain-mobile-toolbar:not([data-keyboard]))::before {
+    box-shadow: var(--satrain-shadow-sm);
+  }
+  /* The page fades out behind the bar: no half lines below it or beside its corners, down to the edge of the screen. Over a
+     keyboard it goes on, past Safari's own buttons too. */
+  :where(.satrain-root .satrain-mobile-toolbar)::after {
+    position: absolute;
+    inset-block: 40% calc(-1 * var(--_gap) - var(--_home, 0px));
+    inset-inline: calc(50% - 50vw);
+    z-index: -2;
+    background: linear-gradient(transparent, var(--satrain-bg) 1.75rem);
+    pointer-events: none;
+    content: "";
+  }
+  :where(.satrain-root .satrain-mobile-toolbar[data-keyboard])::after {
+    inset-block-end: -14rem;
+  }
+  /* The rest of the floor, as a piece of the page (react/ui/keyboard-floor.tsx). */
+  :where(.satrain-root .satrain-keyboard-floor) {
+    position: absolute;
+    z-index: calc(var(--satrain-z-popover) - 1);
+    background: var(--satrain-bg);
+    pointer-events: none;
+  }
+  /* Under a sheet that is typed in: the page goes on as dim as it is behind the sheet (`dock.css`). */
+  :where(.satrain-root .satrain-keyboard-floor[data-shaded]) {
+    --_shade: color-mix(in srgb, var(--satrain-backdrop) 45%, transparent);
+    background: linear-gradient(var(--_shade), var(--_shade)), var(--satrain-bg);
+  }
+  /* The home indicator needs its room only while no keyboard covers it. */
+  :where(.satrain-root .satrain-mobile-toolbar:not([data-keyboard])) {
+    --_home: var(--satrain-safe-bottom, 0px);
+  }
+  /* A sheet of its own is open: the bar makes room for it. */
+  :where(.satrain-root .satrain-mobile-toolbar[data-away]) {
+    visibility: hidden;
+    translate: 0 0.5rem;
+  }
+  :where(.satrain-root .satrain-mobile-toolbar[data-away] > *),
+  :where(.satrain-root .satrain-mobile-toolbar[data-keyboard])::before {
+    box-shadow: var(--satrain-shadow-docked);
+  }
+  :where(.satrain-root .satrain-mobile-toolbar[data-away])::before {
+    opacity: 0;
+  }
+  /* A list of what is typed stands where the bar was, with rounder corners: nothing of the bar shows behind them. */
+  :where(
+    .satrain-portal:has(> .satrain-dock-list:not([data-leaving])) > .satrain-mobile-toolbar
+  )::before,
+  :where(
+    .satrain-portal:has(> .satrain-dock-list:not([data-leaving])) > .satrain-mobile-toolbar > *
+  ) {
+    opacity: 0;
+  }
+  /* The list that stands in for it has the same floor. */
+  :where(.satrain-root .satrain-mobile-toolbar[data-away][data-keyboard])::after {
+    visibility: visible;
+  }
+  /* Touch behavior of the editing surface: no double-tap zoom delay, stable text size. Scrolling goes on to the page:
+     `overscroll-behavior: contain` holds a wheel turn even where the editor itself has nothing to scroll. */
+  :where(.satrain-root .satrain-editor-body) {
+    touch-action: manipulation;
+  }
+  :where(.satrain-root .satrain-prose) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* A picture selected by a finger (react/ui/use-still-keyboard.ts) has our outline, not the phone's blue veil too. */
+  :where(.satrain-root .satrain-prose[data-still]) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* Room below the editor for the docked toolbar (set by the MobileToolbar while it is open) or the list of `/`, whichever
+     is there first: outside its frame, so the frame never grows. */
+  :where(
+    .satrain-root:is([style*="--satrain-scroll-pad-end"], [style*="--satrain-list-room"])
+  )::after {
+    display: block;
+    block-size: max(var(--satrain-scroll-pad-end, 0px), var(--satrain-list-room, 0px));
+    content: "";
+  }
+  :where(.satrain-root .satrain-mobile-toolbar:not([data-ready])) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-mobile-scroll) {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    align-items: center;
+    min-inline-size: 0;
+    overflow-x: auto;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Fade masks hint at more controls on either side (logical, so they follow the direction). */
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      var(--satrain-fg) var(--satrain-space-3),
+      var(--satrain-fg) calc(100% - var(--satrain-space-3)),
+      transparent 100%
+    );
+  }
+  :where(.satrain-root .satrain-mobile-toolbar:dir(rtl) .satrain-mobile-scroll) {
+    mask-image: linear-gradient(
+      to left,
+      transparent 0,
+      var(--satrain-fg) var(--satrain-space-3),
+      var(--satrain-fg) calc(100% - var(--satrain-space-3)),
+      transparent 100%
+    );
+  }
+  /* The edge that is cut fades, and only while there is more that way (see scroll-edges.css). */
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-root .satrain-mobile-scroll) {
+      --satrain-fade-size: var(--satrain-space-12);
+      --satrain-fade-to: right;
+      mask-image: linear-gradient(
+        to var(--satrain-fade-to),
+        transparent,
+        black var(--satrain-fade-start),
+        black calc(100% - var(--satrain-fade-end)),
+        transparent
+      );
+      animation: satrain-scroll-edges linear both;
+      animation-timeline: scroll(self inline);
+    }
+    :where(.satrain-root .satrain-mobile-toolbar:dir(rtl) .satrain-mobile-scroll) {
+      --satrain-fade-to: left;
+    }
+  }
+  :where(.satrain-root .satrain-mobile-scroll::-webkit-scrollbar) {
+    display: none;
+  }
+  :where(.satrain-root .satrain-mobile-toolbar .satrain-btn) {
+    flex: none;
+    gap: 0;
+    min-inline-size: var(--satrain-hit-target, 44px);
+    min-block-size: var(--satrain-hit-target, 44px);
+    padding-inline: 0;
+    border-radius: calc(var(--satrain-radius-lg) - 3px);
+  }
+  :where(.satrain-root .satrain-mobile-toolbar .satrain-icon) {
+    inline-size: 21px;
+    block-size: 21px;
+  }
+  /* A button that opens a list says so with a small arrow, close to its sign. */
+  :where(.satrain-root .satrain-mobile-toolbar .satrain-btn > .satrain-icon + .satrain-icon) {
+    inline-size: 12px;
+    block-size: 12px;
+    margin-inline-start: 1px;
+    color: var(--satrain-fg-subtle);
+  }
+  /* The block handle's place on touch: dragging it moves the block, never the page. */
+  :where(.satrain-root .satrain-mobile-toolbar .satrain-grip) {
+    color: var(--satrain-fg-muted);
+    touch-action: none;
+  }
+  /* A little air between two groups instead of a line; whichever button starts the row, the last one in it is whole. */
+  :where(.satrain-root .satrain-mobile-scroll .satrain-toolbar-sep) {
+    display: none;
+  }
+  :where(.satrain-root .satrain-mobile-scroll .satrain-toolbar-group) {
+    gap: 2px;
+  }
+  /* The row stops at a whole button (react/geometry/whole-items.ts) and scrolls from button to button. */
+  :where(.satrain-root .satrain-mobile-scroll .satrain-btn) {
+    scroll-snap-align: start;
+  }
+  :where(.satrain-root .satrain-mobile-hide) {
+    margin-inline-start: auto;
+    color: var(--satrain-fg-muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.satrain-root .satrain-mobile-toolbar[data-ready]) {
+      animation: satrain-bar-in var(--satrain-duration-base) var(--satrain-ease-out);
+    }
+  }
+  @keyframes satrain-bar-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+}

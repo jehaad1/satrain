@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760">
+  <title>A sailing boat in the harbor at night</title>
+  <path fill="#262625" d="M0 0h1400v760H0z"/>
+  <path fill="#323230" d="M0 250h1400v200H0z"/>
+  <circle cx="1010" cy="250" r="112" fill="#ffd966"/>
+  <path fill="#171717" d="M0 392l120-46 96 30 150-84 132 70 110-36 170 74 190-46 160 38 272-40v98H0z"/>
+  <path fill="#171717" d="M0 448h1400v312H0z"/>
+  <g fill="#ffd966">
+    <rect x="902" y="470" width="216" height="10" rx="5"/>
+    <rect x="930" y="506" width="176" height="10" rx="5"/>
+    <rect x="896" y="544" width="150" height="10" rx="5"/>
+    <rect x="962" y="584" width="128" height="10" rx="5"/>
+    <rect x="926" y="628" width="92" height="10" rx="5"/>
+    <rect x="978" y="676" width="60" height="10" rx="5"/>
+  </g>
+  <g fill="#454543">
+    <rect x="96" y="500" width="150" height="8" rx="4"/>
+    <rect x="1180" y="520" width="140" height="8" rx="4"/>
+    <rect x="620" y="690" width="170" height="8" rx="4"/>
+    <rect x="60" y="668" width="120" height="8" rx="4"/>
+    <rect x="1210" y="640" width="110" height="8" rx="4"/>
+  </g>
+  <g>
+    <path fill="#f2f2f1" d="M452 190v330H262c70-90 140-196 190-330z"/>
+    <path fill="#d9d7cd" d="M474 250c62 92 110 178 132 270H474z"/>
+    <path stroke="#101010" stroke-width="12" stroke-linecap="round" d="M463 160v388"/>
+    <path fill="#101010" d="M214 546h446c-14 62-58 96-126 96H344c-70 0-114-34-130-96z"/>
+    <path fill="#ffd966" d="M226 566h422l-8 18H234z"/>
+  </g>
+  <g fill="#171717" opacity=".75">
+    <rect x="250" y="664" width="360" height="10" rx="5"/>
+  </g>
+</svg>

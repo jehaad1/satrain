@@ -1,0 +1,21 @@
+{
+  "name": "@satrain/example-collab-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small server for writing together: one Node file, documents kept in a folder.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "echo \"example: covered by tests/e2e/rooms.spec.ts\""
+  },
+  "dependencies": {
+    "@satrain/collab": "0.1.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.9.0"
+  }
+}

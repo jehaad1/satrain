@@ -1,0 +1,17 @@
+{
+  "name": "@satrain/example-html",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Satrain in one HTML file: no build tool and no framework.",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "vite preview --port 3011",
+    "typecheck": "echo \"example: plain HTML\"",
+    "test": "echo \"example: covered by build + e2e\""
+  },
+  "devDependencies": {
+    "@satrain/element": "0.1.0",
+    "vite": "^7.0.0"
+  }
+}

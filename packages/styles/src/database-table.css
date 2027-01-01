@@ -1,0 +1,490 @@
+@layer satrain.ui {
+  /* Table (docs/internals/database.md §4) ------------------------------------------------------------------------ */
+  :where(.satrain-root .satrain-db-table) {
+    position: relative;
+  }
+  /* More columns than fit: the edge they run under fades, so that a cut column does not look like the last one. */
+  :where(.satrain-root .satrain-db-table[data-more-end])::after,
+  :where(.satrain-root .satrain-db-table[data-more-start])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: 4;
+    inline-size: var(--satrain-space-6);
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-table[data-more-end])::after {
+    inset-inline-end: 0;
+    background: linear-gradient(to left, var(--satrain-bg), transparent);
+  }
+  :where(.satrain-root .satrain-db-table[data-more-end]:dir(rtl))::after {
+    background: linear-gradient(to right, var(--satrain-bg), transparent);
+  }
+  :where(.satrain-root .satrain-db-table[data-more-start])::before {
+    inset-inline-start: var(--satrain-db-frozen, 0);
+    inline-size: var(--satrain-space-3);
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--satrain-fg) 8%, transparent),
+      transparent
+    );
+  }
+  :where(.satrain-root .satrain-db-table[data-more-start]:dir(rtl))::before {
+    background: linear-gradient(
+      to left,
+      color-mix(in srgb, var(--satrain-fg) 8%, transparent),
+      transparent
+    );
+  }
+  :where(.satrain-root .satrain-db-grid) {
+    --satrain-db-line: color-mix(in srgb, var(--satrain-border) 70%, transparent);
+    position: relative;
+    min-inline-size: 100%;
+  }
+  :where(.satrain-root .satrain-db-row) {
+    display: grid;
+    align-items: stretch;
+    min-inline-size: 100%;
+    background: var(--satrain-bg);
+    border-block-end: var(--satrain-border-width) solid var(--satrain-db-line);
+  }
+  /* A row that comes or goes while scrolling is the only thing the browser lays out and restyles again. */
+  :where(.satrain-root .satrain-db-body > .satrain-db-row) {
+    position: absolute;
+    inset-inline-start: 0;
+    contain: layout style;
+  }
+  /* The cell being edited may be taller than its row: it covers the rows below. */
+  :where(.satrain-root .satrain-db-body > .satrain-db-row:focus-within) {
+    z-index: 1;
+  }
+  :where(.satrain-root .satrain-db-row--head) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    /* A cell never outgrows the row: the frozen ones are opaque and would cover the line below. */
+    grid-template-rows: 100%;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-db-line);
+  }
+  :where(.satrain-root .satrain-db-row--foot) {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 3;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-db-line);
+    border-block-end: 0;
+    margin-block-start: calc(-1 * var(--satrain-border-width));
+  }
+  /* Frozen cells hide what runs under them, so a row's tints are laid over its own background. */
+  /* A finger leaves its `:hover` behind on the row it touched. */
+  @media (hover: hover) {
+    :where(.satrain-root .satrain-db-body > .satrain-db-row:hover:not(.satrain-db-row--group)) {
+      background: color-mix(in srgb, var(--satrain-fg) 2.5%, var(--satrain-bg));
+    }
+  }
+  :where(.satrain-root .satrain-db-body > .satrain-db-row[data-selected]) {
+    background: color-mix(in srgb, var(--satrain-accent) 7%, var(--satrain-bg));
+  }
+  :where(.satrain-root .satrain-db-th),
+  :where(.satrain-root .satrain-db-td) {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    padding-inline: var(--satrain-space-2);
+    border-inline-end: var(--satrain-border-width) solid var(--satrain-db-line);
+    overflow: hidden;
+  }
+  /* Its name is cut by itself; the resize handle reaches past the column's line. */
+  :where(.satrain-root .satrain-db-th) {
+    overflow: visible;
+  }
+  :where(.satrain-root .satrain-db-td) {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: default;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.satrain-root .satrain-db-td--sum) {
+    border-inline-end-color: transparent;
+  }
+  :where(.satrain-root .satrain-db-td[data-title]) {
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-td[data-in-range]) {
+    background: color-mix(in srgb, var(--satrain-accent) 10%, var(--satrain-bg));
+  }
+  /* The current cell is marked while the table has the focus, or while its choices or its month are open beside it, and
+     not on a table nobody is using. */
+  :where(.satrain-root .satrain-db-td[data-open]),
+  :where(.satrain-root .satrain-db-body:focus-within .satrain-db-td[data-active]),
+  :where(.satrain-root .satrain-db-td:focus-visible) {
+    outline: 2px solid var(--satrain-accent);
+    outline-offset: -2px;
+    box-shadow: none;
+    border-radius: var(--satrain-radius-xs);
+  }
+  :where(.satrain-root .satrain-db-cell) {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+  :where(
+    .satrain-root
+      .satrain-db-cell
+      > span:not(.satrain-db-chips, .satrain-db-chip, .satrain-db-person)
+  ) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(
+    .satrain-root .satrain-db-td:is([data-type="number"], [data-result="number"]) .satrain-db-cell
+  ) {
+    justify-content: flex-end;
+    inline-size: 100%;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Digits stand under digits and points under points where every number ends, which is where a right-to-left column
+     begins. */
+  :where(
+    .satrain-root
+      .satrain-db-td:is([data-type="number"], [data-result="number"])
+      .satrain-db-cell:dir(rtl)
+  ) {
+    justify-content: flex-start;
+  }
+  /* Files are held over it. */
+  :where(.satrain-root .satrain-db-td[data-over]) {
+    background: var(--satrain-accent-subtle);
+    box-shadow: inset 0 0 0 1px var(--satrain-accent);
+  }
+  /* A number is typed where it stands. */
+  :where(.satrain-root .satrain-db-td[data-type="number"] .satrain-db-cell-input) {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(
+    .satrain-root
+      .satrain-db-th:is([data-type="number"], [data-result="number"])
+      .satrain-db-th__label
+  ) {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+  }
+  :where(
+    .satrain-root
+      .satrain-db-th:is([data-type="number"], [data-result="number"])
+      .satrain-db-th__label:dir(rtl)
+  ) {
+    flex-direction: row;
+  }
+  :where(.satrain-root .satrain-db-td[data-type="checkbox"] .satrain-db-cell) {
+    justify-content: center;
+    inline-size: 100%;
+    overflow: visible;
+  }
+  :where(.satrain-root [data-frozen]) {
+    position: sticky;
+    z-index: 2;
+    background: inherit;
+  }
+
+  /* The start of a row: its number, which gives way to a box to pick it and a handle to move it. */
+  :where(.satrain-root .satrain-db-th--lead),
+  :where(.satrain-root .satrain-db-td--lead) {
+    padding-inline: 0;
+    border-inline-end: 0;
+    overflow: hidden;
+  }
+  :where(.satrain-root .satrain-db-pick) {
+    position: relative;
+    display: inline-grid;
+    flex: 1 0 1.75rem; /* as wide as the longest number needs */
+    place-items: center;
+    block-size: 100%;
+    margin-inline-start: 1.125rem;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-row__more ~ .satrain-db-pick) {
+    margin-inline-start: 0;
+  }
+  :where(.satrain-root .satrain-db-pick__n) {
+    grid-area: 1 / 1;
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-db-pick input) {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin: 0;
+    border: 1.5px solid var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-sm);
+    appearance: none;
+    background: var(--satrain-bg);
+    color: var(--satrain-fg-on-accent);
+    opacity: 0;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-pick input:is(:checked, :indeterminate)) {
+    border-color: var(--satrain-accent);
+    background: var(--satrain-accent);
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-pick input:checked)::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 0.25rem;
+    border: solid currentcolor;
+    border-width: 0 0 1.5px 1.5px;
+    rotate: -45deg;
+    translate: 0 -1px;
+  }
+  :where(.satrain-root .satrain-db-pick input:indeterminate)::before {
+    content: "";
+    inline-size: 0.5rem;
+    block-size: 1.5px;
+    background: currentcolor;
+  }
+  :where(.satrain-root .satrain-db-row:hover .satrain-db-pick input),
+  :where(.satrain-root .satrain-db-pick input:focus-visible),
+  :where(.satrain-root .satrain-db-grid[data-picking] .satrain-db-pick input) {
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-pick input:focus-visible) {
+    outline: 2px solid var(--satrain-accent);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-db-row:hover .satrain-db-pick__n),
+  :where(
+    .satrain-root .satrain-db-pick:has(input:is(:checked, :focus-visible)) .satrain-db-pick__n
+  ),
+  :where(.satrain-root .satrain-db-grid[data-picking] .satrain-db-pick__n) {
+    visibility: hidden;
+  }
+  :where(.satrain-root .satrain-db-td--lead .satrain-db-row__more) {
+    flex: none;
+    inline-size: 1.125rem;
+    min-inline-size: 0;
+    block-size: 1.5rem;
+    min-block-size: 0;
+    padding: 0;
+    border-radius: var(--satrain-radius-sm);
+    color: var(--satrain-fg-subtle);
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-grip) {
+    cursor: grab;
+    touch-action: manipulation; /* the handles stand in a column at the edge, where a thumb scrolls */
+  }
+  :where(.satrain-root .satrain-db-row__more .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-row:hover .satrain-db-row__more),
+  :where(.satrain-root .satrain-db-row__more:is(:focus-visible, [aria-expanded="true"])) {
+    opacity: 1;
+  }
+  /* Nothing matches: that is said under the names of the fields, not under a way to write something new. */
+  :where(.satrain-root .satrain-db[data-unmatched] .satrain-db-addrow) {
+    display: none;
+  }
+  /* "Open": over the end of the name, only under the pointer, so that a long name keeps the whole cell. */
+  :where(.satrain-root .satrain-db-open) {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--satrain-space-1);
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-bg);
+    color: var(--satrain-fg-muted);
+    translate: 0 -50%;
+    opacity: 0;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-open:hover) {
+    background: var(--satrain-bg-muted);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-db-open .satrain-icon) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+  :where(.satrain-root .satrain-db-row:hover .satrain-db-open),
+  :where(.satrain-root .satrain-db-open:focus-visible) {
+    opacity: 1;
+  }
+
+  /* Column headers */
+  :where(.satrain-root .satrain-db-th__label) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    font-weight: 500;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-th:hover) {
+    background: color-mix(in srgb, var(--satrain-fg) 3%, var(--satrain-bg));
+  }
+  :where(.satrain-root .satrain-db-th--lead:hover) {
+    background: inherit;
+  }
+  :where(.satrain-root .satrain-db-field-icon) {
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-root .satrain-db-th__name) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-th__sort) {
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    color: var(--satrain-accent);
+  }
+  /* Over the end of the name: nothing moves when it comes. */
+  :where(.satrain-root .satrain-db-th__menu) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--satrain-space-1);
+    inline-size: 1.5rem;
+    min-inline-size: 0;
+    block-size: 1.5rem;
+    min-block-size: 0;
+    margin-block: auto;
+    background: color-mix(in srgb, var(--satrain-fg) 3%, var(--satrain-bg));
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-th__menu .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-th:hover .satrain-db-th__menu),
+  :where(.satrain-root .satrain-db-th__menu:is(:focus-visible, [aria-expanded="true"])) {
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-th__resize) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: -5px;
+    z-index: 2;
+    inline-size: 9px;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  :where(.satrain-root .satrain-db-th__resize)::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 3px;
+    inline-size: 2px;
+    background: var(--satrain-accent);
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-th__resize:is(:hover, :focus-visible, :active))::after {
+    opacity: 1;
+  }
+  :where(.satrain-root .satrain-db-th__resize:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-td--lead),
+    :where(.satrain-root .satrain-db-th--lead) {
+      padding-inline: 0;
+    }
+    /* One place for the handle and the box: the boxes come while rows are being picked (from the row's menu). */
+    :where(.satrain-root .satrain-db-pick) {
+      inline-size: var(--satrain-hit-target);
+      margin-inline-start: 0;
+    }
+    :where(.satrain-root .satrain-db-pick__n),
+    :where(.satrain-root .satrain-db-grid:not([data-picking]) .satrain-db-pick),
+    :where(.satrain-root .satrain-db-grid[data-picking] .satrain-db-row__more) {
+      display: none;
+    }
+    /* One handle for a finger: a tap opens the row's menu, a drag moves the row. */
+    :where(.satrain-root .satrain-db-td--lead .satrain-db-row__more) {
+      inline-size: var(--satrain-hit-target);
+      block-size: 100%;
+      opacity: 1;
+    }
+    :where(.satrain-root .satrain-db-th__menu) {
+      inline-size: var(--satrain-hit-target);
+      block-size: 100%;
+      background: transparent;
+      opacity: 1;
+    }
+    :where(.satrain-root .satrain-db-th__label) {
+      padding-inline-end: var(--satrain-space-8);
+    }
+    /* The lines of the grid take a pixel of the row: a finger may land on them too. */
+    :where(
+        .satrain-root .satrain-db-th__label,
+        .satrain-root .satrain-db-th__menu,
+        .satrain-root .satrain-db-sum
+      )::before {
+      position: absolute;
+      inset: -1px 0;
+      content: "";
+    }
+    :where(.satrain-root .satrain-db-th__label, .satrain-root .satrain-db-sum) {
+      position: relative;
+    }
+    :where(.satrain-root button.satrain-db__name) {
+      min-block-size: var(--satrain-hit-target);
+    }
+    /* Straddles the column line: wide enough for a finger, without covering the column's menu. */
+    :where(.satrain-root .satrain-db-th__resize) {
+      inset-inline-end: -0.75rem;
+      inline-size: 1.5rem;
+    }
+    :where(.satrain-root .satrain-db-th__resize)::after {
+      inset-inline-start: 0.6875rem;
+    }
+    :where(.satrain-root .satrain-db-open) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(
+        .satrain-root .satrain-db-th__menu,
+        .satrain-root .satrain-db-row__more,
+        .satrain-root .satrain-db-open,
+        .satrain-root .satrain-db-sum__hint
+      ) {
+      transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+    :where(.satrain-root .satrain-db-th__resize)::after {
+      transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out) 40ms;
+    }
+    :where(.satrain-root .satrain-db-group__chev) {
+      transition: rotate var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+  }
+}

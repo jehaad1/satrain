@@ -1,0 +1,31 @@
+{
+  "_": "First-load JavaScript in KB, gzip, React included, of a Vite app that renders one editor. `element` is the ready folder a page without a build tool loads, with the stylesheet inside. A build above `ceiling` (plus 1 KB) fails. `target` is the next goal. A ceiling goes down with npm run size -- --update. It goes up only by hand, with the reason in docs/internals/profiles.md.",
+  "shadow": {
+    "target": 20,
+    "ceiling": 30
+  },
+  "blocks": {
+    "target": 325,
+    "ceiling": 344
+  },
+  "mini": {
+    "target": 250,
+    "ceiling": 258
+  },
+  "comment": {
+    "target": 252,
+    "ceiling": 265
+  },
+  "chat": {
+    "target": 252,
+    "ceiling": 263
+  },
+  "core-chat": {
+    "target": 165,
+    "ceiling": 176
+  },
+  "element": {
+    "target": 360,
+    "ceiling": 371
+  }
+}

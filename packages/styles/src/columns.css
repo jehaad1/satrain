@@ -1,0 +1,133 @@
+/* Text side by side, and the line between two columns that makes them wider and narrower. */
+@layer satrain.content {
+  :where(.satrain-prose .satrain-columns) {
+    /* Half of it is for the line between the two, half for the handle of a block in the next one. */
+    --_gap: 2.75rem;
+    /* The least room for all of them side by side; an editor narrower than that (a phone, a panel) has them one under
+       another. The wrapping asks for it (`flex-basis` below), so it goes by the row's own width and not the window's. */
+    --_side: 26rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--satrain-block-gap) var(--_gap);
+  }
+  :where(.satrain-prose .satrain-columns:has(> :nth-child(3))) {
+    --_side: 32rem;
+  }
+  :where(.satrain-prose .satrain-columns:has(> :nth-child(4))) {
+    --_side: 38rem;
+  }
+  :where(.satrain-prose .satrain-columns:has(> :nth-child(5))) {
+    --_side: 42rem;
+  }
+  :where(.satrain-prose .satrain-columns[data-gap="sm"]) {
+    --_gap: var(--satrain-space-3);
+  }
+  :where(.satrain-prose .satrain-columns[data-gap="lg"]) {
+    --_gap: var(--satrain-space-12);
+  }
+  :where(.satrain-prose .satrain-column) {
+    /* Below nothing with enough room, wider than any row without. */
+    flex: 1 1 calc((var(--_side) - 100%) * 999);
+    min-inline-size: 0;
+  }
+}
+
+@layer satrain.ui {
+  /* As wide as the gap, so there is no need to aim; what is seen of it is the thin line in its middle. */
+  :where(.satrain-column-line) {
+    position: fixed;
+    inset-block-start: 0;
+    left: 0; /* satrain-allow: moved by a distance on the screen, the same in both directions */
+    z-index: calc(var(--satrain-z-handle) - 1);
+    display: grid;
+    justify-items: center;
+    cursor: col-resize;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    animation: satrain-column-line-in var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-column-line)::before {
+    content: "";
+    inline-size: 2px;
+    block-size: 100%;
+    background: var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    transition:
+      background-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      scale var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-column-line:hover, .satrain-column-line[data-dragging])::before {
+    background: var(--satrain-accent);
+  }
+  :where(.satrain-column-line[data-dragging])::before {
+    scale: 1.5 1;
+  }
+  @keyframes satrain-column-line-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Out of a hundred, what each side has while the line is moved: in the gap, so no word is covered. */
+  :where(.satrain-column-line__share) {
+    position: absolute;
+    inset-block-start: clamp(0.875rem, var(--_y, 50%), 100% - 0.875rem);
+    color: var(--satrain-accent);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    translate: 0 -50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-column-line__share:first-child) {
+    inset-inline-end: calc(50% + 0.25rem);
+  }
+  :where(.satrain-column-line__share:nth-child(2)) {
+    inset-inline-start: calc(50% + 0.25rem);
+  }
+  :where(.satrain-column-line[data-dragging] .satrain-column-line__share) {
+    opacity: 1;
+  }
+  /* A column more, at the head of the line and clear of it. */
+  :where(.satrain-column-line__add) {
+    position: absolute;
+    inset-block-end: 100%;
+    display: grid;
+    place-items: center;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    padding: 0;
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    color: var(--satrain-fg-muted);
+    cursor: pointer;
+    transition: background-color var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-column-line__add)::before,
+  :where(.satrain-column-line__add)::after {
+    content: "";
+    grid-area: 1 / 1;
+    inline-size: 0.625rem;
+    block-size: 1.5px;
+    background: currentcolor;
+  }
+  :where(.satrain-column-line__add)::after {
+    rotate: 90deg;
+  }
+  :where(.satrain-column-line__add:hover) {
+    background: var(--satrain-accent);
+    border-color: transparent;
+    color: var(--satrain-fg-on-accent);
+  }
+  :where(.satrain-column-line[data-dragging] .satrain-column-line__add) {
+    visibility: hidden;
+  }
+}

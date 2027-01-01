@@ -1,0 +1,57 @@
+{
+  "name": "@satrain/export",
+  "version": "0.1.0",
+  "description": "Satrain export and import: DOCX, and table CSV and XLSX.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://satrain.jehaad.com",
+  "bugs": {
+    "url": "https://github.com/jehaad1/satrain/issues"
+  },
+  "keywords": [
+    "satrain",
+    "rich-text",
+    "block-editor",
+    "arabic",
+    "rtl",
+    "docx",
+    "csv",
+    "xlsx"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/satrain.git",
+    "directory": "packages/export"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@satrain/core": "0.1.0"
+  }
+}

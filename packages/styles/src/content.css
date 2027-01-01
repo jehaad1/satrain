@@ -1,0 +1,460 @@
+@layer satrain.content {
+  /* ProseMirror essentials (the engine ships no CSS of its own here: injectCSS is off). */
+  :where(.ProseMirror) {
+    position: relative;
+    outline: none;
+  }
+  /* The same spaces and letter shapes in a saved page, or its lines break elsewhere (EC-BID-17). */
+  :where(.ProseMirror, .satrain-content > .satrain-prose) {
+    word-wrap: break-word;
+    white-space: break-spaces;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0;
+  }
+  :where(.ProseMirror pre, .satrain-content > .satrain-prose pre) {
+    white-space: pre-wrap;
+  }
+  /* Only where something is placed in the item: in a relative one Safari tints the whole line, and its words once more. */
+  :where(.ProseMirror li[data-checked], .ProseMirror li.satrain-block-selected) {
+    position: relative;
+  }
+  :where(.ProseMirror img.ProseMirror-separator) {
+    display: inline;
+    border: 0;
+    margin: 0;
+  }
+  :where(.ProseMirror-gapcursor) {
+    display: none;
+    pointer-events: none;
+    position: absolute;
+    margin-block-start: -2px;
+  }
+  :where(.ProseMirror-gapcursor::after) {
+    content: "";
+    display: block;
+    position: absolute;
+    inset-block-start: -2px;
+    inline-size: 20px;
+    border-block-start: 1px solid var(--satrain-caret);
+    animation: satrain-blink 1.1s steps(2, start) infinite;
+  }
+  :where(.ProseMirror-focused .ProseMirror-gapcursor) {
+    display: block;
+  }
+  @keyframes satrain-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  /* The prose surface */
+  :where(.satrain-prose) {
+    padding-block: var(--satrain-page-start) var(--satrain-page-end);
+    caret-color: var(--satrain-caret);
+    font-size: var(--satrain-prose-size);
+    line-height: var(--satrain-lh-normal);
+    color: var(--satrain-fg);
+    overflow-wrap: anywhere;
+  }
+  :where(.satrain-prose)::selection,
+  :where(.satrain-prose *)::selection {
+    background: var(--satrain-selection-bg);
+  }
+  /* Selected blocks are tinted; the browser's marking of their text would be a second selection on top. */
+  :where(.ProseMirror-hideselection)::selection,
+  :where(.ProseMirror-hideselection *)::selection {
+    background: transparent;
+  }
+  :where(.satrain-prose.ProseMirror-hideselection) {
+    caret-color: var(--satrain-caret-hidden);
+  }
+  /* A field inside the selected block still shows where one types. */
+  :where(.satrain-prose.ProseMirror-hideselection) :is(input, textarea, [contenteditable="true"]) {
+    caret-color: var(--satrain-caret);
+  }
+  /* Direction: blocks without an explicit dir resolve it from their first strong character. */
+  :where(.satrain-prose) :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, summary):not([dir]) {
+    unicode-bidi: plaintext;
+  }
+  :where(.satrain-prose) [data-align="center"] {
+    text-align: center;
+  }
+  :where(.satrain-prose) [data-align="end"] {
+    text-align: end;
+  }
+  :where(.satrain-prose) [data-align="justify"] {
+    text-align: justify;
+  }
+  :where(.satrain-prose) [data-line-height="tight"] {
+    line-height: var(--satrain-lh-tight);
+  }
+  :where(.satrain-prose) [data-line-height="relaxed"] {
+    line-height: var(--satrain-lh-relaxed);
+  }
+  :where(.satrain-prose) [data-line-height="loose"] {
+    line-height: var(--satrain-lh-loose);
+  }
+
+  /* Blocks */
+  :where(.satrain-prose p) {
+    margin-block: 0;
+    min-block-size: 1lh;
+  }
+  :where(.satrain-prose :is(h1, h2, h3, h4, h5, h6)) {
+    margin-block: 0;
+    line-height: var(--satrain-h-lh);
+    text-wrap: balance;
+    scroll-margin-block-start: var(--satrain-space-12);
+  }
+  :where(.satrain-prose h1) {
+    font-size: var(--satrain-h1-size);
+    font-weight: var(--satrain-h1-weight);
+  }
+  :where(.satrain-prose h2) {
+    font-size: var(--satrain-h2-size);
+    font-weight: var(--satrain-h2-weight);
+  }
+  :where(.satrain-prose h3) {
+    font-size: var(--satrain-h3-size);
+    font-weight: var(--satrain-h3-weight);
+  }
+  :where(.satrain-prose h4) {
+    font-size: var(--satrain-h4-size);
+    font-weight: var(--satrain-h4-weight);
+  }
+  :where(.satrain-prose h5) {
+    font-size: var(--satrain-h5-size);
+    font-weight: var(--satrain-h5-weight);
+  }
+  :where(.satrain-prose h6) {
+    font-size: var(--satrain-h6-size);
+    font-weight: var(--satrain-h6-weight);
+    color: var(--satrain-fg-muted);
+  }
+
+  /* The bar is as tall as the words; the words are the text of the page, not a dimmed aside. */
+  :where(.satrain-prose blockquote) {
+    margin-inline: 0;
+    padding-inline-start: calc(var(--satrain-marker) - 3px);
+    border-inline-start: 3px solid var(--satrain-fg);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-prose hr) {
+    margin-block: 0;
+    border: 0;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-prose pre) {
+    direction: ltr;
+    margin-block: 0;
+    padding: var(--satrain-space-4) var(--satrain-space-5);
+    overflow-x: auto;
+    background: var(--satrain-bg-subtle);
+    border-radius: var(--satrain-radius-lg);
+    font-family: var(--satrain-font-mono);
+    font-size: 0.8125em;
+    line-height: 1.7;
+    tab-size: 2;
+    text-align: start;
+  }
+
+  /* Lists */
+  :where(.satrain-prose :is(ul, ol)) {
+    margin-block: 0;
+    padding-inline-start: var(--satrain-marker);
+  }
+
+  /* One rhythm, in one place and after every reset above (so both builds agree: the flat one gives these rules
+     specificity), and the same wherever blocks stand: on the page, in a column, a callout, a toggle or a quote. Items of
+     a list are nearly one text, paragraphs keep a small gap, a block with a surface of its own has more air, and a
+     heading stands clear of what came before and close to what it names. Margins collapse, so of two neighbors the one
+     that asks for more air gets it. The first block has nothing to stand off from.
+     Toggles one after another read as a list, so they ask for a list's gap and their neighbors for the usual one. */
+  :where(
+    .satrain-prose > :not(:first-child),
+    .satrain-prose
+      :is(blockquote, .satrain-callout__body, .satrain-column, .satrain-toggle__content)
+      > :not(:first-child)
+  ) {
+    margin-block-start: var(--satrain-block-gap);
+  }
+  :where(
+    .satrain-prose > :is(p, ul, ol, blockquote):not(:last-child),
+    .satrain-prose
+      :is(blockquote, .satrain-callout__body, .satrain-column, .satrain-toggle__content)
+      > :is(p, ul, ol, blockquote):not(:last-child)
+  ) {
+    margin-block-end: var(--satrain-block-gap);
+  }
+  :where(.satrain-prose .satrain-toggle:not(:first-child)) {
+    margin-block-start: var(--satrain-item-gap);
+  }
+  :where(
+    .satrain-prose > :is(h1, h2, h3, h4, h5, h6):not(:first-child),
+    .satrain-prose
+      :is(blockquote, .satrain-callout__body, .satrain-column, .satrain-toggle__content)
+      > :is(h1, h2, h3, h4, h5, h6):not(:first-child)
+  ) {
+    /* Air for what a heading starts, asked by its own size, up to a line and a half of text more: a very large title
+       would push the block over it out of its sight. */
+    margin-block-start: min(1.35em, calc(var(--satrain-prose-size) * 2.25));
+  }
+  /* A title is followed by more air than a line of text is: its own size asks for it. */
+  :where(.satrain-prose > h1:not(:last-child)) {
+    margin-block-end: calc(var(--satrain-prose-size) * 0.95);
+  }
+  /* Columns are a surface without a color: what stands above and below keeps clear of all of them alike. */
+  :where(.satrain-prose .satrain-columns:not(:first-child)) {
+    margin-block-start: var(--satrain-surface-gap);
+  }
+  :where(.satrain-prose .satrain-columns:not(:last-child)) {
+    margin-block-end: var(--satrain-surface-gap);
+  }
+  :where(.satrain-prose hr) {
+    margin-block: calc(var(--satrain-surface-gap) * 1.6);
+  }
+  :where(.satrain-prose)
+    :is(
+      pre,
+      .satrain-code,
+      .satrain-callout,
+      .satrain-toc,
+      .tableWrapper,
+      .satrain-figure,
+      .satrain-file,
+      .satrain-bookmark,
+      .satrain-island,
+      div.satrain-math
+    ):not(.satrain-code > pre):where(
+      :not(:is(td, th, .satrain-callout__body, .satrain-column) > :last-child)
+    ) {
+    margin-block-end: var(--satrain-surface-gap);
+  }
+  /* Below a table lies the bar that adds rows; the next block may have a background. */
+  :where(.satrain-prose) .tableWrapper:not(:last-child) {
+    margin-block-end: max(var(--satrain-surface-gap), var(--satrain-space-6));
+  }
+  :where(.satrain-prose)
+    :is(
+      pre,
+      .satrain-code,
+      .satrain-callout,
+      .satrain-toc,
+      .tableWrapper,
+      .satrain-figure,
+      .satrain-file,
+      .satrain-bookmark,
+      .satrain-island,
+      div.satrain-math
+    ):not(:first-child, .satrain-code > pre) {
+    margin-block-start: var(--satrain-surface-gap);
+  }
+  /* Marker styles are explicit: hosts reset `list-style` (preflight, normalize) and the UA default must not be relied on. */
+  :where(.satrain-prose ul) {
+    list-style-type: disc;
+  }
+  :where(.satrain-prose ul ul) {
+    list-style-type: circle;
+  }
+  :where(.satrain-prose ul ul ul) {
+    list-style-type: square;
+  }
+  :where(.satrain-prose ol) {
+    list-style-type: decimal;
+  }
+  /* Opt-in Arabic-Indic digits for the markers; the text itself is never rewritten (EC-LST-11). */
+  :where(.satrain-root[data-satrain-numerals="arab"] .satrain-prose ol) {
+    list-style-type: arabic-indic;
+  }
+  :where(.satrain-prose ol ol) {
+    list-style-type: lower-alpha;
+  }
+  :where(.satrain-prose ol ol ol) {
+    list-style-type: lower-roman;
+  }
+  /* Safari gives an item the side of its list (`-webkit-match-parent`): an Arabic task in an English page stood left. */
+  :where(.satrain-prose li) {
+    text-align: inherit;
+  }
+  :where(.satrain-prose li:not(:first-child)) {
+    margin-block-start: var(--satrain-item-gap);
+  }
+  :where(.satrain-prose li::marker) {
+    color: var(--satrain-fg-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-prose li > :is(ul, ol, p):not(:first-child)),
+  :where(.satrain-prose li[data-checked] > div > :is(ul, ol, p):not(:first-child)) {
+    margin-block-start: var(--satrain-item-gap);
+  }
+  :where(.satrain-prose ul[data-type="taskList"]) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  /* Task items are found by `data-checked` (the node view has no `data-type`); the input IS the box in both renderings.
+     The box is centered in the marker column and on the first line, whatever the size of the text. */
+  :where(.satrain-prose li[data-checked]) {
+    display: flex;
+    align-items: flex-start;
+  }
+  :where(.satrain-prose li[data-checked] > label) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--satrain-marker);
+    block-size: 1lh;
+    margin: 0;
+    /* The column's words start where a bullet's do: the box leans to the outer side by the same bit as a bullet. */
+    padding-inline-end: 0.3em;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.satrain-prose li[data-checked] > label > input) {
+    position: relative;
+    flex: none;
+    appearance: none;
+    inline-size: 1.0625em;
+    block-size: 1.0625em;
+    margin: 0;
+    padding: 0;
+    border: 1.5px solid var(--satrain-border-strong);
+    border-radius: 0.3em;
+    background: transparent;
+    cursor: pointer;
+    transition:
+      background var(--satrain-duration-fast) var(--satrain-ease-out),
+      border-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      scale var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  @supports (corner-shape: squircle) {
+    :where(.satrain-prose li[data-checked] > label > input) {
+      border-radius: 0.42em;
+    }
+  }
+  /* By finger the box answers in 44 px around it (the drawing keeps its size, and the rows their rhythm). */
+  @media (pointer: coarse) {
+    :where(.satrain-prose li[data-checked] > label > input)::before {
+      position: absolute;
+      inset: calc((1.0625em - 44px) / 2);
+      content: "";
+    }
+  }
+  :where(.satrain-prose li[data-checked] > label > input + span:empty) {
+    display: none;
+  }
+  :where(.satrain-prose li[data-checked] > label > input:hover) {
+    border-color: var(--satrain-accent);
+    background: var(--satrain-accent-subtle);
+  }
+  :where(.satrain-prose li[data-checked] > label > input:active) {
+    scale: 0.9;
+  }
+  :where(.satrain-prose li[data-checked] > label > input:checked) {
+    background: var(--satrain-accent);
+    border-color: var(--satrain-accent);
+  }
+  /* The tick is always there. It is drawn by a pen, short stroke first, and goes at once when the box is cleared. */
+  :where(.satrain-prose li[data-checked] > label > input)::after {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    background: var(--satrain-fg-on-accent);
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.9 9.4l2.8 2.8 5.5-6'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    clip-path: inset(0 78% 0 0);
+    opacity: 0;
+    transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose li[data-checked] > label > input:checked)::after {
+    clip-path: inset(0);
+    opacity: 1;
+    transition: clip-path var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose li[data-checked] > label > input:focus-visible) {
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-prose li[data-checked] > div) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  /* A done task steps back by its color alone and stays easy to read (EC-LST-09); its sub-tasks keep their own state. */
+  :where(.satrain-prose li[data-checked] > div > :not(ul, ol)) {
+    transition: color var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose li[data-checked="true"] > div > :not(ul, ol)) {
+    color: var(--satrain-fg-muted);
+  }
+
+  /* Marks */
+  :where(.satrain-prose a) {
+    color: var(--satrain-fg-link);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentcolor 35%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    transition: text-decoration-color var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose a:hover) {
+    text-decoration-color: currentcolor;
+  }
+  /* Inline marks never depend on UA styles either (a reset-everything sheet flattens them). */
+  :where(.satrain-prose :is(strong, b)) {
+    font-weight: 700;
+  }
+  :where(.satrain-prose :is(em, i)) {
+    font-style: italic;
+  }
+  :where(.satrain-prose u) {
+    text-decoration: underline;
+  }
+  :where(.satrain-prose :is(s, del)) {
+    text-decoration: line-through;
+  }
+  :where(.satrain-prose code) {
+    padding: 0.15em 0.35em;
+    background: var(--satrain-bg-muted);
+    border-radius: 0.35em;
+    font-family: var(--satrain-font-mono);
+    font-size: 0.86em;
+    box-decoration-break: clone;
+    unicode-bidi: isolate;
+  }
+  /* A code block is one surface: its lines are not chips of their own. */
+  :where(.satrain-prose pre code) {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+  }
+  :where(.satrain-prose mark) {
+    padding-block: 0.1em;
+    padding-inline: 0.15em;
+    background: var(--satrain-yellow-mark);
+    color: var(--satrain-mark-ink);
+    border-radius: 0.25em;
+    box-decoration-break: clone;
+  }
+  :where(.satrain-prose sub, .satrain-prose sup) {
+    font-size: 0.75em;
+    line-height: 0;
+  }
+  /* Italic has no slant in Arabic script: emphasize with a dotted underline instead. */
+  :where(.satrain-prose :dir(rtl) em, .satrain-prose [data-auto-dir="rtl"] em) {
+    font-style: normal;
+    font-synthesis: none;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.25em;
+  }
+  :where(.satrain-prose [data-auto-dir="ltr"] em) {
+    font-style: italic;
+    font-synthesis: style;
+    text-decoration: none;
+  }
+
+  :where(.satrain-prose[contenteditable="false"]) {
+    cursor: default;
+  }
+}

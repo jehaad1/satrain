@@ -1,0 +1,12 @@
+The document model has schema version 1.
+Blocks and marks you may use:
+- block `paragraph`: A paragraph of text. (attrs: textAlign: start|center|end|justify)
+- mark `bold`: Bold text. Markdown: "**words**"
+- mark `italic`: Italic text. Markdown: "*words*"
+- mark `underline`: Underlined text.
+- mark `strike`: Strikethrough text. Markdown: "~~words~~"
+- mark `code`: Inline code. Markdown: "`code`"
+- mark `link`: A hyperlink. (attrs: href: URL (http/https/mailto/tel or relative); title: optional) Markdown: "[words](https://example.com)"
+- block `hardBreak`: A line break. Markdown: "One line\\\nnext line"
+Where a tool takes Markdown, write blocks exactly as in these examples (the quotes and \n are JSON). HTML tags are not understood.
+Operations: insert_blocks, update_block, delete_blocks, move_blocks, turn_into, sort_blocks, replace_text. Every block has a stable `id`; address blocks by id, never by position.

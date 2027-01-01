@@ -1,0 +1,211 @@
+{
+  "name": "@satrain/locales",
+  "version": "0.1.0",
+  "description": "Forty languages for the Satrain editor, one import each.",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://satrain.jehaad.com",
+  "bugs": {
+    "url": "https://github.com/jehaad1/satrain/issues"
+  },
+  "keywords": [
+    "satrain",
+    "rich-text",
+    "block-editor",
+    "i18n",
+    "l10n",
+    "locales",
+    "translations",
+    "languages",
+    "rtl"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bg": {
+      "types": "./dist/bg.d.ts",
+      "import": "./dist/bg.js"
+    },
+    "./bn": {
+      "types": "./dist/bn.d.ts",
+      "import": "./dist/bn.js"
+    },
+    "./ca": {
+      "types": "./dist/ca.d.ts",
+      "import": "./dist/ca.js"
+    },
+    "./cs": {
+      "types": "./dist/cs.d.ts",
+      "import": "./dist/cs.js"
+    },
+    "./da": {
+      "types": "./dist/da.d.ts",
+      "import": "./dist/da.js"
+    },
+    "./de": {
+      "types": "./dist/de.d.ts",
+      "import": "./dist/de.js"
+    },
+    "./el": {
+      "types": "./dist/el.d.ts",
+      "import": "./dist/el.js"
+    },
+    "./es": {
+      "types": "./dist/es.d.ts",
+      "import": "./dist/es.js"
+    },
+    "./fa": {
+      "types": "./dist/fa.d.ts",
+      "import": "./dist/fa.js"
+    },
+    "./fi": {
+      "types": "./dist/fi.d.ts",
+      "import": "./dist/fi.js"
+    },
+    "./fr": {
+      "types": "./dist/fr.d.ts",
+      "import": "./dist/fr.js"
+    },
+    "./he": {
+      "types": "./dist/he.d.ts",
+      "import": "./dist/he.js"
+    },
+    "./hi": {
+      "types": "./dist/hi.d.ts",
+      "import": "./dist/hi.js"
+    },
+    "./hr": {
+      "types": "./dist/hr.d.ts",
+      "import": "./dist/hr.js"
+    },
+    "./hu": {
+      "types": "./dist/hu.d.ts",
+      "import": "./dist/hu.js"
+    },
+    "./id": {
+      "types": "./dist/id.d.ts",
+      "import": "./dist/id.js"
+    },
+    "./it": {
+      "types": "./dist/it.d.ts",
+      "import": "./dist/it.js"
+    },
+    "./ja": {
+      "types": "./dist/ja.d.ts",
+      "import": "./dist/ja.js"
+    },
+    "./ko": {
+      "types": "./dist/ko.d.ts",
+      "import": "./dist/ko.js"
+    },
+    "./lt": {
+      "types": "./dist/lt.d.ts",
+      "import": "./dist/lt.js"
+    },
+    "./ms": {
+      "types": "./dist/ms.d.ts",
+      "import": "./dist/ms.js"
+    },
+    "./nb": {
+      "types": "./dist/nb.d.ts",
+      "import": "./dist/nb.js"
+    },
+    "./nl": {
+      "types": "./dist/nl.d.ts",
+      "import": "./dist/nl.js"
+    },
+    "./pl": {
+      "types": "./dist/pl.d.ts",
+      "import": "./dist/pl.js"
+    },
+    "./pt-BR": {
+      "types": "./dist/pt-BR.d.ts",
+      "import": "./dist/pt-BR.js"
+    },
+    "./pt-PT": {
+      "types": "./dist/pt-PT.d.ts",
+      "import": "./dist/pt-PT.js"
+    },
+    "./ro": {
+      "types": "./dist/ro.d.ts",
+      "import": "./dist/ro.js"
+    },
+    "./ru": {
+      "types": "./dist/ru.d.ts",
+      "import": "./dist/ru.js"
+    },
+    "./sk": {
+      "types": "./dist/sk.d.ts",
+      "import": "./dist/sk.js"
+    },
+    "./sr": {
+      "types": "./dist/sr.d.ts",
+      "import": "./dist/sr.js"
+    },
+    "./sv": {
+      "types": "./dist/sv.d.ts",
+      "import": "./dist/sv.js"
+    },
+    "./th": {
+      "types": "./dist/th.d.ts",
+      "import": "./dist/th.js"
+    },
+    "./tr": {
+      "types": "./dist/tr.d.ts",
+      "import": "./dist/tr.js"
+    },
+    "./uk": {
+      "types": "./dist/uk.d.ts",
+      "import": "./dist/uk.js"
+    },
+    "./ur": {
+      "types": "./dist/ur.d.ts",
+      "import": "./dist/ur.js"
+    },
+    "./vi": {
+      "types": "./dist/vi.d.ts",
+      "import": "./dist/vi.js"
+    },
+    "./zh-CN": {
+      "types": "./dist/zh-CN.d.ts",
+      "import": "./dist/zh-CN.js"
+    },
+    "./zh-TW": {
+      "types": "./dist/zh-TW.d.ts",
+      "import": "./dist/zh-TW.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/satrain.git",
+    "directory": "packages/locales"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@satrain/core": "0.1.0"
+  },
+  "devDependencies": {}
+}

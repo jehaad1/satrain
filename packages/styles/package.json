@@ -1,0 +1,70 @@
+{
+  "name": "@satrain/styles",
+  "version": "0.1.0",
+  "description": "Satrain CSS tokens, themes and layered component styles (zero JS).",
+  "license": "MIT",
+  "author": "Jehaad Aljohani",
+  "homepage": "https://satrain.jehaad.com",
+  "bugs": {
+    "url": "https://github.com/jehaad1/satrain/issues"
+  },
+  "keywords": [
+    "satrain",
+    "rich-text",
+    "block-editor",
+    "arabic",
+    "rtl",
+    "css",
+    "themes",
+    "dark-mode"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./text": {
+      "types": "./dist/text.d.ts",
+      "import": "./dist/text.js"
+    },
+    "./text/first": {
+      "types": "./dist/text-first.d.ts",
+      "import": "./dist/text-first.js"
+    },
+    "./text/later": {
+      "types": "./dist/text-later.d.ts",
+      "import": "./dist/text-later.js"
+    },
+    "./package.json": "./package.json",
+    "./satrain.css": "./dist/satrain.css",
+    "./*.css": "./dist/*.css"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "AGENTS.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jehaad1/satrain.git",
+    "directory": "packages/styles"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/build-css.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,145 @@
+@layer satrain.ui {
+  /* Dragging blocks: the copy at the pointer, the line where they go, the place they left ------------------ */
+  /* Nothing here that every block of a long page would inherit (`user-select`): the drag refuses a selection itself. */
+  :where(html.satrain-dragging) {
+    cursor: grabbing;
+  }
+  :where(html.satrain-copying) {
+    cursor: copy;
+  }
+  /* The handle of a block has nothing to do with the line that is moved beside it. */
+  :where(
+    html.satrain-resizing .satrain-handle,
+    html.satrain-dragging :is(.satrain-table-grip, .satrain-table-add):not([data-dragging])
+  ) {
+    visibility: hidden;
+  }
+  /* What is being dragged is lifted off the page: its place stays, faint. */
+  :where(.satrain-root[data-dragging] .satrain-prose .satrain-block-selected > table :is(th, td)) {
+    background-image: none;
+  }
+  :where(.satrain-root[data-dragging] .satrain-prose .satrain-block-selected) {
+    background-image: none;
+    box-shadow: none;
+    opacity: 0.28;
+    transition: opacity var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* The copy at the pointer: small, below the gap that is aimed at. */
+  :where(.satrain-drag-ghost) {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: var(--satrain-z-toast);
+    inline-size: max-content;
+    max-inline-size: 15rem;
+    pointer-events: none;
+    animation: satrain-lift var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-drag-ghost > .satrain-prose) {
+    max-block-size: 3.25rem;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    overflow: hidden;
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    box-shadow: var(--satrain-shadow-md);
+    font-size: var(--satrain-text-sm);
+    white-space: nowrap;
+  }
+  :where(.satrain-drag-ghost .satrain-prose:not([data-look]) *) {
+    font-size: inherit;
+  }
+  /* A list keeps its bullets and numbers, which hang outside its items. */
+  :where(.satrain-drag-ghost .satrain-prose:not([data-look]) :not(ul, ol, li)) {
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  :where(.satrain-drag-ghost .satrain-prose > *, .satrain-drag-ghost .satrain-prose > * > *) {
+    margin-block: 0;
+  }
+  /* A database, a table, a picture: the block itself, small. */
+  :where(.satrain-drag-ghost > .satrain-prose[data-look]) {
+    box-sizing: content-box;
+    max-block-size: none;
+    padding: var(--satrain-space-2);
+    font-size: var(--satrain-prose-size);
+    white-space: normal;
+  }
+  :where(.satrain-drag-ghost:has(> [data-look])) {
+    max-inline-size: none;
+  }
+  :where(.satrain-drag-ghost > .satrain-prose[data-look="cut"]) {
+    mask-image: linear-gradient(to bottom, black 70%, transparent);
+  }
+  :where(.satrain-drag-ghost__still) {
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: var(--satrain-space-12);
+    background: var(--satrain-bg-muted);
+    border-radius: var(--satrain-radius-md);
+  }
+  /* What no copy can show (a film, a sound, a page of another site): its sign and its name. */
+  :where(.satrain-drag-ghost__named) {
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    max-inline-size: 15rem;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    overflow: hidden;
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    box-shadow: var(--satrain-shadow-md);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    white-space: nowrap;
+  }
+  :where(.satrain-drag-ghost__named > span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-drag-count),
+  :where(.satrain-drag-ghost[data-copy])::after {
+    position: absolute;
+    inset-block-start: -0.5rem;
+    inset-inline-end: -0.5rem;
+    display: grid;
+    place-items: center;
+    min-inline-size: 1.25rem;
+    block-size: 1.25rem;
+    padding-inline: var(--satrain-space-1);
+    color: var(--satrain-bg);
+    background: var(--satrain-accent);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    font-size: var(--satrain-text-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-drag-ghost[data-copy])::after {
+    content: "+";
+    inset-inline: -0.5rem auto;
+  }
+  @keyframes satrain-lift {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  :where(.satrain-drop-indicator) {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: var(--satrain-z-toast);
+    block-size: 2px;
+    background: var(--satrain-accent);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    pointer-events: none;
+  }
+  :where(.satrain-drop-indicator[data-axis="y"]) {
+    inline-size: 2px;
+  }
+  :where(.satrain-drop-indicator[hidden]) {
+    display: none;
+  }
+}

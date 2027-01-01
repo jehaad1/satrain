@@ -1,0 +1,33 @@
+{
+  "name": "@satrain/playground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "echo \"playground: covered by e2e\""
+  },
+  "dependencies": {
+    "@satrain/ai": "0.1.0",
+    "@satrain/collab": "0.1.0",
+    "@satrain/core": "0.1.0",
+    "@satrain/database": "0.1.0",
+    "@satrain/element": "0.1.0",
+    "@satrain/expo": "0.1.0",
+    "@satrain/export": "0.1.0",
+    "@satrain/locales": "0.1.0",
+    "@satrain/react": "0.1.0",
+    "@satrain/styles": "0.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "katex": "^0.19.1",
+    "vite": "^7.3.8"
+  }
+}

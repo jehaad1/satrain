@@ -1,0 +1,101 @@
+/* What the starters of the common build tools put on a new page: rules on plain elements, in no layer. */
+body {
+  font:
+    18px / 145% Georgia,
+    serif;
+  font-style: italic;
+  letter-spacing: 0.4px;
+  word-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  text-indent: 12px;
+  text-shadow: 0 1px 2px #0003;
+  white-space: pre-wrap;
+  cursor: crosshair;
+  color: #6b6375;
+}
+h1,
+h2 {
+  font-family: Georgia, serif;
+  font-weight: 500;
+  color: #c00;
+}
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+}
+h2 {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+p {
+  margin: 0 0 28px;
+  max-width: 200px;
+}
+p::before {
+  content: "p";
+}
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+code {
+  display: inline-flex;
+  padding: 4px 8px;
+  background: #f4f3ec;
+  font-size: 15px;
+}
+ul,
+ol {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+table {
+  width: 100%;
+  font-size: 11px;
+}
+td,
+th {
+  padding: 20px;
+  border: 0;
+}
+img,
+svg {
+  display: block;
+  width: 64px;
+}
+input {
+  margin: 12px;
+  width: 100%;
+  padding: 12px;
+}
+label {
+  display: block;
+  margin: 10px;
+}
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  color: #fff;
+  min-width: 90px;
+  cursor: pointer;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}

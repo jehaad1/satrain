@@ -1,0 +1,440 @@
+@layer satrain.ui {
+  /* Comments panel --------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-comments) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+    min-inline-size: 18rem;
+    padding: var(--satrain-space-4);
+    border-inline-start: 1px solid var(--satrain-border);
+    background: var(--satrain-bg);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+  }
+  /* In what the button opens: the surface has the ground, the edge and the room around it. */
+  :where(.satrain-root .satrain-comments-pop > .satrain-comments) {
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  /* Under the text inside the editor's own frame: a line above it, and the frame's corners. */
+  :where(.satrain-root .satrain-editor > .satrain-comments) {
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--satrain-border);
+    border-inline-start: 0;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+  :where(.satrain-root .satrain-comments__title) {
+    margin: 0;
+    font-size: var(--satrain-text-base);
+    font-weight: 600;
+  }
+  :where(.satrain-root .satrain-comments__tabs) {
+    display: flex;
+    gap: 2px;
+    margin-inline: calc(-1 * var(--satrain-space-1));
+  }
+  /* A long list goes away under them. The rows reach past the text at both sides, and so does this. */
+  :where(.satrain-root .satrain-comments-pop .satrain-comments__tabs) {
+    position: sticky;
+    inset-block-start: calc(-1 * var(--_edge, var(--satrain-space-3)));
+    z-index: 1;
+    margin-block-start: calc(-1 * var(--_edge, var(--satrain-space-3)));
+    margin-inline: calc(-1 * var(--satrain-space-3));
+    padding-block: var(--_edge, var(--satrain-space-3)) var(--satrain-space-1);
+    padding-inline: var(--satrain-space-3);
+    background: var(--satrain-bg-elevated);
+  }
+  :where(.satrain-root .satrain-comments__tab) {
+    display: inline-flex;
+    gap: var(--satrain-space-1);
+    align-items: center;
+    min-block-size: var(--satrain-control-sm);
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      color var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-comments__tab:is(:hover, [aria-selected="true"])) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-comments__tab[aria-selected="true"]) {
+    background: color-mix(in srgb, var(--satrain-fg) 7%, transparent);
+  }
+  :where(.satrain-root .satrain-comments__tab:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-root .satrain-comments__count) {
+    color: var(--satrain-fg-muted);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-comments__list) {
+    display: flex;
+    flex-direction: column;
+    /* What a card lights up with reaches past it. */
+    margin-inline: calc(-1 * var(--satrain-space-3));
+    overflow-y: auto;
+  }
+  :where(.satrain-root .satrain-comments__empty) {
+    margin: 0;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    color: var(--satrain-fg-muted);
+  }
+  /* A thread is a place in the list, not a box in it: only the open one has a ground of its own. */
+  :where(.satrain-root .satrain-thread) {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    padding: var(--satrain-space-3);
+    border-radius: var(--satrain-radius-xl);
+    transition: background var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* It came, was resolved or opened again: the list says so softly. */
+  :where(
+    .satrain-root .satrain-comments__list > .satrain-thread,
+    .satrain-root .satrain-comments__empty,
+    .satrain-root .satrain-comment-item
+  ) {
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* Once the last thread has gone, not under it on its way. */
+  :where(.satrain-root .satrain-comments__empty) {
+    animation-delay: var(--satrain-duration-base);
+    animation-fill-mode: backwards;
+  }
+  :where(.satrain-root .satrain-comments__list > .satrain-thread:not([data-orphaned])) {
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-thread[data-active]) {
+    background: var(--satrain-bg-subtle);
+  }
+  :where(.satrain-root .satrain-thread[data-resolved] .satrain-comment-item) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-thread__head) {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+  }
+  :where(.satrain-root .satrain-thread__anchor) {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--satrain-radius-xs);
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-thread__anchor:hover:not(:disabled)) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-thread__anchor:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-root .satrain-thread__anchor:disabled) {
+    cursor: default;
+  }
+  /* The words it is about, as a quote: the bar has the color that marks them in the text. */
+  :where(.satrain-root .satrain-thread__anchor:has(> q)) {
+    padding-inline-start: 0.625rem;
+    background:
+      linear-gradient(var(--satrain-comment-line), var(--satrain-comment-line)) var(--_start, left)
+      / 3px 100% no-repeat;
+    border-radius: 2px;
+  }
+  :where(.satrain-root [dir="rtl"] .satrain-thread__anchor),
+  :where(.satrain-root[dir="rtl"] .satrain-thread__anchor) {
+    --_start: right;
+  }
+  :where(.satrain-root .satrain-thread__anchor q) {
+    quotes: none;
+  }
+  :where(.satrain-root .satrain-thread[data-orphaned] .satrain-thread__anchor q) {
+    text-decoration: line-through;
+  }
+  :where(.satrain-root .satrain-thread__hint) {
+    margin: 0;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-thread__comments) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-4);
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+  :where(.satrain-root .satrain-thread__actions),
+  :where(.satrain-root .satrain-composer__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--satrain-space-2);
+  }
+
+  /* The threads of some words, beside those words. */
+  :where(.satrain-root .satrain-threads) {
+    /* A long talk scrolls in it: the words it is about stay in sight. */
+    --satrain-menu-max: 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-4);
+    inline-size: 21rem;
+    padding: var(--satrain-space-4);
+    border-radius: var(--satrain-radius-xl);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-dock > .satrain-threads) {
+    inline-size: auto;
+  }
+  :where(.satrain-root .satrain-threads > .satrain-thread) {
+    padding: 0;
+    border-radius: 0;
+  }
+  :where(.satrain-root .satrain-threads > .satrain-thread:not(:first-child)) {
+    padding-block-start: var(--satrain-space-4);
+    border-block-start: 1px solid var(--satrain-border);
+  }
+  /* One comment: a face, who and when beside it, and the words under them. */
+  :where(.satrain-root .satrain-comment-item) {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.625rem;
+    text-align: start; /* Safari makes "left" of it in an item of a list, also for Arabic */
+  }
+  :where(.satrain-root .satrain-comment-item > :not(.satrain-avatar)) {
+    grid-column: 2;
+  }
+  /* From one face to the next: they answer each other. */
+  :where(.satrain-root .satrain-comment-item:not(:last-child))::before {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--satrain-face) + 4px) calc(4px - var(--satrain-space-4));
+    inset-inline-start: calc(var(--satrain-face) / 2 - 1px);
+    inline-size: 2px;
+    background: var(--satrain-border);
+    border-radius: 1px;
+  }
+  :where(.satrain-root .satrain-avatar) {
+    display: inline-grid;
+    grid-row: 1;
+    place-items: center;
+    inline-size: var(--satrain-face);
+    block-size: var(--satrain-face);
+    overflow: hidden;
+    border-radius: 50%;
+    corner-shape: round;
+    /* The soft shade of the person's color: the full one is for whoever is in the text now. */
+    background: color-mix(
+      in srgb,
+      var(--satrain-presence-color, var(--satrain-fg-muted)) 24%,
+      var(--satrain-bg)
+    );
+    color: var(--satrain-fg);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  :where(.satrain-root .satrain-avatar > img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  :where(.satrain-root .satrain-comment-item__head) {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    min-block-size: var(--satrain-face);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-comment-item__author) {
+    overflow: hidden;
+    color: var(--satrain-fg);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-comment-item__head > :not(.satrain-comment-item__author)) {
+    flex: none;
+  }
+  /* In a narrow panel the name stays and the time gives way. */
+  :where(.satrain-root .satrain-comment-item__head > time) {
+    flex: 0 999 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-comment-item__actions) {
+    display: flex;
+    gap: 1px;
+    margin-inline-start: auto;
+    /* As tall as the line it stands in. */
+    margin-block: calc((var(--satrain-face) - var(--satrain-control-sm)) / 2);
+  }
+  :where(
+    .satrain-root
+      :is(.satrain-comment-item__actions, .satrain-comment-item__head, .satrain-thread__head)
+      > .satrain-btn
+  ) {
+    min-inline-size: var(--satrain-control-sm);
+    block-size: var(--satrain-control-sm);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-comment-item__head > .satrain-btn) {
+    margin-block: calc((var(--satrain-face) - var(--satrain-control-sm)) / 2);
+    margin-inline-start: auto;
+  }
+  :where(
+    .satrain-root .satrain-comment-item__head:has(> .satrain-comment-item__actions) > .satrain-btn
+  ) {
+    margin-inline-start: calc(1px - var(--satrain-space-2));
+  }
+  /* It has no ground of its own: the words stand on whatever the thread stands on. */
+  :where(.satrain-root .satrain-comment-item__body) {
+    background: transparent;
+  }
+  :where(.satrain-root .satrain-comment-item__actions > .satrain-comment-item__sure) {
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-danger);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :where(.satrain-root .satrain-comment-item__actions) {
+      opacity: 0;
+      transition: opacity var(--satrain-duration-fast) var(--satrain-ease-out);
+    }
+    :where(
+        .satrain-root .satrain-comment-item:is(:hover, :focus-within) .satrain-comment-item__actions
+      ) {
+      opacity: 1;
+    }
+  }
+  :where(.satrain-root .satrain-comment-item__body .satrain-prose),
+  :where(.satrain-root .satrain-composer .satrain-prose) {
+    --satrain-page-start: 0px;
+    --satrain-page-end: 0px;
+    min-block-size: 0;
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-comment-item__error),
+  :where(.satrain-root .satrain-thread__error) {
+    margin: 0;
+    color: var(--satrain-danger);
+  }
+
+  /* Where a comment is written: a field of its own in a list, and all of the panel when it floats beside the words. */
+  :where(.satrain-root .satrain-composer) {
+    --_line: calc(var(--satrain-control-md) + 4px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+    min-inline-size: 0;
+    background: transparent;
+  }
+  /* A soft field without a frame, as round as one line of it is high; it grows with what is written. */
+  :where(.satrain-root .satrain-composer__input) {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    max-block-size: 14rem;
+    font-size: var(--satrain-text-sm); /* the `1lh` below is a line of what is written in it */
+    padding: calc((var(--_line) - 1lh) / 2) var(--satrain-space-4);
+    overflow-y: auto;
+    border-radius: calc(var(--_line) / 2);
+    corner-shape: round;
+    background: color-mix(in srgb, var(--satrain-fg) 6%, transparent);
+    transition:
+      background-color var(--satrain-duration-fast) var(--satrain-ease-out),
+      box-shadow var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-composer__input:focus-within) {
+    background: var(--satrain-bg-elevated);
+    box-shadow: 0 0 0 1.5px var(--satrain-border-focus);
+  }
+  /* Asked for at the words: the surface is the field, with nothing drawn in it. */
+  :where(.satrain-root .satrain-popover:has(> .satrain-composer)) {
+    padding: var(--satrain-space-2);
+    border-radius: var(--satrain-radius-xl);
+  }
+  :where(.satrain-root .satrain-popover:has(> .satrain-composer) .satrain-composer) {
+    inline-size: min(21rem, 100%);
+  }
+  :where(.satrain-root .satrain-popover:has(> .satrain-composer) .satrain-composer__input) {
+    min-block-size: 3.25rem;
+    padding: var(--satrain-space-2);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  :where(.satrain-root .satrain-composer__actions > .satrain-btn) {
+    padding-inline: var(--satrain-space-4);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  :where(.satrain-root .satrain-composer--line) {
+    position: relative;
+    margin-inline-start: calc(var(--satrain-face) + 0.625rem);
+  }
+  :where(.satrain-root .satrain-composer--line .satrain-composer__input) {
+    padding-inline-end: calc(var(--_line) + var(--satrain-space-1));
+  }
+  :where(.satrain-root .satrain-composer__send) {
+    position: absolute;
+    inset-block-end: 4px;
+    inset-inline-end: 4px;
+    inline-size: calc(var(--_line) - 8px);
+    min-inline-size: 0;
+    block-size: calc(var(--_line) - 8px);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+    transition:
+      opacity var(--satrain-duration-fast) var(--satrain-ease-out),
+      scale var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* The line for an answer before anybody writes in it: it looks like the field that takes its place. */
+  :where(.satrain-root .satrain-composer__ask) {
+    display: flex;
+    padding: 0;
+    border: 0;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    text-align: start;
+    cursor: text;
+  }
+  :where(.satrain-root .satrain-composer__ask:focus-visible) {
+    outline: none;
+  }
+  :where(.satrain-root .satrain-composer__ask:is(:hover, :focus-visible) .satrain-composer__input) {
+    background: color-mix(in srgb, var(--satrain-fg) 9%, transparent);
+  }
+  /* Nothing to send yet: no button, only the place of it. */
+  :where(.satrain-root .satrain-composer__send:disabled) {
+    scale: 0.6;
+    opacity: 0;
+  }
+}

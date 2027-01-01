@@ -1,0 +1,26 @@
+@layer satrain.content {
+  /* Code: what it is called, said and counts, in four colors of the page's palette; the rest is plain ink. */
+  :where(.satrain-prose .satrain-code-comment) {
+    color: var(--satrain-code-comment);
+  }
+  :where(.satrain-prose .satrain-code-keyword) {
+    color: var(--satrain-code-keyword);
+  }
+  :where(.satrain-prose .satrain-code-string) {
+    color: var(--satrain-code-string);
+  }
+  :where(.satrain-prose .satrain-code-number) {
+    color: var(--satrain-code-number);
+  }
+  :where(.satrain-prose :is(.satrain-code-name, .satrain-code-tag, .satrain-code-property)) {
+    color: var(--satrain-code-name);
+  }
+  :where(.satrain-prose .satrain-code-added) {
+    background: var(--satrain-green-bg);
+    color: var(--satrain-green-fg);
+  }
+  :where(.satrain-prose .satrain-code-removed) {
+    background: var(--satrain-red-bg);
+    color: var(--satrain-red-fg);
+  }
+}

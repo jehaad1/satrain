@@ -1,0 +1,130 @@
+@layer satrain.ui {
+  /* The agent ---------------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-agent__hello) {
+    padding: 0 var(--satrain-space-2) var(--satrain-space-3);
+  }
+  :where(.satrain-root .satrain-agent__hello > p) {
+    margin: 0 0 var(--satrain-space-1);
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-agent__hello > .satrain-ai-chips) {
+    padding-inline: 0;
+  }
+  :where(.satrain-root .satrain-agent__talk) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    max-block-size: min(26rem, 56vh);
+    padding: var(--satrain-space-1) var(--satrain-space-2) var(--satrain-space-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* What was asked, on the side of the person who asked. */
+  :where(.satrain-root .satrain-agent__asked) {
+    align-self: flex-end;
+    max-inline-size: 85%;
+    margin: 0;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    border-radius: var(--satrain-radius-lg);
+    border-end-end-radius: var(--satrain-radius-xs);
+    background: color-mix(in srgb, var(--satrain-fg) 7%, transparent);
+    overflow-wrap: anywhere;
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-agent__log),
+  :where(.satrain-root .satrain-agent__cards) {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* One step under the other, on a line; the one that is being done breathes. */
+  :where(.satrain-root .satrain-agent__log > li) {
+    position: relative;
+    padding-block: 3px;
+    padding-inline-start: 1.25rem;
+    color: var(--satrain-fg-muted);
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-agent__log > li)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: calc(3px + 0.5lh - 3px);
+    inset-inline-start: 4px;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-agent__log > li:not(:last-child))::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(0.5lh + 8px) calc(-0.5lh + 2px);
+    inset-inline-start: 6.5px;
+    inline-size: 1px;
+    background: var(--satrain-border-strong);
+  }
+  :where(.satrain-root .satrain-agent__log > li[data-now])::before {
+    animation: satrain-ai-breathe 0.9s var(--satrain-ease-in-out) infinite alternate;
+  }
+  :where(.satrain-root .satrain-agent__log > li[data-failed]) {
+    color: var(--satrain-danger);
+  }
+  :where(.satrain-root .satrain-agent__log > li[data-failed])::before {
+    background: var(--satrain-danger);
+  }
+  :where(.satrain-root .satrain-agent__outcome) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-agent__outcome:empty) {
+    display: none;
+  }
+  :where(.satrain-root .satrain-agent__bar) {
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    min-block-size: var(--satrain-control-md);
+  }
+  :where(.satrain-root .satrain-agent__h) {
+    flex: 1;
+    margin: 0;
+    font-size: var(--satrain-text-sm);
+    font-weight: 600;
+  }
+  /* Proposals stand one under the other with a line between them, not in cards inside the panel. */
+  :where(.satrain-root .satrain-agent__card) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+    padding-block: var(--satrain-space-3);
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+    transition: opacity var(--satrain-duration-base) var(--satrain-ease-out);
+    animation: satrain-calm-in var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-agent__card:last-child) {
+    padding-block-end: 0;
+  }
+  :where(.satrain-root .satrain-agent__card > .satrain-row) {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-agent__card[data-status="rejected"]) {
+    opacity: 0.6;
+  }
+  :where(.satrain-root .satrain-agent__state) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--satrain-space-1);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-agent__card[data-status="accepted"] .satrain-agent__state) {
+    color: var(--satrain-success);
+  }
+  :where(.satrain-root .satrain-agent__card[data-status="failed"] .satrain-agent__state) {
+    color: var(--satrain-danger);
+  }
+}

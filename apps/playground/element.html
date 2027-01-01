@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Letter</title>
+    <style>
+      body {
+        max-inline-size: 48rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+        color-scheme: light dark;
+        background: light-dark(#fff, #161719);
+        color: light-dark(#1d1e21, #ecedee);
+        font: 15px/1.5 system-ui, sans-serif;
+      }
+      /* The page's own words begin where the text of the editor does: beside it is the place of the block handle. */
+      label,
+      #save,
+      #own {
+        margin-inline-start: 2.25rem;
+      }
+      @media (pointer: coarse) {
+        label,
+        #save,
+        #own {
+          margin-inline-start: max(1rem, (100% - 45rem) / 2);
+        }
+      }
+      #own {
+        color: light-dark(#5f6267, #a3a6ab);
+      }
+      label {
+        display: block;
+        font-weight: 600;
+      }
+      button {
+        margin-block: 0.5rem 1.5rem;
+        margin-inline-end: 0.25rem;
+        padding: 0.375rem 0.75rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: light-dark(#eef0f2, #2a2c2f);
+        color: inherit;
+        font: inherit;
+        font-weight: 500;
+      }
+    </style>
+    <script type="module" src="/src/element.ts"></script>
+  </head>
+  <body>
+    <form id="form" method="post" action="/nowhere">
+      <label id="label" for="first">Your letter</label>
+      <satrain-editor id="first" name="body" format="html"
+        ><h1>Thank you</h1>
+        <p>The book arrived on Monday.</p></satrain-editor
+      >
+      <button id="save" type="submit">Save</button>
+      <button id="reset" type="reset">Reset</button>
+    </form>
+    <div id="other"></div>
+    <div id="mount"><p id="own">We answer every letter by hand.</p></div>
+  </body>
+</html>

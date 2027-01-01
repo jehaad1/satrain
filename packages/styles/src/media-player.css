@@ -1,0 +1,136 @@
+/* The audio block's player (`audioPlayer`, `enhanceAudio`): split from media.css, which stays under the size budget. */
+@layer satrain.content {
+  /* Audio player (the editor's own; static renderings get it from enhanceAudio). The <audio> has no controls under
+     it, so it takes no room; the player mirrors it. */
+  :where(.satrain-prose .satrain-player) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    align-items: center;
+    padding-block: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-2) var(--satrain-space-4);
+    line-height: 1.4;
+    background: var(--satrain-gray-bg);
+    border-radius: var(--satrain-radius-lg);
+    --satrain-player-track: color-mix(in srgb, var(--satrain-fg) 14%, transparent);
+  }
+  /* Its tools stand in the row, at its end: the time keeps clear of them (EC-MED-47). */
+  :where(.satrain-prose .satrain-audio.ProseMirror-selectednode .satrain-player) {
+    padding-inline-end: calc(var(--satrain-media-bar, 0px) + var(--satrain-space-4));
+  }
+  /* The empty row an audio block shows while the player's code is on its way: the player's own height. */
+  :where(.satrain-prose .satrain-player:empty)::before {
+    block-size: 2.25rem;
+    content: "";
+  }
+  :where(.satrain-prose .satrain-figure[data-load-state="error"] .satrain-player) {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-player__toggle) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    padding: 0;
+    color: var(--satrain-fg-on-accent);
+    background: var(--satrain-accent);
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    cursor: pointer;
+    transition: scale var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose .satrain-player__toggle:hover) {
+    background: var(--satrain-accent-hover);
+  }
+  :where(.satrain-prose .satrain-player__toggle:active) {
+    scale: 0.94;
+  }
+  :where(.satrain-prose .satrain-player__toggle:focus-visible) {
+    box-shadow: var(--satrain-focus-ring);
+    outline: none;
+  }
+  :where(.satrain-prose .satrain-player__toggle svg) {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+  }
+  /* The play triangle sits optically centered, a little toward its point. */
+  :where(.satrain-prose .satrain-player:not([data-playing]) .satrain-player__toggle svg) {
+    translate: 1px 0;
+  }
+  :where(.satrain-prose .satrain-player__seek) {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 1.25rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+  }
+  :where(.satrain-prose .satrain-player__seek)::-webkit-slider-runnable-track {
+    block-size: 4px;
+    background:
+      linear-gradient(
+        to right,
+        var(--satrain-accent) var(--satrain-player-progress, 0%),
+        transparent var(--satrain-player-progress, 0%)
+      ),
+      var(--satrain-player-track);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  /* In a right-to-left document the scrubber runs from the right, like the native one. */
+  :where(.satrain-prose .satrain-player__seek:dir(rtl))::-webkit-slider-runnable-track {
+    background:
+      linear-gradient(
+        to left,
+        var(--satrain-accent) var(--satrain-player-progress, 0%),
+        transparent var(--satrain-player-progress, 0%)
+      ),
+      var(--satrain-player-track);
+  }
+  :where(.satrain-prose .satrain-player__seek)::-moz-range-track {
+    block-size: 4px;
+    background: var(--satrain-player-track);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  :where(.satrain-prose .satrain-player__seek)::-moz-range-progress {
+    block-size: 4px;
+    background: var(--satrain-accent);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  :where(.satrain-prose .satrain-player__seek)::-webkit-slider-thumb {
+    inline-size: 12px;
+    block-size: 12px;
+    margin-block-start: -4px;
+    background: var(--satrain-accent);
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    appearance: none;
+  }
+  :where(.satrain-prose .satrain-player__seek)::-moz-range-thumb {
+    inline-size: 12px;
+    block-size: 12px;
+    background: var(--satrain-accent);
+    border: 0;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+  }
+  :where(.satrain-prose .satrain-player__seek:focus-visible) {
+    outline: none;
+    box-shadow: none; /* the knob has the ring */
+  }
+  :where(.satrain-prose .satrain-player__seek:focus-visible)::-webkit-slider-thumb {
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-prose .satrain-player__time) {
+    flex: none;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+  }
+}

@@ -1,0 +1,12 @@
+function Content :: (props: ContentProps) => unknown
+function Editor :: (props?: EditorProps) => unknown
+function useEditorState :: { <T>(editor: SatrainEditor, selector: (editor: SatrainEditor) => T, equals?: ((a: T, b: T) => boolean) | undefined): Accessor<T>; <T>(editor: Accessor<SatrainEditor | null | undefined>, selector: (editor: SatrainEditor) => T, equals?: ((a: T, b: T) => boolean) | undefined): Accessor<T | undefined>; }
+interface ContentProps { className, content, contentType, dir, engine, lang, numerals, preset, scale, theme }
+type EditorProps
+type EditorRef
+
+./headless
+function HeadlessEditor :: (props?: HeadlessProps) => unknown
+function useEditorState :: { <T>(editor: SatrainEditor, selector: (editor: SatrainEditor) => T, equals?: ((a: T, b: T) => boolean) | undefined): Accessor<T>; <T>(editor: Accessor<SatrainEditor | null | undefined>, selector: (editor: SatrainEditor) => T, equals?: ((a: T, b: T) => boolean) | undefined): Accessor<T | undefined>; }
+interface HeadlessProps { content, editor, locale, mode, preset }
+type EditorRef

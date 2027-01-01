@@ -1,0 +1,301 @@
+@layer satrain.overrides {
+  /* The page stops where its content stops. What is too wide is not hidden here, so that a test can see it. */
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+  body {
+    margin: 0;
+    background: var(--satrain-bg);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-sans);
+  }
+  /* The page behind a dark shell is dark too: a phone shows it past both ends of the page and behind its clock. */
+  html:has(.pg-shell[data-satrain-theme="dark"]) {
+    color-scheme: dark;
+    background: #161719;
+  }
+  /* One paper from edge to edge. Nothing stands in a box on a ground of another color. */
+  .pg-shell {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100dvh;
+    background: var(--satrain-bg);
+  }
+  .pg-header {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    padding-block: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-6) var(--satrain-space-4);
+  }
+  .pg-header h1 {
+    flex: 1;
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pg-controls {
+    display: flex;
+    flex: none;
+    gap: 2px;
+    align-items: center;
+    background: transparent;
+  }
+  .pg-controls .satrain-btn {
+    color: var(--satrain-fg-muted);
+    font-weight: 400;
+  }
+  /* On or off, with the word before it. */
+  .pg-switch::after {
+    inline-size: 1.5rem;
+    block-size: 0.875rem;
+    margin-inline-start: var(--satrain-space-2);
+    border-radius: 0.5rem;
+    background:
+      radial-gradient(circle at center, var(--satrain-bg) 0.3125rem, transparent 0.34rem) no-repeat
+      calc(var(--_x, 0) * 100%) 50% / 0.875rem 100%,
+      var(--satrain-border-strong);
+    content: "";
+  }
+  .pg-switch[aria-checked="true"] {
+    --_x: 1;
+  }
+  .pg-switch[aria-checked="true"]::after {
+    background-color: var(--satrain-accent);
+  }
+  [dir="rtl"] .pg-switch {
+    --_x: 1;
+  }
+  [dir="rtl"] .pg-switch[aria-checked="true"] {
+    --_x: 0;
+  }
+  .pg-main {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+  .pg-shell[data-fill] .pg-main {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  /* The editor is as tall as the window. */
+  .pg-main > .satrain-root,
+  .pg-doc > .satrain-root {
+    flex: 1 0 auto;
+    min-inline-size: 0;
+  }
+  .pg-doc {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  @media (max-width: 40rem) {
+    .pg-header {
+      padding-inline: var(--satrain-space-4) var(--satrain-space-2);
+    }
+  }
+  /* Several small editors: a column as wide as the text of a page. */
+  .pg-main[data-parts] {
+    display: grid;
+    flex: none;
+    gap: var(--satrain-space-12);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: var(--satrain-space-6);
+  }
+  @media (max-width: 40rem) {
+    .pg-main[data-parts] {
+      padding-inline: var(--satrain-space-4);
+    }
+  }
+  .pg-section {
+    min-inline-size: 0;
+  }
+  /* Its own title only: a document inside has headings of its own. */
+  .pg-section > h2 {
+    margin: 0 0 var(--satrain-space-3);
+    font-size: var(--satrain-text-base);
+    font-weight: 600;
+  }
+  /* Two people at one document: two pages with a line between them. */
+  .pg-pair {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pg-pair > section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .pg-pair > section + section {
+    border-inline-start: 1px solid var(--satrain-border);
+  }
+  /* In the row of the people, above the first letter of the text. */
+  .pg-pair > section > h2 {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: var(--_names);
+    z-index: var(--satrain-z-handle);
+    margin: 0;
+    font-size: var(--satrain-text-sm);
+    font-weight: 600;
+    line-height: 36px;
+  }
+  /* The title of the page stands over them. */
+  .pg-shell:has(.pg-pair) {
+    --_names: 2.25rem;
+  }
+  .pg-shell:has(.pg-pair) .pg-header {
+    padding-inline-start: var(--_names);
+  }
+  @media (pointer: coarse) {
+    .pg-shell:has(.pg-pair) {
+      --_names: var(--satrain-space-4);
+    }
+  }
+  @media (max-width: 48rem) {
+    .pg-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pg-pair > section + section {
+      border-block-start: 1px solid var(--satrain-border);
+      border-inline-start: 0;
+    }
+  }
+  .pg-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Notes beside each other, every one an editor of its own. */
+  .pg-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--satrain-space-4);
+  }
+  .pg-notes > section {
+    padding: var(--satrain-space-2);
+    border: 1px solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+  }
+  .pg-row {
+    display: flex;
+    align-items: center;
+    padding: var(--satrain-space-1);
+  }
+  .pg-rows > li {
+    border-block-end: 1px solid var(--satrain-border);
+  }
+  .pg-rows > li:last-child {
+    border-block-end: 0;
+  }
+  /* A conversation: the messages scroll, the box to write in stays. */
+  .pg-shell[data-fill] {
+    block-size: 100dvh;
+  }
+  .pg-talk {
+    display: flex;
+    flex: 1;
+    flex-direction: column-reverse; /* it begins at the end, and stays there when a message comes */
+    min-block-size: 0;
+    overflow-y: auto;
+  }
+  .pg-messages {
+    display: grid;
+    gap: var(--satrain-space-6);
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    margin-inline: auto;
+    padding: var(--satrain-space-6);
+  }
+  .pg-messages > li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: var(--satrain-space-3);
+  }
+  .pg-messages .pg-face {
+    display: grid;
+    grid-row: 1 / span 2;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    background: var(--satrain-bg-muted);
+    font-size: var(--satrain-text-xs);
+    font-weight: 600;
+  }
+  .pg-messages .pg-who {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: baseline;
+    font-size: var(--satrain-text-sm);
+    font-weight: 600;
+  }
+  .pg-messages time,
+  .pg-messages small {
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    font-weight: 400;
+  }
+  .pg-messages .pg-said {
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+  .pg-write {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 44rem;
+    margin-inline: auto;
+    padding: 0 var(--satrain-space-6) max(var(--satrain-space-6), env(safe-area-inset-bottom, 0px));
+  }
+  @media (max-width: 40rem) {
+    .pg-messages {
+      padding: var(--satrain-space-4);
+    }
+    .pg-write {
+      padding-inline: var(--satrain-space-3);
+      padding-block-end: max(var(--satrain-space-3), env(safe-area-inset-bottom, 0px));
+    }
+  }
+  .pg-sticky {
+    position: sticky;
+    z-index: 10;
+    inset-block-start: 0;
+    padding: var(--satrain-space-4);
+    background: var(--satrain-bg);
+    border-block-end: 1px solid var(--satrain-border);
+  }
+  :root:has(.pg-sticky) {
+    scroll-padding-block-start: 5rem;
+  }
+  .pg-out:empty {
+    display: none;
+  }
+  .pg-zoomed {
+    transform: scale(1);
+    contain: layout;
+  }
+  .pg-out {
+    margin: var(--satrain-space-2) 0 0;
+    padding: var(--satrain-space-3);
+    overflow: auto;
+    max-block-size: 10rem;
+    border: 1px solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    font: 12px / 1.5 var(--satrain-font-mono);
+    white-space: pre-wrap;
+  }
+}

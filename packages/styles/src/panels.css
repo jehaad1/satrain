@@ -1,0 +1,95 @@
+@layer satrain.ui {
+  /* The comments and the history beside the words, when the editor is wide enough for both (`geometry/beside.ts`). ---- */
+  :where(.satrain-editor) {
+    --_panel: 20rem;
+  }
+  :where(.satrain-editor:has(> [data-beside])) {
+    padding-inline-end: var(--_panel);
+    /* A short page still has room for a conversation. */
+    min-block-size: 28rem;
+  }
+  /* What runs over the whole width keeps doing so. */
+  :where(
+    .satrain-editor:has(> [data-beside])
+      > :is(.satrain-toolbar, .satrain-together-row, .satrain-status)
+  ) {
+    margin-inline-end: calc(-1 * var(--_panel));
+  }
+  :where(.satrain-root .satrain-editor > [data-beside]) {
+    position: absolute;
+    inset-block: var(--_from, 0px) 0;
+    inset-inline-end: 0;
+    display: block;
+    inline-size: var(--_panel);
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  :where(.satrain-panel) {
+    display: contents;
+  }
+  :where(.satrain-editor > [data-beside] > .satrain-panel) {
+    position: sticky;
+    inset-block-start: var(--_top, 0px);
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    box-sizing: border-box;
+    max-block-size: min(100%, 100dvh - var(--_top, 0px) - 2.25rem);
+    padding-block: var(--satrain-space-6) var(--satrain-space-8);
+    padding-inline: var(--satrain-space-3) var(--satrain-space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* The list has no scroller of its own there: the whole panel scrolls. */
+  :where(.satrain-editor > [data-beside] > .satrain-panel > *) {
+    flex: none;
+    max-block-size: none;
+  }
+  :where(.satrain-root :is(.satrain-panel, .satrain-versions-pop) .satrain-diff) {
+    max-block-size: none;
+    overflow: visible;
+  }
+  :where(.satrain-root [hidden].satrain-comments) {
+    display: none;
+  }
+  /* No room: only its button is left, in the corner of the page, and stays in sight in a long document. */
+  :where(.satrain-root .satrain-editor > .satrain-versions[data-away]) {
+    position: absolute;
+    inset-block: var(--_from, 0px) 0;
+    inset-inline-end: var(--satrain-space-3);
+    z-index: var(--satrain-z-handle);
+    display: block;
+    min-inline-size: 0;
+    padding-block-start: 6px;
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-editor > .satrain-versions[data-away] > .satrain-page-button) {
+    position: sticky;
+    inset-block-start: calc(var(--_top, 0px) + 6px);
+    background: var(--satrain-bg);
+    box-shadow: 0 0 0 4px var(--satrain-bg);
+  }
+  /* The edge of the text on a phone, like the row of the people. */
+  @media (pointer: coarse), (max-width: 40rem) {
+    :where(.satrain-root .satrain-editor > .satrain-versions[data-away]) {
+      inset-inline-end: var(--satrain-space-4);
+    }
+  }
+  :where(.satrain-root .satrain-versions-pop) {
+    inline-size: 20rem;
+    overflow-x: clip;
+  }
+  /* One scroller, the sheet itself, and nothing in it gives up its height. */
+  :where(.satrain-root .satrain-versions-pop > *) {
+    flex: none;
+    max-block-size: none;
+  }
+  :where(.satrain-root .satrain-dock > .satrain-versions-pop) {
+    inline-size: auto;
+  }
+  :where(.satrain-root) .satrain-dock > .satrain-versions-pop > .satrain-versions__list {
+    inline-size: auto;
+  }
+}

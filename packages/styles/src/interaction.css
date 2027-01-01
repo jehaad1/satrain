@@ -1,0 +1,459 @@
+@layer satrain.ui {
+  /* Menus: sections, hints, empty state, swatches ------------------------------------------------------- */
+  :where(.satrain-menu-heading) {
+    padding: 0.625rem 0.625rem 0.25rem;
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+    font-weight: 500;
+  }
+  /* A long name gives way with an ellipsis; its code or keys beside it stay whole. */
+  :where(.satrain-menu-label) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* A name in the other script is cut at its own end, and stands at the same side as the rest. */
+  :where(.satrain-menu-label[dir="auto"]) {
+    text-align: match-parent;
+  }
+  @supports (text-align: -webkit-match-parent) {
+    :where(.satrain-menu-label[dir="auto"]) {
+      text-align: -webkit-match-parent;
+    }
+  }
+  :where(.satrain-menu-back) {
+    color: var(--satrain-fg-muted);
+    font-weight: 600;
+  }
+  :where(.satrain-menu-item[aria-haspopup] > svg:last-child) {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-menu-separator) {
+    margin-block: var(--satrain-menu-inset);
+    margin-inline: 0.625rem;
+    border: 0;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-menu-hint) {
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-xs);
+  }
+  /* On the wash of the row that is picked, the quiet ink would be too faint to read. */
+  :where(.satrain-menu-item[data-highlighted="true"] .satrain-menu-hint) {
+    color: var(--satrain-fg-muted);
+  }
+  /* What takes something away says so in its color, once it is the row in hand. */
+  :where(.satrain-menu-item[data-danger][data-highlighted="true"]) {
+    background: var(--satrain-red-bg);
+    color: var(--satrain-red-fg);
+  }
+  :where(.satrain-menu-item[data-danger][data-highlighted="true"] .satrain-menu-hint) {
+    color: inherit;
+  }
+  :where(.satrain-menu-empty) {
+    padding: var(--satrain-space-3);
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-slash) {
+    --satrain-menu-max: 23rem; /* the last row is cut in half: there is more */
+    inline-size: 18.5rem;
+    scroll-padding-block: var(--satrain-space-8);
+  }
+  /* The same list from the docked toolbar of a tablet, with rows for a finger. */
+  :where(.satrain-insert) {
+    --satrain-menu-max: 31rem;
+  }
+  :where(.satrain-menu fieldset.satrain-menu-swatches) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* Seven to a line (react/ui/menu-rows.ts): the warm colors over the cool ones. */
+  :where(.satrain-menu-swatch-row) {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+    padding: 0 0.3125rem 0.375rem;
+  }
+  /* A color is shown as what it does: a disc of ink for the words, a patch with a letter on it for what is behind them.
+     No outlines: the shape tells the rows apart, and only the color in use has a ring. */
+  :where(.satrain-swatch) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--satrain-radius-md);
+    color: var(--satrain-fg);
+    cursor: pointer;
+  }
+  :where(.satrain-swatch-ink) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background: var(--satrain-fg);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    font-family: var(--satrain-font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: scale var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-swatch[data-look="fill"] .satrain-swatch-ink) {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    border-radius: var(--satrain-radius-sm);
+  }
+  :where(.satrain-swatch:active .satrain-swatch-ink) {
+    scale: 0.88;
+  }
+  /* Nothing behind the words: an empty patch with a line through it. */
+  :where(.satrain-swatch[data-none][data-look="fill"] .satrain-swatch-ink) {
+    background: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.75px),
+        var(--satrain-fg-subtle) calc(50% - 0.75px) calc(50% + 0.75px),
+        transparent calc(50% + 0.75px)
+      )
+      var(--satrain-bg-muted);
+  }
+  /* By finger: larger colors, each with 44 px of its own (a little less across on the narrowest phones). */
+  @media (pointer: coarse) {
+    :where(.satrain-menu-swatch-row) {
+      padding-block: var(--satrain-space-3) var(--satrain-space-4);
+    }
+    :where(.satrain-swatch) {
+      inline-size: min(2.75rem, 100%);
+      block-size: 2.75rem;
+    }
+    :where(.satrain-swatch-ink) {
+      inline-size: 1.625rem;
+      block-size: 1.625rem;
+      font-size: 1rem;
+    }
+    :where(.satrain-swatch[data-look="fill"] .satrain-swatch-ink) {
+      inline-size: 2rem;
+      block-size: 2rem;
+    }
+  }
+  /* Low contrast with the text: a small half-filled disc (the contrast glyph) on the swatch's corner, in neutral ink.
+     The swatch's own label says why; the disc is decoration. */
+  :where(.satrain-swatch[data-warn])::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    background: linear-gradient(90deg, var(--satrain-bg-elevated) 50%, var(--satrain-fg-muted) 50%);
+    border: var(--satrain-border-width) solid var(--satrain-fg-muted);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    box-shadow: 0 0 0 var(--satrain-border-width) var(--satrain-bg-elevated);
+    pointer-events: none;
+  }
+  :where(.satrain-swatch[data-highlighted="true"]) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-swatch[aria-checked="true"]) {
+    box-shadow: inset 0 0 0 1.5px var(--satrain-accent);
+  }
+
+  /* Block handle ---------------------------------------------------------------------------------------- */
+  :where(.satrain-handle) {
+    /* Coordinates are applied inline. In the gap of two columns it lies over the line that moves them. */
+    position: fixed;
+    z-index: var(--satrain-z-handle);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
+  :where(.satrain-handle-row) {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-handle .satrain-grip) {
+    cursor: grab;
+    touch-action: none;
+  }
+  :where(.satrain-handle .satrain-grip[aria-expanded="true"]) {
+    background: var(--satrain-active);
+    color: var(--satrain-fg);
+  }
+
+  /* Selecting blocks with a box -------------------------------------------------------------------------- */
+  :where(.satrain-rubberband) {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--satrain-z-handle);
+    background: color-mix(in srgb, var(--satrain-accent) 12%, transparent);
+    border: 1px solid var(--satrain-accent);
+    border-radius: var(--satrain-radius-sm);
+    pointer-events: none;
+  }
+
+  /* The block a `#block-id` link jumped to (EC-LNK-09): a short highlight that fades out. */
+  :where(.satrain-prose [data-flash]) {
+    border-radius: var(--satrain-radius-sm);
+    animation: satrain-flash calc(var(--satrain-duration-slow) * 5) var(--satrain-ease-out);
+  }
+  @keyframes satrain-flash {
+    from {
+      background: var(--satrain-block-selected-bg);
+      box-shadow: 0 0 0 4px var(--satrain-block-selected-bg);
+    }
+  }
+
+  /* A locked block (EC-MOD-04) refuses edits, moves and deletes: a quiet stripe in the margin says so. */
+  :where(.satrain-prose [data-locked="true"]) {
+    position: relative;
+  }
+  :where(.satrain-prose [data-locked="true"])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(-1 * var(--satrain-space-3));
+    inline-size: 2px;
+    background: var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    pointer-events: none;
+  }
+  /* Only while the page has the focus: not under a filter or a picker of this block. */
+  :where(
+    .satrain-root
+      .ProseMirror-focused
+      .satrain-database[data-selected]:not([data-entered], :focus-within)
+  ) {
+    /* The tint of every selected block, also for the cells that hide what runs under them. */
+    --satrain-bg: var(--satrain-block-selected-bg);
+    background: var(--satrain-bg);
+    border-radius: 2px;
+    box-shadow: 0 0 0 6px var(--satrain-bg);
+  }
+
+  /* Find & replace -------------------------------------------------------------------------------------- */
+  /* Its place stays at the top of the page and takes no room; the panel hangs from the end of it. */
+  :where(.satrain-find-place) {
+    position: sticky;
+    inset-block-start: var(--_top, 0px);
+    z-index: var(--satrain-z-popover);
+    block-size: 0;
+  }
+  :where(.satrain-editor:has(> .satrain-together-row[data-sticky])) {
+    --_top: 2.25rem;
+  }
+  :where(.satrain-editor:has(> .satrain-toolbar)) {
+    --_top: calc(
+      var(--satrain-sticky-top) +
+      var(--satrain-control-md) +
+      2 *
+      var(--satrain-space-1) +
+      1px
+    );
+  }
+  :where(.satrain-find) {
+    position: absolute;
+    inset-block-start: var(--satrain-space-2);
+    inset-inline-end: var(--satrain-space-3);
+    container: satrain-find / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    inline-size: min(31rem, calc(100% - 2 * var(--satrain-space-3)));
+    padding: var(--satrain-space-1);
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+    box-shadow: var(--satrain-shadow-md);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    --_from: -4px;
+    animation: satrain-pop var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* A phone has no room beside the panel: it takes a place of its own over the page, or it would hide the first lines. */
+  @media (max-width: 40rem) {
+    :where(.satrain-find-place) {
+      block-size: auto;
+    }
+    :where(.satrain-find) {
+      position: relative;
+      inset: auto;
+      inline-size: auto;
+      margin: var(--satrain-space-2) var(--satrain-space-3) 0;
+    }
+    :where(.satrain-find[data-leaving]) {
+      position: absolute;
+      inset-inline: 0;
+    }
+  }
+  :where(.satrain-find[data-leaving]) {
+    pointer-events: none;
+    animation: none;
+  }
+  :where(.satrain-find-row) {
+    display: flex;
+    gap: 1px;
+    align-items: center;
+  }
+  :where(.satrain-find-replace, .satrain-find-islands) {
+    gap: var(--satrain-space-1);
+    /* Under the field above it. */
+    padding-inline-start: calc(var(--satrain-control-md) + 1px);
+  }
+  :where(.satrain-find-more .satrain-icon) {
+    transition: rotate var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-find-more:dir(rtl) .satrain-icon) {
+    rotate: 180deg;
+  }
+  :where(.satrain-find-more[aria-expanded="true"] .satrain-icon) {
+    rotate: 90deg;
+  }
+  :where(.satrain-find-options) {
+    display: flex;
+    gap: 1px;
+  }
+  :where(.satrain-root .satrain-find .satrain-input) {
+    flex: 1 1 0;
+    inline-size: 0;
+    min-inline-size: 0;
+    background: var(--satrain-bg-muted);
+    border-color: transparent;
+  }
+  /* The browser's own clear glyph (a blue cross in Chromium) is not one of ours; Esc closes the bar. */
+  :where(.satrain-find .satrain-input)::-webkit-search-cancel-button {
+    appearance: none;
+  }
+  :where(.satrain-find-count) {
+    min-inline-size: 5rem;
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+  }
+  :where(.satrain-find-islands > .satrain-find-count) {
+    flex: 1;
+    padding-inline: var(--satrain-space-3);
+    text-align: start;
+  }
+  /* A narrow panel is even rows: what to find and where to go, the count and how to match, what to put instead. */
+  @container satrain-find (inline-size < 27rem) {
+    :where(.satrain-find-row:first-child) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
+      gap: var(--satrain-space-1) 1px;
+    }
+    :where(.satrain-find-row:first-child > .satrain-input:first-child) {
+      grid-column: 1 / 3;
+    }
+    :where(.satrain-root .satrain-find-row:first-child > .satrain-input) {
+      inline-size: 100%;
+    }
+    :where(.satrain-find-close) {
+      grid-area: 1 / 5;
+    }
+    :where(.satrain-find-row:first-child > .satrain-find-count) {
+      grid-area: 2 / 1 / auto / 3;
+      padding-inline-start: var(--satrain-space-3);
+      text-align: start;
+    }
+    :where(.satrain-find-options) {
+      grid-area: 2 / 3 / auto / -1;
+      justify-content: flex-end;
+    }
+    :where(.satrain-find-replace, .satrain-find-islands) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-inline-start: 0;
+    }
+    :where(.satrain-root .satrain-find-replace > .satrain-input) {
+      flex-basis: 100%;
+    }
+  }
+  :where(.satrain-find-option[aria-pressed="true"]) {
+    background: var(--satrain-accent-subtle);
+    color: var(--satrain-accent);
+  }
+  /* The words a field in front of the page is about: the browser shows only the field's own selection. */
+  ::highlight(satrain-held) {
+    background-color: var(--satrain-selection-bg);
+    color: var(--satrain-selection-ink, currentcolor);
+  }
+  :where(.satrain-prose .satrain-search-match) {
+    background: var(--satrain-yellow-mark);
+    border-radius: 3px;
+    color: var(--satrain-mark-ink);
+  }
+  :where(.satrain-prose .satrain-search-current) {
+    background: var(--satrain-accent);
+    box-shadow: 0 0 0 2px var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+  }
+  :where(.satrain-toast) {
+    position: fixed;
+    inset-block-end: var(--satrain-space-6);
+    inset-inline-start: 50%;
+    z-index: var(--satrain-z-toast);
+    max-inline-size: min(32rem, calc(100vw - var(--satrain-space-6)));
+    padding: var(--satrain-space-3) var(--satrain-space-5);
+    border: 1px solid var(--satrain-border);
+    border-radius: var(--satrain-radius-md);
+    background: var(--satrain-bg-elevated);
+    box-shadow: var(--satrain-shadow-md);
+    color: var(--satrain-fg);
+    font-size: var(--satrain-text-sm);
+    translate: -50% 0;
+  }
+  :where(.satrain-toast[dir="rtl"]) {
+    translate: 50% 0;
+  }
+  /* Large-document mode (> 5 000 top-level blocks): isolate each block's layout. `contain: content` is caret-safe
+     (unlike `content-visibility`, which is banned on editable text: docs/internals/performance.md §3.1). */
+  :where(.satrain-prose[data-large] > *) {
+    contain: content;
+  }
+  /* What the editor has to say about the page: words that were saved, a page that cannot be edited. */
+  :where(.satrain-banner) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    margin-block-end: var(--satrain-space-3);
+    padding-block: var(--satrain-space-2);
+    padding-inline: var(--satrain-space-4) var(--satrain-space-2);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+    background: var(--satrain-accent-subtle);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    line-height: 1.5;
+  }
+  :where(.satrain-banner__text) {
+    flex: 1 1 14rem;
+    margin: 0;
+    padding-block: var(--satrain-space-1);
+    text-wrap: pretty;
+  }
+  :where(.satrain-editor[data-frame="page"] > .satrain-banner) {
+    margin-inline: max(var(--_side), calc((100% - var(--satrain-content-width)) / 2));
+  }
+  :where(.satrain-banner[data-kind="safe-mode"], .satrain-banner[data-kind="error"]) {
+    background: var(--satrain-sign-bg);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "satrain-expo-dom",
+    "slug": "satrain-expo-dom",
+    "scheme": "satrain-expo-dom",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true }
+  }
+}

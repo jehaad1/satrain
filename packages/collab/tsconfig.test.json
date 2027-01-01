@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "isolatedDeclarations": false,
+    "declaration": false,
+    "paths": {
+      "@satrain/core/lean": ["../core/src/lean.ts"],
+      "@satrain/core/profiles": ["../core/src/profiles.ts"],
+      "@satrain/core/engine": ["../core/src/engine.ts"],
+      "@satrain/core": ["../core/src/index.ts"],
+      "@satrain/testing": ["../testing/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests"]
+}

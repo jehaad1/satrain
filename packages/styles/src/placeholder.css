@@ -1,0 +1,61 @@
+/* The gray words of an empty line, and those after a typed `/`. */
+@layer satrain.content {
+  :where(.satrain-prose .is-editor-empty)::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    unicode-bidi: plaintext;
+    color: var(--satrain-fg-subtle);
+    pointer-events: none;
+  }
+  /* Among other blocks the hint keeps to its line: in a cell or a narrow column a second one lay over what is below. */
+  :where(.satrain-prose .is-block-empty) {
+    position: relative;
+  }
+  :where(.satrain-prose .is-block-empty)::before {
+    max-inline-size: 100%;
+    overflow-x: clip;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Right after a typed `/`: the words that follow it search the list. They have the rest of the line and fade at its end. */
+  :where(.satrain-prose .is-searching) {
+    --_to: right;
+    position: relative;
+    overflow-x: clip;
+  }
+  :where(.satrain-prose .is-searching:dir(rtl):not([data-auto-dir="ltr"])),
+  :where(.satrain-prose .is-searching[data-auto-dir="rtl"]) {
+    --_to: left;
+  }
+  :where(.satrain-prose .is-searching)::after {
+    content: attr(data-placeholder);
+    position: absolute;
+    inline-size: -webkit-fill-available;
+    overflow: hidden;
+    white-space: nowrap;
+    mask-image: linear-gradient(to var(--_to), black calc(100% - 2em), transparent);
+    padding-inline-start: 0.15em;
+    color: var(--satrain-fg-subtle);
+    pointer-events: none;
+  }
+  :where(.satrain-prose :is(h1, h2, h3, h4, h5, h6).is-editor-empty)::before {
+    opacity: 0.6; /* bold and large, the same gray reads as text */
+  }
+  :where(.satrain-prose:not(.ProseMirror-focused) .is-block-empty)::before {
+    content: none;
+  }
+  /* A toggle's empty title says what it is for, focused or not (the view puts the words on it). */
+  :where(
+    .satrain-prose
+      .satrain-toggle__summary[data-placeholder]:is(
+        :empty,
+        :has(> br.ProseMirror-trailingBreak:only-child)
+      )
+  )::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    unicode-bidi: plaintext;
+    color: var(--satrain-fg-subtle);
+    pointer-events: none;
+  }
+}

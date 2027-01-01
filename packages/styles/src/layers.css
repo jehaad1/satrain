@@ -1,0 +1,2 @@
+/* Cascade layers (lowest → highest priority). Hosts override with `@layer satrain.overrides` or any unlayered CSS. */
+@layer satrain.tokens, satrain.base, satrain.content, satrain.ui, satrain.overrides;

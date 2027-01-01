@@ -1,0 +1,3 @@
+const LOCALE_LIST :: readonly LocaleInfo[]
+function loadLocale :: (tag: string) => Promise<LocaleDefinition>
+interface LocaleInfo { dir, english, id, name }

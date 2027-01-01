@@ -1,0 +1,354 @@
+@layer satrain.ui {
+  /* Shared view header ----------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-cal-head) {
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-2) var(--satrain-space-3);
+    min-block-size: 2.75rem;
+    padding-block: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-cal-nav),
+  :where(.satrain-root .satrain-db-cal-controls),
+  :where(.satrain-root .satrain-db-segment) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 2px;
+  }
+  :where(.satrain-root .satrain-db-cal-controls) {
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-cal-head .satrain-btn) {
+    min-block-size: var(--satrain-control-sm);
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-cal-head .satrain-btn:hover),
+  :where(.satrain-root .satrain-db-segment .satrain-btn[aria-pressed="true"]) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-root .satrain-db-segment .satrain-btn[aria-pressed="true"]) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-db-cal-title) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0;
+    font-size: var(--satrain-text-base);
+    font-weight: 650;
+  }
+  /* Text lines up with the page's edge, whatever room its button has around it. */
+  :where(.satrain-root .satrain-db-cal-head > .satrain-btn:first-child),
+  :where(.satrain-root .satrain-db-cal-controls:first-child) {
+    margin-inline-start: calc(-1 * var(--satrain-space-2));
+  }
+  /* The calendar answers the block's width queries itself: it can be narrower than its block. */
+  :where(.satrain-root .satrain-db-calendar) {
+    container: satrain-db / inline-size;
+  }
+  /* Where one line has no room for all of it: the month and the arrows, and under them what is chosen. */
+  @container satrain-db (inline-size < 34rem) {
+    :where(.satrain-db-calendar .satrain-db-cal-head) {
+      flex-wrap: wrap;
+    }
+    :where(.satrain-db-calendar .satrain-db-cal-controls) {
+      order: 1;
+      flex: 1 0 100%;
+      justify-content: space-between;
+    }
+  }
+  /* In a column beside others: nothing is drawn over the next one. The month keeps days that can be read, and scrolls. */
+  @container satrain-db (inline-size < 20rem) {
+    :where(
+        .satrain-root
+          :is(
+            .satrain-db-cal-head,
+            .satrain-db-cal-controls,
+            .satrain-db-cal-nav,
+            .satrain-db-segment
+          )
+      ) {
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+    }
+    :where(.satrain-root .satrain-db-cal-head .satrain-btn:not([data-icon-only])) {
+      padding-inline: var(--satrain-space-1);
+    }
+    :where(.satrain-root .satrain-db-cal-title:empty) {
+      display: none;
+    }
+    :where(.satrain-db-calendar .satrain-db-cal-grid) {
+      overflow-x: auto;
+    }
+    :where(.satrain-db-calendar :is(.satrain-db-cal-weekdays, .satrain-db-cal-week)) {
+      min-inline-size: 17rem;
+    }
+  }
+  :where(.satrain-root .satrain-db-cal-undated) {
+    margin: 0;
+    padding: var(--satrain-space-2) 0;
+    font-size: var(--satrain-text-xs);
+  }
+
+  /* Calendar --------------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-cal-grid) {
+    /* Kept in step with view/event-lines.ts, which works out how many lines of its title each bar has room for. */
+    --satrain-cal-date: 2.1rem;
+    --satrain-cal-lane-size: 1.7rem;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-cal-grid) {
+      --satrain-cal-date: 2.75rem;
+      --satrain-cal-lane-size: 2.875rem;
+    }
+  }
+  :where(.satrain-root .satrain-db-cal-weekdays) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-cal-wd) {
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-cal-week) {
+    display: grid;
+    position: relative;
+    min-block-size: calc(
+      var(--satrain-cal-date) +
+      var(--satrain-cal-lanes, 3) *
+      var(--satrain-cal-lane-size) +
+      1.5rem
+    );
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-calendar[data-mode="week"] .satrain-db-cal-week) {
+    min-block-size: 18rem;
+  }
+  :where(.satrain-root .satrain-db-calendar[data-mode="day"] .satrain-db-cal-week) {
+    min-block-size: 22rem;
+  }
+  :where(.satrain-root .satrain-db-cal-day) {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    border-inline-end: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-cal-day:last-child) {
+    border-inline-end: 0;
+  }
+  :where(.satrain-root .satrain-db-cal-day[data-out]) {
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-root .satrain-db-cal-day[data-drop]) {
+    background: var(--satrain-block-selected-bg);
+  }
+  :where(.satrain-root .satrain-db-cal-day[data-range]) {
+    background: color-mix(in srgb, var(--satrain-accent) 14%, transparent);
+  }
+  :where(.satrain-root .satrain-db-tg-range) {
+    position: absolute;
+    inset-inline: 2px;
+    background: color-mix(in srgb, var(--satrain-accent) 18%, transparent);
+    border-radius: var(--satrain-radius-sm);
+    pointer-events: none;
+    z-index: 2;
+  }
+  :where(.satrain-root .satrain-db-cal-day[data-today] .satrain-db-cal-num) {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+    font-weight: 650;
+  }
+  :where(.satrain-root .satrain-db-cal-num) {
+    flex: none;
+    font-size: var(--satrain-text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-db-cal-add) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    cursor: pointer;
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-cal-add .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  :where(.satrain-root .satrain-db-cal-add:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-cal-day:hover .satrain-db-cal-add),
+  :where(.satrain-root .satrain-db-cal-add:focus-visible) {
+    opacity: 1;
+  }
+  @media (pointer: coarse) {
+    /* For a finger the date's own strip adds to the day; a sign in each of 35 cells would be all one sees. */
+    :where(.satrain-root .satrain-db-cal-add) {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      block-size: var(--satrain-cal-date);
+    }
+    :where(.satrain-root .satrain-db-cal-day:hover .satrain-db-cal-add:not(:focus-visible)) {
+      opacity: 0;
+    }
+  }
+  :where(.satrain-root .satrain-db-cal-event) {
+    position: absolute;
+    inset-inline-start: var(--satrain-space-1);
+    inset-block-start: calc(
+      var(--satrain-cal-date) +
+      var(--satrain-cal-lane, 0) *
+      var(--satrain-cal-lane-size)
+    );
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--satrain-cal-lines, 1);
+    line-clamp: var(--satrain-cal-lines, 1);
+    /* Safari does not count lines that hold boxed words: without a limit the event grows over the next week. */
+    max-block-size: calc(var(--satrain-cal-lines, 1) * 1.2rem + 0.25rem);
+    inline-size: calc(
+      var(--satrain-cal-span, 1) *
+      100% -
+      var(--satrain-space-2) +
+      (var(--satrain-cal-span, 1) - 1) *
+      1px
+    );
+    z-index: 1;
+    overflow: hidden;
+    /* The padding is the border's: a clamped box would show a third line inside a real one. */
+    padding: 0 var(--satrain-space-2);
+    border: 0 solid transparent;
+    border-block-width: 0.125rem;
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-db-tint, var(--satrain-blue-bg));
+    color: var(--satrain-db-ink, var(--satrain-blue-fg));
+    font: inherit;
+    font-weight: 500;
+    font-size: var(--satrain-text-xs);
+    line-height: 1.2rem;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: grab;
+    touch-action: manipulation;
+  }
+  :where(.satrain-root .satrain-db-cal-event[data-open-start]) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    inset-inline-start: 0;
+  }
+  :where(.satrain-root .satrain-db-cal-event[data-open-end]) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  :where(.satrain-root .satrain-db-cal-event[data-dragging]) {
+    opacity: 0.45;
+  }
+  :where(.satrain-root .satrain-db-cal-event:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-cal-event) {
+      min-block-size: calc(var(--satrain-cal-lane-size) - 2px);
+    }
+  }
+  @container satrain-db (inline-size < 30rem) {
+    :where(.satrain-db-cal-event) {
+      /* Every pixel of a narrow day goes to the name. */
+      inset-inline-start: 1px;
+      inline-size: calc(
+        var(--satrain-cal-span, 1) *
+        100% -
+        2px +
+        (var(--satrain-cal-span, 1) - 1) *
+        1px
+      );
+      /* The side padding is the border's too: the ellipsis of the last line would show its first dot in a real one. */
+      padding-inline: 0;
+      border-inline-width: 0.125rem;
+      white-space: normal;
+      font-size: 0.6875rem;
+      letter-spacing: -0.01em;
+      overflow-wrap: normal;
+    }
+    /* A day is about as wide as one short word: a longer one ends in an ellipsis, never in half a letter. */
+    :where(.satrain-db-word) {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow: hidden;
+      vertical-align: bottom;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    :where(.satrain-db-cal-wd) {
+      padding-inline: 0;
+      text-align: center;
+    }
+    /* One letter per weekday where a name does not fit; the name stays for assistive tech. */
+    :where(.satrain-db-cal-wd)::before {
+      content: attr(data-letter) / "";
+    }
+    :where(.satrain-db-cal-wd__name) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :where(.satrain-db-cal-day) {
+      padding-inline: var(--satrain-space-1);
+    }
+    /* No room beside the number, in a narrow window with a mouse too: the date's strip adds, as for a finger. */
+    :where(.satrain-db-cal-add) {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      block-size: var(--satrain-cal-date);
+    }
+    :where(.satrain-db-cal-day:hover .satrain-db-cal-add:not(:focus-visible)) {
+      opacity: 0;
+    }
+  }
+  :where(.satrain-root .satrain-db-cal-more) {
+    position: absolute;
+    inset-inline-start: var(--satrain-space-1);
+    inset-block-end: var(--satrain-space-1);
+    z-index: 1;
+    padding: 0 var(--satrain-space-1);
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    font-size: var(--satrain-text-xs);
+    text-align: start;
+    cursor: pointer;
+  }
+}

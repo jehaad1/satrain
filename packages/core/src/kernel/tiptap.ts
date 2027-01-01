@@ -1,0 +1,37 @@
+/** TipTap re-exports for feature authors (kernel seam, ADR-25). */
+
+export type {
+  AnyExtension,
+  CommandProps,
+  Extensions,
+  JSONContent,
+  KeyboardShortcutCommand,
+  MarkdownParseHelpers,
+  MarkdownRendererHelpers,
+  MarkdownToken,
+  NodeViewRenderer,
+  RawCommands,
+} from "@tiptap/core";
+export {
+  combineTransactionSteps,
+  commands,
+  createAtomBlockMarkdownSpec,
+  Editor as TiptapEditor,
+  Extension as KernelExtensionBuilder,
+  findChildren,
+  findChildrenInRange,
+  findParentNode,
+  getChangedRanges,
+  getRenderedAttributes,
+  getSchema,
+  InputRule,
+  isNodeSelection,
+  Mark as KernelMarkBuilder,
+  markInputRule,
+  mergeAttributes,
+  Node as KernelNodeBuilder,
+  nodeInputRule,
+  resolveFocusPosition,
+  textblockTypeInputRule,
+  wrappingInputRule,
+} from "@tiptap/core";

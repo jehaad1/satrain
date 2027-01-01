@@ -1,0 +1,164 @@
+@layer satrain.content {
+  /*
+   * Other people: carets, names and selections, in a layer over the text. `translate` places each one (set by the
+   * layer, in the direction of the screen), so only opacity and `scale` are animated besides a glide along the line.
+   * A selection is mixed into the page: words under it stay as dark (or, in the dark theme, as light) as they are, also
+   * where several people have selected the same ones. The layer itself therefore has no `z-index` of its own.
+   */
+  :where(.satrain-presence) {
+    --satrain-presence-color: var(--satrain-accent);
+    --satrain-presence-ink: var(--satrain-fg-on-accent);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    direction: ltr;
+  }
+  :where(.satrain-presence-caret, .satrain-presence-marks > *) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+  :where(.satrain-presence-marks) {
+    position: relative;
+    z-index: 1;
+    mix-blend-mode: multiply;
+    opacity: 1;
+    transition: opacity var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-root[data-satrain-theme="dark"] .satrain-presence-marks) {
+    mix-blend-mode: screen;
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    :where(
+        .satrain-root:not([data-satrain-theme="light"]):not([data-satrain-theme="dark"])
+          .satrain-presence-marks
+      ) {
+      mix-blend-mode: screen;
+    }
+  }
+  :where(.satrain-presence-selection, .satrain-presence-cell) {
+    background: color-mix(in srgb, var(--satrain-presence-color) 20%, transparent);
+  }
+  :where(.satrain-presence-selection) {
+    border-radius: 2px;
+  }
+  :where(.satrain-presence-whole) {
+    border-radius: var(--satrain-radius-md);
+    outline: 2px solid var(--satrain-presence-color);
+    outline-offset: 2px;
+  }
+  :where(.satrain-presence-caret) {
+    z-index: 1;
+    inline-size: 2px;
+    margin-inline-start: -1px;
+    border-radius: 1px;
+    background: var(--satrain-presence-color);
+    transition: opacity var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-presence-caret[data-glide]) {
+    transition:
+      translate var(--satrain-duration-fast) var(--satrain-ease-out),
+      opacity var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-presence-caret[data-idle]) {
+    opacity: 0.45;
+  }
+  :where(
+    .satrain-presence-caret[data-hidden],
+    .satrain-presence-caret[data-gone],
+    .satrain-presence-marks[data-gone]
+  ) {
+    opacity: 0;
+  }
+  /* What is left of the name when it is away: the tip a person can point at. */
+  :where(.satrain-presence-caret)::before {
+    position: absolute;
+    inset-block-start: -3px;
+    inset-inline-start: -2px;
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 50%;
+    corner-shape: round;
+    background: var(--satrain-presence-color);
+    content: "";
+  }
+  :where(.satrain-presence-label) {
+    position: absolute;
+    inset-block-end: calc(100% + 1px + var(--satrain-presence-lift, 0px));
+    inset-inline-start: -2px;
+    padding-block: 2px;
+    padding-inline: 6px;
+    border-radius: 6px 6px 6px 2px;
+    background: var(--satrain-presence-color);
+    color: var(--satrain-presence-ink);
+    font-family: var(--satrain-font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    opacity: 0;
+    scale: 0.92;
+    transform-origin: 0 100%;
+    unicode-bidi: plaintext;
+    transition:
+      opacity var(--satrain-duration-base) var(--satrain-ease-out),
+      scale var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(
+      .satrain-presence-caret[data-named],
+      .satrain-presence-caret[data-hover],
+      .satrain-presence-caret[data-found],
+      .satrain-presence-caret[data-typing]
+    )
+    > :where(.satrain-presence-label) {
+    opacity: 1;
+    scale: 1;
+  }
+  :where(.satrain-presence-caret[data-inward] > .satrain-presence-label) {
+    inset-inline: auto -2px;
+    border-radius: 6px 6px 2px 6px;
+    transform-origin: 100% 100%;
+  }
+  :where(.satrain-presence-caret[data-below] > .satrain-presence-label) {
+    inset-block: calc(100% + 1px + var(--satrain-presence-lift, 0px)) auto;
+    border-radius: 2px 6px 6px;
+    transform-origin: 0 0;
+  }
+  /* Comment anchors: a quiet underline, stronger while the thread is open. */
+  :where(.satrain-prose .satrain-comment) {
+    background: var(--satrain-comment-bg);
+    border-radius: 2px;
+    box-shadow: 0 2px 0 0 var(--satrain-comment-line);
+    scroll-margin-block: 4rem; /* found from the list, they are not at the very edge */
+    cursor: pointer;
+    transition: background var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  /* Settled: the words are words again. */
+  :where(.satrain-prose .satrain-comment[data-resolved]) {
+    background: transparent;
+    box-shadow: none;
+    cursor: inherit;
+  }
+  /* Threads in one another: each is a little stronger than the one around it, and the words stay easy to read. */
+  :where(.satrain-prose .satrain-comment .satrain-comment:not([data-resolved])) {
+    background: color-mix(in srgb, var(--satrain-comment-bg) 60%, transparent);
+  }
+  :where(.satrain-prose .satrain-comment[data-active]:not([data-resolved])) {
+    background: var(--satrain-comment-active);
+  }
+  :where(.satrain-prose .satrain-comment[data-active] .satrain-comment[data-active]) {
+    background: var(--satrain-comment-bg);
+  }
+}
+
+@layer satrain.content {
+  /* Inline AI suggestion after the caret: quiet, never selectable text. */
+  :where(.satrain-prose .satrain-ghost) {
+    color: var(--satrain-fg-muted);
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}

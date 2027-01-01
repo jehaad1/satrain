@@ -1,0 +1,38 @@
+@layer satrain.ui {
+  /* LazyEditor: static preview that becomes an editor on intent ---------------------------------------------- */
+  :where(.satrain-root.satrain-lazy) {
+    border-radius: var(--satrain-radius-md);
+    cursor: text;
+  }
+  /* `<Content>` standing in for an editor is one more element, and a root that sets the column back to its default. */
+  :where(
+    .satrain-root .satrain-editor-body > .satrain-content,
+    .satrain-root.satrain-lazy .satrain-content
+  ) {
+    --satrain-content-width: inherit;
+    --satrain-page-start: inherit;
+    --satrain-page-end: inherit;
+  }
+  :where(.satrain-root .satrain-editor-body > .satrain-content > .satrain-prose) {
+    inline-size: 100%;
+    max-inline-size: var(--satrain-content-width);
+    margin-inline: auto;
+  }
+  :where(.satrain-root.satrain-lazy .satrain-lazy__placeholder) {
+    margin: 0;
+    color: var(--satrain-fg-muted);
+  }
+
+  /* NestedEditorView: static document until the nested editor is created ---------------------------------------- */
+  :where(.satrain-nested) {
+    display: block;
+    border-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-nested[data-status="idle"]) {
+    cursor: text;
+  }
+  :where(.satrain-nested[data-status="idle"]:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+}

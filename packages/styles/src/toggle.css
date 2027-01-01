@@ -1,0 +1,117 @@
+@layer satrain.content {
+  /* Toggle: the editing view (a div with an arrow; static exports use <details>). The arrow stands in the marker column,
+     centered on the title's own line, so a folding heading, a folding line and a bullet all share one edge. ------ */
+  :where(.satrain-prose div.satrain-toggle) {
+    display: grid;
+    grid-template-columns: var(--satrain-marker) minmax(0, 1fr);
+    align-items: start;
+  }
+  :where(.satrain-prose .satrain-toggle__chevron, .satrain-prose details > summary)::before {
+    content: "";
+    flex: none;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background: currentcolor;
+    mask:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.75 11.25 9 7 13.25'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    transition: rotate var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose .satrain-toggle__chevron) {
+    grid-column: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    /* Half the difference between the title's line and the button centers one on the other. */
+    margin-block-start: calc(
+      (var(--_toggle-size, 1em) * var(--_toggle-lh, var(--satrain-lh-normal)) - 1.375rem) /
+      2
+    );
+    margin-inline-start: -0.0625rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    color: var(--satrain-fg-muted);
+    cursor: pointer;
+    transition: background var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose details > summary)::before {
+    block-size: 1lh;
+    margin-inline-end: calc(var(--satrain-marker) - 1.125rem);
+    color: var(--satrain-fg-muted);
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-prose .satrain-toggle__chevron) {
+      position: relative;
+    }
+    :where(.satrain-prose .satrain-toggle__chevron)::after {
+      position: absolute;
+      inset: -0.6875rem;
+      content: "";
+    }
+  }
+  :where(.satrain-prose .satrain-toggle__chevron:hover) {
+    background: var(--satrain-hover);
+  }
+  /* Closed, the arrow points where reading goes; open, down (EC-BID-05). */
+  :where(.satrain-prose .satrain-toggle__chevron, .satrain-prose details > summary)::before {
+    rotate: calc(90deg - 90deg * var(--_way, 1));
+  }
+  :where(.satrain-prose .satrain-toggle[data-open] .satrain-toggle__chevron)::before,
+  :where(.satrain-prose details[open] > summary)::before {
+    rotate: 90deg;
+  }
+  :where(.satrain-prose .satrain-toggle__body) {
+    grid-column: 2;
+    min-inline-size: 0;
+  }
+  /* Opening unfolds and closing folds, where the browser can animate to a height of its own; elsewhere it is at once. */
+  :where(.satrain-prose div.satrain-toggle .satrain-toggle__content) {
+    padding-inline-start: 0;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    :where(.satrain-prose div.satrain-toggle .satrain-toggle__content) {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      /* What hangs out (a wide table, a focus ring) shows once it is open; on the way the text comes from behind the edge
+         and never lies on the block below. */
+      overflow-clip-margin: 4rem;
+      transition:
+        overflow-clip-margin var(--satrain-duration-slow) step-end allow-discrete,
+        block-size var(--satrain-duration-slow) var(--satrain-ease-out),
+        padding-block-start var(--satrain-duration-slow) var(--satrain-ease-out),
+        opacity var(--satrain-duration-base) var(--satrain-ease-out),
+        display var(--satrain-duration-slow) allow-discrete;
+    }
+    @starting-style {
+      :where(
+          .satrain-prose
+            div.satrain-toggle[data-open]
+            .satrain-toggle__body
+            > .satrain-toggle__content
+        ) {
+        block-size: 0;
+        padding-block-start: 0;
+        opacity: 0;
+        overflow-clip-margin: 0px;
+      }
+    }
+  }
+  :where(
+    .satrain-prose
+      div.satrain-toggle:not([data-open])
+      .satrain-toggle__body
+      > .satrain-toggle__content
+  ) {
+    display: none;
+    block-size: 0;
+    padding-block-start: 0;
+    opacity: 0;
+    overflow-clip-margin: 0px;
+    transition-timing-function:
+      step-start, var(--satrain-ease-out), var(--satrain-ease-out), var(--satrain-ease-out),
+      var(--satrain-ease-out);
+  }
+}

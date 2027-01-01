@@ -1,0 +1,169 @@
+@layer satrain.ui {
+  /* Between two columns (EC-HND-14): half of the gap is for the line that moves them. */
+  :where(.satrain-handle-row[data-slim] .satrain-grip) {
+    inline-size: 1.125rem;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-handle-row[data-slim] .satrain-grip) {
+      inline-size: 1.75rem;
+    }
+  }
+  /* The bar of a code block: in the corner where lines end (code runs left to right in every language). ------ */
+  :where(.satrain-prose .satrain-code) {
+    position: relative;
+    direction: ltr;
+  }
+  :where(.satrain-code__tools) {
+    position: absolute;
+    inset-block-start: calc(var(--satrain-space-4) + 0.6875em - var(--satrain-control-sm) / 2);
+    inset-inline-end: var(--satrain-space-2);
+    z-index: 1;
+    display: flex;
+    gap: 1px;
+    align-items: center;
+    background: var(--satrain-bg-subtle);
+    border-radius: var(--satrain-radius-md);
+    /* Lines that run under it fade out instead of being cut. */
+    box-shadow: -0.75rem 0 0.75rem var(--satrain-bg-subtle);
+    opacity: 0;
+    -webkit-user-select: none;
+    user-select: none;
+    transition: opacity var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(
+    .satrain-code:hover > .satrain-code__tools,
+    .satrain-code__tools:focus-within,
+    .satrain-code__tools:has([aria-expanded="true"], [data-done], [data-failed])
+  ) {
+    opacity: 1;
+  }
+  /* Typing: the pointer rests on the block, but the words come first. */
+  @media (hover: hover) {
+    :where(.satrain-code__tools[data-typing]:not(:focus-within)) {
+      opacity: 0;
+    }
+  }
+  /* A finger: a tap in the code brings the bar, typing puts it away. It covers one line, never two. */
+  @media (hover: none) {
+    :where(.satrain-code__tools) {
+      inset-block-start: var(--satrain-space-4);
+      block-size: 1.375em;
+      pointer-events: none;
+    }
+    :where(.satrain-code__tools[data-active]:not([data-typing])) {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    :where(.satrain-code__tools[data-active][data-typing]:not(:focus-within)) {
+      opacity: 0;
+    }
+  }
+  :where(.satrain-code__tools .satrain-btn) {
+    min-inline-size: 0;
+    block-size: var(--satrain-control-sm);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-code__tools .satrain-btn[data-icon-only]) {
+    inline-size: var(--satrain-control-sm);
+  }
+  :where(.satrain-code__tools .satrain-btn:is(:hover, [aria-expanded="true"])) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-code__language) {
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-xs);
+  }
+
+  /* Two dozen languages scroll near the hand instead of covering the page. */
+  :where(.satrain-code__languages) {
+    --satrain-menu-max: 20.75rem; /* half a row shows that there is more */
+    min-inline-size: 11rem;
+  }
+
+  /* Copy: the two sheets turn into a tick in their own place. */
+  :where(.satrain-copy > .satrain-icon) {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--satrain-duration-base) var(--satrain-ease-out),
+      scale var(--satrain-duration-base) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-copy) {
+    display: grid;
+    place-items: center;
+  }
+  :where(.satrain-copy > .satrain-icon:last-child),
+  :where(.satrain-copy:is([data-done], [data-failed]) > .satrain-icon:first-child) {
+    opacity: 0;
+    scale: 0.6;
+  }
+  :where(.satrain-copy:is([data-done], [data-failed]) > .satrain-icon:last-child) {
+    opacity: 1;
+    scale: 1;
+  }
+  :where(.satrain-root .satrain-copy[data-done]) {
+    color: var(--satrain-green-fg);
+  }
+  :where(.satrain-root .satrain-copy[data-failed]) {
+    color: var(--satrain-red-fg);
+  }
+
+  /* The sign of a callout: kinds in a row, emoji under them. ------------------------------------------------ */
+  :where(.satrain-sign) {
+    display: grid;
+    place-items: center;
+    color: var(--_fg);
+    font-size: 0.9375rem;
+  }
+  :where(.satrain-look) {
+    display: grid;
+    gap: var(--satrain-space-2);
+    inline-size: 18rem;
+    max-inline-size: 100%;
+  }
+  :where(.satrain-look__kinds) {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  :where(.satrain-look__grid) {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    max-block-size: 13.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  :where(.satrain-look__cell) {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: var(--satrain-radius-md);
+    background: transparent;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  :where(.satrain-look__cell:is(:hover, [data-highlighted="true"])) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-look__cell[aria-selected="true"]) {
+    background: var(--satrain-accent-subtle);
+  }
+  /* As a sheet the choice is as wide as the phone. */
+  :where(.satrain-dock .satrain-look) {
+    inline-size: auto;
+  }
+  :where(.satrain-look__none) {
+    margin: 0;
+    padding-block: var(--satrain-space-4);
+    color: var(--satrain-fg-muted);
+    text-align: center;
+  }
+}

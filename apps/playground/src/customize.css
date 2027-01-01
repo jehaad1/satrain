@@ -1,0 +1,47 @@
+/* The host's own stylesheet of the customize page: plain classes, no `!important`, no `satrain-*` selector. */
+@layer satrain.overrides {
+  .cz-title {
+    margin: 0;
+    padding: var(--satrain-space-3) var(--satrain-space-4) 0;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-sm);
+  }
+  .cz-foot {
+    display: flex;
+    gap: var(--satrain-space-2);
+    justify-content: flex-end;
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+  }
+  .cz-counts {
+    inline-size: fit-content;
+    margin: 0;
+    padding: var(--satrain-space-2) var(--satrain-space-4);
+    color: var(--satrain-accent);
+    font-size: var(--satrain-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .cz-paper {
+    border-color: transparent;
+    box-shadow: var(--satrain-shadow-md);
+  }
+  .cz-bar {
+    border-block-end-color: transparent;
+  }
+  .cz-words {
+    --satrain-prose-size: var(--satrain-text-xl);
+    text-align: center;
+  }
+  /* In the dark a shadow alone does not show where the paper ends. */
+  [data-satrain-theme~="dark"] .cz-paper {
+    box-shadow:
+      0 0 0 1px var(--satrain-border),
+      var(--satrain-shadow-md);
+  }
+  /* With a mouse the text leaves room for the handle of a block: the words around it begin where it does. */
+  @media (pointer: fine) {
+    .cz-title,
+    .cz-counts {
+      padding-inline-start: 2.25rem;
+    }
+  }
+}

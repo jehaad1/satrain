@@ -1,0 +1,238 @@
+class BlockErrorBoundary { componentDidCatch, render, state }
+class EditorErrorBoundary { componentDidCatch, render, state }
+const BLOCK_ITEMS :: readonly BlockItem[]
+const BlockMenu :: ComponentType
+const BubbleToolbar :: ComponentType<BubbleToolbarProps>
+const Button :: ForwardRefExoticComponent<ButtonProps & RefAttributes<HTMLButtonElement>>
+const CatalogueContext :: Context<readonly AnyFeature[] | null>
+const ChatComposer :: (props: ChatComposerProps) => Element
+const ColumnLine :: ComponentType
+const CommandPalette :: ComponentType<CommandPaletteProps>
+const Editor :: (props: EditorProps) => Element
+const EditorContext :: Context<EditorContextValue | null>
+const FindBar :: ComponentType
+const FontsContext :: Context<Readonly<Record<string, FontSource>> | null>
+const ICON_PATHS :: Readonly<Record<IconName, string>>
+const IconButton :: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>
+const IconsContext :: Context<EditorIcons | undefined>
+const ImportersContext :: Context<ContentImporters | null>
+const InlineMenu :: ComponentType<{ readonly directories?: MentionDirectories; }>
+const LazyEditor :: (props: LazyEditorProps) => Element
+const LocalesContext :: Context<Readonly<Record<string, LocaleDefinition>> | null>
+const MAX_ADD :: 50
+const MediaControls :: ComponentType<{ readonly docked?: boolean; }>
+const MobileToolbar :: ComponentType<MobileToolbarProps>
+const NO_VIEWPORT :: ViewportState
+const NestedEditorView :: (props: NestedEditorViewProps) => Element
+const People :: ComponentType<PeopleProps>
+const ServicesContext :: Context<EngineServices | null>
+const ShortcutsDialog :: ComponentType<ShortcutsDialogProps>
+const SlashMenu :: ComponentType
+const SyncStatusIndicator :: ComponentType
+const TOOLBAR_ITEMS :: Readonly<Record<"bold" | "italic" | "underline" | "strike" | "code" | "link" | "highlight" | "subscript" | "superscript" | "divider" | "undo" | "redo" | "comment" | "clearFormatting" | "bulletList" | "orderedList" | "taskList" | "blockquote" | "codeBlock", ToolbarItemSpec>>
+const TableControls :: ComponentType
+const Together :: ComponentType<TogetherProps>
+const VERSION :: string
+const labelOf :: (editor: SatrainEditor, item: BlockItem) => string
+const measureFile :: MeasureFile
+function BlockHandle :: () => Element
+function BlockThreads :: () => Element | null
+function BlockTools :: () => Element | null
+function CommentComposer :: ({ host, onSubmit, onCancel, onLeave, compact, placeholder, submitLabel, initial, autoFocus, }: CommentComposerProps) => Element
+function CommentPopover :: () => Element | null
+function CommentsButton :: () => Element | null
+function CommentsPanel :: ({ editor: given, users, className, label, }: CommentsPanelProps) => Element | null
+function Content :: (props: ContentProps) => Element
+function Drawing :: ({ name, path, mirror, className, ...rest }: DrawingProps) => Element
+function EditorContent :: ({ editor, className, staticHtml, ...rest }: EditorContentProps) => Element
+function EditorProvider :: ({ editor, theme, dir, findShortcut, numerals, ui: ownUI, classNames, icons, components, className, children, onKeyDownCapture, onMouseDown, onClickCapture, ...rest }: EditorProviderProps) => Element
+function HeadingMenu :: ({ levels, tabIndex, }: { readonly levels?: readonly Level[]; readonly tabIndex?: number; }) => Element
+function Icon :: (props: IconProps) => Element
+function Islands :: (props: IslandsProps) => Element | null
+function LinkPopover :: ({ open, onClose }: LinkPopoverProps) => Element | null
+function Menu :: ({ items, onSelect, itemRole, className, ...overlay }: MenuProps) => Element | null
+function Modal :: ({ open, label, onClose, className, children, }: ModalProps) => Element | null
+function Notices :: () => Element | null
+function Overlay :: ({ sheet, ...props }: OverlayProps) => Element | null
+function Popover :: (props: Omit<OverlayProps, "className" | "role" | "manageFocus">) => Element | null
+function RecoveryBanner :: () => Element | null
+function SafeModeBanner :: () => Element | null
+function Separator :: (props: HTMLAttributes<HTMLHRElement>) => Element
+function ShadowRoot :: ({ styles, children }: ShadowRootProps) => Element
+function Sheet :: ({ open, label, onClose, className, children, }: SheetProps) => Element | null
+function StatusBar :: () => Element
+function TableGrips :: () => Element | null
+function ThreadCard :: ({ editor, thread, orphaned, active, users, onJump, beside, drafts, brief, reply, folds, onResolve, }: ThreadCardProps) => Element
+function ThreadPopover :: () => Element | null
+function Toolbar :: ({ items, children, className }: ToolbarProps) => Element | null
+function Tooltip :: ({ label, shortcut, placement, delayMs, children, }: TooltipProps) => Element
+function UploadTray :: () => Element | null
+function UrlPasteMenu :: () => Element
+function UrlPrompt :: () => Element
+function VersionHistory :: ({ store, editor: given, authorId, users, className, label, onRestored, }: VersionHistoryProps) => Element
+function Watermark :: ({ text, when }: WatermarkProps) => Element | null
+function activeElementOf :: (node: Node) => Element | null
+function autoscrollStep :: (scroller: HTMLElement | null, win: Window, y: number, dtMs: number, floor?: number, from?: number | undefined) => boolean
+function availableItems :: (editor: SatrainEditor, slash?: { readonly add?: readonly HostBlockItem[]; readonly remove?: readonly string[]; readonly order?: readonly BlockGroup[]; } | undefined) => readonly BlockItem[]
+function browserConnectivity :: (win: { readonly navigator: { readonly onLine: boolean; }; addEventListener(type: "online" | "offline", listener: () => void): void; removeEventListener(type: "online" | "offline", listener: () => void): void; }) => Connectivity
+function buildCommands :: (editor: SatrainEditor, ctx: CommandContext) => readonly CommandItem[]
+function clearAboveSheet :: (anchor: HTMLElement, sheet: HTMLElement) => () => void
+function countText :: (text: string, locale?: string | undefined) => { words: number; characters: number; }
+function createPositionService :: (getView: () => ViewLike | null) => PositionService
+function createViewportStore :: (win: Window) => { get(): ViewportState; subscribe(cb: () => void): () => void; }
+function defaultToolbar :: (features: ReadonlySet<string>, options?: { readonly comments?: boolean; }) => readonly ToolbarToken[]
+function durationOf :: (el: Element, token?: string) => number
+function eventPassesThrough :: (event: Event, el: Node | null | undefined) => boolean
+function filterCommands :: (items: readonly CommandItem[], query: string) => readonly CommandItem[]
+function filterItems :: (editor: SatrainEditor, items: readonly BlockItem[], query: string) => readonly BlockItem[]
+function findOffendingAncestor :: (el: Element) => { element: Element; reason: string; } | null
+function formatShortcut :: (key: string, apple?: boolean) => string
+function groupItems :: (items: readonly BlockItem[], order?: readonly BlockGroup[]) => readonly { readonly group: BlockGroup; readonly items: readonly BlockItem[]; }[]
+function holdSelection :: (editor: SatrainEditor, ranges: readonly { readonly from: number; readonly to: number; }[]) => () => void
+function isApplePlatform :: () => boolean
+function matchesShortcut :: (e: Pick<KeyboardEvent, "code" | "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"> & { getModifierState?(key: string): boolean; }, spec: string, apple?: boolean) => boolean
+function mirrorHostEnvironment :: (root: HTMLElement, host: HTMLElement) => void
+function mobileContext :: (editor: SatrainEditor, range: { readonly empty: boolean; }) => MobileContext
+function offendingReason :: (style: CSSStyleDeclaration) => string | null
+function pressedShortcut :: (editor: SatrainEditor, id: string, event: Pick<KeyboardEvent, "code" | "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"> & { getModifierState?(key: string): boolean; }) => boolean
+function readViewport :: (win: Window) => ViewportState
+function rectOf :: (el: Element) => { left: number; top: number; right: number; bottom: number; width: number; height: number; }
+function resolvePortalHost :: (root: HTMLElement, options?: PortalOptions) => PortalHost
+function rootOf :: (node: Node) => Document | ShadowRoot
+function scrollParent :: (el: HTMLElement) => HTMLElement | null
+function shallowEqual :: (a: unknown, b: unknown) => boolean
+function shortcutHint :: (editor: SatrainEditor, key: string | undefined) => string | undefined
+function startBlockDrag :: (event: PointerEvent, id: string, deps: DragDeps) => DragSession
+function titleOf :: (doc: unknown) => string | null
+function useActiveState :: () => ActiveState
+function useAnchored :: (anchor: Element | VirtualElement | null, floating: HTMLElement | null, options?: AnchoredOptions) => Anchored
+function useAnchoredThreads :: (editor: SatrainEditor, delayMs?: number) => { readonly orphaned: ReadonlySet<string>; }
+function useBlockSize :: (el: Element | null) => number
+function useCatalogue :: () => readonly AnyFeature[] | null
+function useChatComposer :: (options: UseChatComposerOptions) => UseChatComposer
+function useCoarsePointer :: (win: Window | null | undefined) => boolean
+function useCounts :: (editor: SatrainEditor, delayMs?: number) => { words: number; characters: number; }
+function useCreateEditor :: (options?: EditorOptions, deps?: DependencyList) => SatrainEditor
+function useDraft :: ({ key, store, debounceMs }: UseDraftOptions) => DraftHandle
+function useEdgeDrag :: ({ unit, spare, size: kept, rtl, onCommit }: EdgeDragOptions) => { readonly drag: EdgeDrag | null; readonly start: (axis: Axis, e: PointerEvent<HTMLElement>) => void; }
+function useEditor :: () => SatrainEditor
+function useEditorContext :: () => EditorContextValue
+function useEditorState :: <T>(editor: SatrainEditor, selector: (editor: SatrainEditor) => T, isEqual?: (a: T, b: T) => boolean) => T
+function useEditorUI :: (ui: EditorUI) => void
+function useFocused :: () => boolean
+function useFonts :: () => Readonly<Record<string, FontSource>> | null
+function useImporters :: () => ContentImporters | null
+function useLocales :: () => Readonly<Record<string, LocaleDefinition>> | null
+function useNestedEditor :: (options: NestedEditorOptions) => NestedEditor
+function useOutbox :: (options: UseOutboxOptions) => OutboxHandle
+function usePeople :: (editor: SatrainEditor) => readonly PresenceUser[]
+function useReferenceDocument :: (store: NestedDocumentStore | undefined, docId: string | null, enabled: boolean, onMissing: "placeholder" | "empty") => Reference
+function useScratchEditor :: (options?: UseScratchEditorOptions) => SatrainEditor
+function useServices :: () => EngineServices | null
+function useSyncStatus :: (editor: SatrainEditor) => { readonly status: SyncStatus; readonly pending: number; readonly locked: boolean; } | null
+function useT :: () => Translator
+function useThreads :: (editor: SatrainEditor) => readonly Thread[]
+function useUiShortcut :: (editor: SatrainEditor, id: string, key: string | null, description: string) => (event: Pick<KeyboardEvent, "code" | "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey"> & { getModifierState?(key: string): boolean; }) => boolean
+function useUnsyncedGuard :: (editor: SatrainEditor) => void
+function useViewport :: (win: Window | null | undefined) => ViewportState
+interface Anchored { detached, placement, ready, x, y }
+interface AnchoredOptions { beside, hideAway, matchWidth, offset, padding, placement, withinScroller }
+interface BlockErrorBoundaryProps { children, data, editor }
+interface BlockItem { available, feature, glyph, group, hint, icon, id, keywords, label, labelParams, run, title }
+interface BubbleToolbarProps { brief, items, touch }
+interface ButtonProps { children, variant }
+interface ChatComposerProps { autoFocus, className, limits, mentions, rows, sendLabel, submitOn, theme }
+interface ChildEditorProps { blocks, content, extend, features, frame, locale, mode, nestedFrames, nestedStore, onChange, onReady, preset, theme }
+interface ColorChoices { add, remove }
+interface CommandContext { extra, openFind, openLink, slash }
+interface CommandItem { group, icon, id, keywords, label, pressed, run, shortcut }
+interface CommandPaletteProps { commands, initialOpen, shortcut }
+interface CommentComposerProps { autoFocus, compact, host, initial, onCancel, onLeave, onSubmit, placeholder, submitLabel }
+interface CommentsPanelProps { className, editor, label, users }
+interface ContentProps { catalogue, className, content, databases, dir, elementRef, engine, lang, numerals, preset, scale, theme }
+interface DraftHandle { clear, flush, restored, save, status }
+interface DragSession { cancel, phase }
+interface DrawingProps { name, path }
+interface EdgeDrag { axis, count }
+interface EdgeDragOptions { onCommit, rtl, size, spare, unit }
+interface EditorClassNames { blockMenu, bubble, content, editor, handle, mobileToolbar, root, slash, statusBar, toolbar }
+interface EditorComponents { BlockHandle, BlockMenu, BlockThreads, BlockTools, BubbleToolbar, ColumnLine, CommandPalette, CommentPopover, CommentsButton, FindBar, InlineMenu, LinkPopover, MediaControls, MobileToolbar, Notices, ShortcutsDialog, SlashMenu, StatusBar, TableControls, TableGrips, ThreadPopover, Together, Toolbar, UploadTray, UrlPasteMenu, UrlPrompt }
+interface EditorContentProps { editor, staticHtml }
+interface EditorContextValue { addUI, announce, blockMenu, classNames, closeBlockMenu, closeFind, dir, editor, findOpen, linkOpen, memory, openBlockMenu, openFind, openLink, portalHost, rootRef, theme, ui }
+interface EditorErrorBoundaryProps { children, labels, onError }
+interface EditorProps { blocks, bubble, children, className, classNames, components, documentKey, editor, findShortcut, fonts, frame, icons, mentions, mobileToolbar, motion, nestedFrames, nestedMaxLive, nestedStore, notices, numerals, onJSON, palette, preset, shadow, slots, ssr, statusBar, style, theme, toolbar, ui, watermark, watermarkWhen, width }
+interface EditorProviderProps { children, classNames, components, dir, editor, findShortcut, icons, numerals, theme, ui }
+interface EditorSlots { afterContent, beforeContent, footer, header }
+interface EditorUI { blockMenu, bubble, colors, palette, slash }
+interface FontSource { descriptors, fallback, label, name, src }
+interface HostBlockAction { glyph, hint, icon, id, label, run, when }
+interface HostBlockItem { feature, glyph, icon, keywords, title }
+interface IconButtonProps { glyph, icon, label, mirror, pressed, shortcut }
+interface IconProps { mirror, name }
+interface LazyEditorProps { activateOnFocus, content, label, onCommit, placeholderWhenEmpty }
+interface LinkPopoverProps { onClose, open }
+interface MentionDirectories { notes, pages, users }
+interface MentionDirectory { search }
+interface MentionRef { href, id, label }
+interface MenuHeading { id, kind, label }
+interface MenuItemSpec { checked, children, danger, disabled, font, hint, icon, id, label }
+interface MenuProps { className, itemRole, items, onSelect }
+interface MenuSeparator { id, kind }
+interface MenuSwatches { id, kind, label, look, swatches }
+interface MobileToolbarProps { blocks, force }
+interface ModalProps { children, className, label, onClose, open }
+interface NestedEditor { editor, hostRef, mount, options, register, status, unmount }
+interface NestedEditorOptions { lazy, locale, mode, onChange, onExit, preset, value }
+interface NestedEditorViewProps { className, label, nested }
+interface NestedFrameProps { children, host, saveFailed, status, title }
+interface NoteLinkDirectory { create, search }
+interface NoteLinkRef { hint, id, title }
+interface OutboxHandle { discard, enqueue, items, retry }
+interface OverlayProps { anchor, children, className, closedBy, dir, id, label, manageFocus, onDismiss, open, role, sheet }
+interface PeopleProps { max }
+interface PortalHost { element, offending, strategy }
+interface PortalOptions { target, topLayer }
+interface PositionService { anchorFor, anchorRect, caretRect, directionAt, selectionRects, snap }
+interface Reference { flush, save, saveFailed, state }
+interface ReferenceState { doc, revision, status, title }
+interface ShadowRootProps { children, styles }
+interface SheetProps { children, className, label, onClose, open }
+interface ShortcutsDialogProps { initialOpen, shortcut }
+interface ThreadCardProps { active, beside, brief, drafts, editor, folds, onJump, onResolve, orphaned, reply, thread, users }
+interface TogetherProps { status }
+interface ToolbarCustomItem { feature, glyph, icon, id, label }
+interface ToolbarItemSpec { can, feature, icon, label, mirror, pressed, run, shortcut }
+interface ToolbarProps { children, className, items }
+interface TooltipProps { children, delayMs, label, placement, shortcut }
+interface UseChatComposer { composer, editor, state }
+interface UseChatComposerOptions { editor, initial, locale, placeholder, preset }
+interface UseDraftOptions { debounceMs, key, store }
+interface UseOutboxOptions { multiTab }
+interface UseScratchEditorOptions { draft }
+interface VersionHistoryProps { authorId, className, editor, label, onRestored, store, users }
+interface ViewLike { coordsAtPos, dom, domAtPos, state }
+interface ViewportRect { bottom, height, left, right, top, width }
+interface ViewportState { height, keyboard, keyboardInset, scale }
+interface WatermarkProps { text, when }
+type BlockGroup
+type BubbleItem
+type ChildEditor
+type CommandGroup
+type EditorIcons
+type EditorSlot
+type FindShortcutPolicy
+type FontSources
+type IconName
+type IconSource
+type MenuEntry
+type MobileContext
+type NestedExit
+type NestedFrame
+type NestedFrames
+type NestedLazy
+type NumeralSystem
+type PortalStrategy
+type ThemeName
+type ToolbarItemId
+type ToolbarToken
+type UserLookup

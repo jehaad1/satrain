@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>A note</title>
+    <script type="module" src="./satrain/satrain.js"></script>
+    <style>
+      /* The page is dark when the system is, like the editor. */
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 760px;
+        margin: 40px auto;
+        padding: 0 16px;
+        font-family: system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="note">
+      <satrain-editor name="note" format="html" placeholder="Write something" required>
+        <h1>A note</h1>
+        <p>This text is in the page. The editor starts with it.</p>
+      </satrain-editor>
+      <p><button type="submit">Save</button> <output></output></p>
+    </form>
+    <script>
+      document.getElementById("note").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const html = new FormData(event.target).get("note");
+        event.target.querySelector("output").textContent = `Saved ${html.length} characters`;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+/* A page with opinions, the kind an old theme has: none of it is about the editor and all of it reaches for it. */
+body {
+  font:
+    13px / 1.2 Georgia,
+    serif;
+  color: #a00;
+  background: #fafafa;
+}
+h1,
+h2,
+h3 {
+  font-family: Impact, sans-serif;
+  text-transform: uppercase;
+  color: green;
+  letter-spacing: 2px;
+}
+p {
+  margin: 30px 0;
+  text-indent: 2em;
+}
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: orange;
+  text-decoration: none;
+}
+button,
+input {
+  padding: 12px 24px;
+  background: hotpink;
+  border: 3px solid black;
+  border-radius: 0;
+  text-transform: uppercase;
+}
+table {
+  width: 50%;
+  border: 4px double red;
+}
+td,
+th {
+  padding: 20px;
+  background: yellow;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  border: 2px solid blue;
+}
+div {
+  line-height: 1.1;
+}
+* {
+  box-sizing: content-box;
+}

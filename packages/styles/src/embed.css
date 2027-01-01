@@ -1,0 +1,198 @@
+/* An embed's states (`features/embed/view.ts`, EC-EMB-14): split from media.css, which stays under the size budget. */
+@layer satrain.content {
+  /* Until the provider's page is up, a soft card in the note's own colors and type stands in for the frame: the site
+     and the address, a quiet shimmer while it loads, one line and its actions when it cannot. The frame itself is
+     never shown before it has loaded (a refused or offline frame paints the browser's white error page). */
+  :where(.satrain-prose .satrain-embed[data-embed-state] .satrain-media__frame) {
+    background: var(--satrain-bg-subtle);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-prose .satrain-embed[data-embed-state="loaded"] .satrain-media__frame) {
+    background: transparent;
+    border-color: transparent;
+  }
+  :where(.satrain-prose .satrain-embed[data-embed-state]:not([data-embed-state="loaded"]) iframe) {
+    opacity: 0;
+  }
+  /* One calm composition in the middle of the frame's reserved size (no jump when the frame arrives): the drawn mark,
+     the site and its address, then the one line and its two actions. */
+  :where(.satrain-prose .satrain-embed__cover) {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    justify-content: center;
+    align-items: center;
+    padding: var(--satrain-space-4);
+    overflow: hidden;
+    color: var(--satrain-fg-muted);
+    font-family: inherit;
+    font-size: var(--satrain-text-sm);
+    line-height: 1.45;
+    text-align: center;
+  }
+  /* The cover is as tall as the frame's reserved size, so what fits is asked of the cover itself: a short frame (a phone,
+     a sound player) keeps the line and the actions, then the site's name, and lets the mark and the address go. */
+  :where(.satrain-prose .satrain-embed:not([data-embed-state="blocked"]) .satrain-embed__cover) {
+    container: satrain-embed / size;
+  }
+  @container satrain-embed (max-block-size: 15rem) {
+    :where(.satrain-prose .satrain-embed__cover)
+      :where(.satrain-embed__mark, .satrain-embed__address) {
+      display: none;
+    }
+    :where(.satrain-prose .satrain-embed__cover > *) {
+      margin-block: calc(var(--satrain-space-1) * -0.5);
+    }
+  }
+  @container satrain-embed (max-block-size: 8.5rem) {
+    :where(.satrain-prose .satrain-embed__cover) :where(.satrain-embed__text) {
+      display: none;
+    }
+  }
+  :where(.satrain-prose .satrain-embed__mark) {
+    flex: none;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+  :where(.satrain-prose .satrain-embed[data-embed-state="loaded"] .satrain-embed__cover) {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-embed__text) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    align-items: center;
+    max-inline-size: min(28rem, 100%);
+  }
+  /* Refused by the page's policy, the frame will never load here: the card closes up to its text, like a link card. */
+  :where(.satrain-prose .satrain-embed[data-embed-state="blocked"] .satrain-media__frame) {
+    aspect-ratio: auto;
+  }
+  :where(.satrain-prose .satrain-embed[data-embed-state="blocked"] iframe) {
+    display: none;
+  }
+  :where(.satrain-prose .satrain-embed[data-embed-state="blocked"] .satrain-embed__cover) {
+    position: static;
+  }
+  :where(.satrain-prose .satrain-embed__site) {
+    color: var(--satrain-fg);
+    font-size: var(--satrain-text-base);
+    font-weight: 600;
+  }
+  :where(.satrain-prose .satrain-embed__address) {
+    max-inline-size: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    unicode-bidi: isolate;
+  }
+  :where(.satrain-prose .satrain-embed__status:empty),
+  :where(.satrain-prose .satrain-embed[data-embed-state="loading"] .satrain-embed__status) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :where(.satrain-prose .satrain-embed__status) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-prose .satrain-embed__actions) {
+    display: none;
+    flex-wrap: wrap;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    justify-content: center;
+  }
+  :where(
+    .satrain-prose
+      .satrain-embed:is(
+        [data-embed-state="waiting"],
+        [data-embed-state="offline"],
+        [data-embed-state="failed"],
+        [data-embed-state="blocked"]
+      )
+      .satrain-embed__actions
+  ) {
+    display: flex;
+  }
+  :where(.satrain-prose .satrain-embed__actions [hidden]) {
+    display: none;
+  }
+  /* "Open on {site}" is the quiet half of the pair: the same size as "Try again", text only until hovered. */
+  :where(.satrain-prose .satrain-embed__open) {
+    display: inline-flex;
+    align-items: center;
+    padding-block: var(--satrain-space-1);
+    padding-inline: var(--satrain-space-3);
+    color: var(--satrain-fg-muted);
+    font: inherit;
+    text-decoration: none;
+    border: var(--satrain-border-width) solid transparent;
+    border-radius: var(--satrain-radius-sm);
+  }
+  :where(.satrain-prose .satrain-embed > .satrain-embed__open) {
+    margin-block-start: var(--satrain-space-1);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-prose .satrain-embed__open:hover) {
+    color: var(--satrain-fg);
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-prose .satrain-embed__open:focus-visible) {
+    box-shadow: var(--satrain-focus-ring);
+    outline: none;
+  }
+  /* The shimmer: one soft band of light sweeping across the card while the frame loads, in reading order. */
+  :where(.satrain-prose .satrain-embed[data-embed-state="loading"] .satrain-embed__cover)::before {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--satrain-fg) 6%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 45% 100%;
+    background-repeat: no-repeat;
+    content: "";
+    animation: satrain-embed-shimmer 1.8s var(--satrain-ease-in-out) infinite;
+  }
+  :where(
+    [dir="rtl"] .satrain-prose .satrain-embed[data-embed-state="loading"] .satrain-embed__cover
+  )::before {
+    animation-direction: reverse;
+  }
+  @keyframes satrain-embed-shimmer {
+    from {
+      background-position: -60% 0;
+    }
+    to {
+      background-position: 160% 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(
+        .satrain-prose .satrain-embed[data-embed-state="loading"] .satrain-embed__cover
+      )::before {
+      animation: none;
+    }
+  }
+  :where(
+    [data-satrain-motion="reduce"]
+      .satrain-prose
+      .satrain-embed[data-embed-state="loading"]
+      .satrain-embed__cover
+  )::before {
+    animation: none;
+  }
+}

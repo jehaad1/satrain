@@ -1,0 +1,12 @@
+class SatrainEditorElement { attributeChangedCallback, blur, checkValidity, connectedCallback, disabled, disconnectedCallback, editor, focus, form, formAssociatedCallback, formDisabledCallback, formResetCallback, format, json, name, options, readOnly, reportValidity, required, type, validationMessage, validity, value, willValidate }
+function defineSatrainElement :: (name?: `${string}-${string}`) => void
+function installStyles :: (node: Node) => void
+function mountEditor :: (target: HTMLElement, options?: MountOptions) => MountedEditor
+interface AppearanceOptions { blocks, bubble, className, classNames, databases, findShortcut, fonts, frame, icons, mentions, mobileToolbar, motion, nestedStore, notices, numerals, palette, slots, statusBar, theme, toolbar, ui, watermark, watermarkWhen, width }
+interface MountOptions { onMount, preset, shadow, styles }
+interface MountedEditor { destroy, editor, update }
+interface NodeSlots { afterContent, beforeContent, footer, header }
+interface SatrainElementEventMap { change, input, satrain-error, satrain-ready }
+type MountUpdate
+type NodeSlot
+type ValueFormat

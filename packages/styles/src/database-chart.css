@@ -1,0 +1,273 @@
+@layer satrain.ui {
+  /* The line that marks this moment (timeline and time grid): the danger token made clearer, as a thin line of the
+     token itself reads as maroon on a light page. Over 3:1 on the page in both themes. */
+  :where(.satrain-root .satrain-db) {
+    --satrain-db-now: var(--satrain-danger);
+  }
+  @supports (color: color(from red srgb r g b)) {
+    :where(.satrain-root .satrain-db) {
+      --satrain-db-now: color(
+        from var(--satrain-danger) srgb calc(r * 0.3 + 0.7) calc(g * 0.45 + 0.14)
+          calc(b * 0.45 + 0.14)
+      );
+    }
+  }
+  /* Chart ------------------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-chart) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.satrain-root .satrain-db-figure) {
+    margin: 0;
+    padding-block: var(--satrain-space-2);
+    min-inline-size: 0;
+  }
+  :where(.satrain-root .satrain-db-chart-svg) {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 24rem;
+    font-family: var(--satrain-font-ui);
+  }
+  :where(.satrain-root .satrain-db-legend) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--satrain-space-2) var(--satrain-space-4);
+    margin: var(--satrain-space-3) 0 0;
+    padding: 0;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    list-style: none;
+  }
+  :where(.satrain-root .satrain-db-legend__swatch) {
+    display: inline-block;
+    inline-size: 0.7rem;
+    block-size: 0.7rem;
+    margin-inline-end: var(--satrain-space-1);
+    border-radius: var(--satrain-radius-xs);
+  }
+  :where(.satrain-root .satrain-db-datatable) {
+    margin-block: var(--satrain-space-2);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  :where(.satrain-root .satrain-db-datatable caption) {
+    padding-block-end: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    text-align: start;
+  }
+  :where(.satrain-root .satrain-db-datatable th),
+  :where(.satrain-root .satrain-db-datatable td) {
+    padding-block: var(--satrain-space-2);
+    padding-inline: 0 var(--satrain-space-8);
+    border: 0;
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+    font-weight: 400;
+    text-align: start;
+  }
+  :where(.satrain-root .satrain-db-datatable thead th) {
+    background: transparent;
+    color: var(--satrain-fg-muted);
+    font-weight: 500;
+  }
+
+  /* Timeline --------------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-tl-scroll) {
+    max-block-size: var(--satrain-database-height, var(--satrain-db-tall));
+    /* Pinch changes the zoom level (use-pinch-zoom.ts); the browser's own page zoom stays out of the way. */
+    touch-action: pan-x pan-y;
+  }
+  :where(.satrain-root .satrain-db-scroll[data-whole]) {
+    max-block-size: var(--satrain-database-height, none);
+  }
+  :where(.satrain-root .satrain-db-tl) {
+    position: relative;
+  }
+  :where(.satrain-root .satrain-db-tl-axis) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 4;
+    background: var(--satrain-bg);
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-tl-corner) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 5;
+    block-size: 100%;
+    background: var(--satrain-bg);
+  }
+  :where(.satrain-root .satrain-db-tl-tick) {
+    position: absolute;
+    inset-block: 0;
+    padding-inline-start: var(--satrain-space-1);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    line-height: 40px;
+    text-align: start;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-tl-tick[data-major]) {
+    color: var(--satrain-fg);
+    font-weight: 600;
+  }
+  /* Two rows: the month (or day, or year) above, its days (or hours, or months) below. The name above stays at the
+     start of the visible days while it lasts, so it is never cut off under the names of the rows. */
+  :where(.satrain-root .satrain-db-tl-tick[data-under]) {
+    inset-block-start: 20px;
+    line-height: 20px;
+  }
+  :where(.satrain-root .satrain-db-tl-period) {
+    position: absolute;
+    inset-block: 0;
+    /* `clip`, not `hidden`: a scroll container here would stop the name from sticking. */
+    overflow-x: clip;
+    font-size: var(--satrain-text-xs);
+    font-weight: 600;
+    line-height: 20px;
+    text-align: start;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-tl-period > span) {
+    position: sticky;
+    display: inline-block;
+    padding-inline: var(--satrain-space-1) var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-tl-today) {
+    position: absolute;
+    inset-block-end: 0;
+    inline-size: 1px;
+    z-index: 2;
+    background: var(--satrain-db-now);
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-tl-today)::before {
+    position: absolute;
+    inset-block-start: calc(var(--satrain-border-width) * -3);
+    inset-inline-start: calc(var(--satrain-border-width) * -2.5);
+    inline-size: calc(var(--satrain-border-width) * 6);
+    block-size: calc(var(--satrain-border-width) * 6);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    background: var(--satrain-db-now);
+    content: "";
+  }
+  :where(.satrain-root .satrain-db-tl-rows) {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  :where(.satrain-root .satrain-db-tl-row),
+  :where(.satrain-root .satrain-db-tl-group) {
+    position: absolute;
+    inset-inline: 0;
+    margin: 0; /* the space between the points of a list in the text */
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-tl-new) {
+    border-block-end: 0;
+  }
+  :where(.satrain-root .satrain-db-tl-newlane) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    cursor: crosshair;
+  }
+  :where(.satrain-root .satrain-db-tl-newlane:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-tl-ghost) {
+    position: absolute;
+    inset-block: 6px;
+    background: color-mix(in srgb, var(--satrain-accent) 22%, transparent);
+    border-radius: var(--satrain-radius-sm);
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-tl-label) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 3; /* over the bars and the line of today, under the axis */
+    display: flex;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    /* With the border of its row: the line of today shows nowhere under it. */
+    block-size: calc(100% + var(--satrain-border-width));
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+    padding-inline: 0 var(--satrain-space-3);
+    overflow: hidden;
+    background: var(--satrain-bg);
+    box-sizing: border-box;
+    line-height: 1.25;
+  }
+  :where(.satrain-root .satrain-db-tl-new .satrain-db-tl-label) {
+    block-size: 100%;
+    border-block-end: 0;
+  }
+  /* A title longer than its column goes on to a second line before it is cut. */
+  :where(.satrain-root .satrain-db-tl-title) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-root .satrain-db-tl-label--group) {
+    font-weight: 600;
+  }
+  :where(.satrain-root .satrain-db-tl-bar) {
+    position: absolute;
+    inset-block: 9px;
+    z-index: 1;
+    box-sizing: border-box;
+    min-inline-size: 6px;
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-db-solid, var(--satrain-db-solid-blue));
+    cursor: grab;
+  }
+  :where(.satrain-root .satrain-db-tl-bar:focus-visible) {
+    outline: none;
+    box-shadow: var(--satrain-focus-ring);
+  }
+  :where(.satrain-root .satrain-db-tl-bar[data-live]) {
+    opacity: 0.75;
+    cursor: grabbing;
+  }
+  :where(.satrain-root .satrain-db-tl-handle) {
+    position: absolute;
+    inset-block: 0;
+    inline-size: 8px;
+    cursor: ew-resize;
+  }
+  /* The ends of a bar of a day stand beside it, where a finger scrolls: there it rests first. */
+  :where(.satrain-root .satrain-db-tl-bar:not([data-short]) .satrain-db-tl-handle) {
+    touch-action: none;
+  }
+  :where(.satrain-root .satrain-db-tl-handle--start) {
+    inset-inline-start: 0;
+  }
+  :where(.satrain-root .satrain-db-tl-handle--end) {
+    inset-inline-end: 0;
+  }
+  /* A bar of a day or two is all grip: its ends are taken beside it. */
+  :where(.satrain-root .satrain-db-tl-bar[data-short] .satrain-db-tl-handle--start) {
+    inset-inline-start: -8px;
+  }
+  :where(.satrain-root .satrain-db-tl-bar[data-short] .satrain-db-tl-handle--end) {
+    inset-inline-end: -8px;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-tl-handle) {
+      inline-size: 0.875rem;
+    }
+    :where(.satrain-root .satrain-db-tl-bar[data-short] .satrain-db-tl-handle--start) {
+      inset-inline-start: -0.875rem;
+    }
+    :where(.satrain-root .satrain-db-tl-bar[data-short] .satrain-db-tl-handle--end) {
+      inset-inline-end: -0.875rem;
+    }
+  }
+}

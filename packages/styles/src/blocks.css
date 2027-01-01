@@ -1,0 +1,488 @@
+@layer satrain.content {
+  /* Callout: a wash of its color on the page and a clear icon; no border, no box in a box. ------------------ */
+  :where(.satrain-prose .satrain-callout) {
+    --_bg: var(--satrain-blue-bg);
+    --_fg: var(--satrain-blue-fg);
+    display: flex;
+    gap: calc(var(--satrain-prose-size) * 0.6);
+    padding: calc(var(--satrain-prose-size) * 0.9) calc(var(--satrain-prose-size) * 1.1);
+    background: var(--_wash, color-mix(in oklab, var(--_bg) 48%, var(--satrain-bg)));
+    border-radius: var(--satrain-radius-lg);
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-sign) {
+    --_fg: var(--satrain-blue-fg);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="success"]) {
+    --_bg: var(--satrain-green-bg);
+    --_fg: var(--satrain-green-fg);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="warning"]) {
+    --_wash: var(--satrain-sign-bg);
+    --_fg: var(--satrain-sign);
+    --_on: var(--satrain-sign-ink);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="danger"]) {
+    --_bg: var(--satrain-red-bg);
+    --_fg: var(--satrain-red-fg);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="note"]) {
+    --_bg: var(--satrain-purple-bg);
+    --_fg: var(--satrain-purple-fg);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="tip"]) {
+    --_bg: var(--satrain-green-bg);
+    --_fg: var(--satrain-green-fg);
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="neutral"]) {
+    --_bg: var(--satrain-gray-bg);
+    --_fg: var(--satrain-gray-fg);
+  }
+  /* The color of a box is not the color of its words. */
+  :where(.satrain-prose) .satrain-callout[data-variant="custom"][data-color] {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="red"]) {
+    --_bg: var(--satrain-red-bg);
+    --_fg: var(--satrain-red-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="orange"]) {
+    --_bg: var(--satrain-orange-bg);
+    --_fg: var(--satrain-sign-orange);
+    --_on: var(--satrain-sign-ink);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="yellow"]) {
+    --_bg: var(--satrain-yellow-bg);
+    --_fg: var(--satrain-sign);
+    --_on: var(--satrain-sign-ink);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="green"]) {
+    --_bg: var(--satrain-green-bg);
+    --_fg: var(--satrain-green-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="teal"]) {
+    --_bg: var(--satrain-teal-bg);
+    --_fg: var(--satrain-teal-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="sky"]) {
+    --_bg: var(--satrain-sky-bg);
+    --_fg: var(--satrain-sky-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="blue"]) {
+    --_bg: var(--satrain-blue-bg);
+    --_fg: var(--satrain-blue-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="indigo"]) {
+    --_bg: var(--satrain-indigo-bg);
+    --_fg: var(--satrain-indigo-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="purple"]) {
+    --_bg: var(--satrain-purple-bg);
+    --_fg: var(--satrain-purple-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="magenta"]) {
+    --_bg: var(--satrain-magenta-bg);
+    --_fg: var(--satrain-magenta-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="pink"]) {
+    --_bg: var(--satrain-pink-bg);
+    --_fg: var(--satrain-pink-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="gray"]) {
+    --_bg: var(--satrain-gray-bg);
+    --_fg: var(--satrain-gray-fg);
+  }
+  :where(.satrain-prose .satrain-callout[data-variant="custom"][data-color="brown"]) {
+    --_bg: var(--satrain-brown-bg);
+    --_fg: var(--satrain-brown-fg);
+  }
+  /* The icon is centered on the first line, whatever that line is. */
+  :where(.satrain-prose .satrain-callout__icon) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.375em;
+    block-size: 1lh;
+    color: var(--_fg);
+    font-size: 1em;
+    text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.satrain-prose .satrain-callout[data-icon-kind="emoji"] .satrain-callout__icon) {
+    font-size: 1.125em;
+    inline-size: 1.25em;
+    line-height: calc(var(--satrain-lh-normal) / 1.125);
+  }
+  :where(.satrain-prose .satrain-callout[data-icon-kind="none"] .satrain-callout__icon) {
+    display: none;
+  }
+  /* In the editor the icon is a button (its colors and signs). */
+  :where(.satrain-prose[contenteditable="true"] .satrain-callout__icon) {
+    cursor: pointer;
+    border-radius: var(--satrain-radius-sm);
+    transition: background var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose[contenteditable="true"] .satrain-callout__icon:hover) {
+    background: color-mix(in srgb, var(--_fg) 14%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--_fg) 14%, transparent);
+  }
+  /* A sign per kind: a solid shape in the color of the kind, its mark on it (masks, so both follow the tokens). */
+  :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::before,
+  :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::after {
+    display: block;
+    grid-area: 1 / 1;
+    inline-size: 1.3em;
+    block-size: 1.3em;
+    background: currentcolor;
+    content: "";
+    mask: var(--_shape) center / contain no-repeat;
+  }
+  :where(.satrain-prose .satrain-callout__icon:empty, .satrain-sign)::after {
+    background: var(--_on, var(--satrain-bg));
+    mask-image: var(--_mark);
+  }
+  :where(.satrain-prose .satrain-callout, .satrain-sign) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11.25v5M12 7.6h.01'/%3E%3C/svg%3E");
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="warning"]) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.9 3.9 2.4 17a2.4 2.4 0 0 0 2.1 3.6h15a2.4 2.4 0 0 0 2.1-3.6L14.1 3.9a2.4 2.4 0 0 0-4.2 0z'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 9v4.6M12 17h.01'/%3E%3C/svg%3E");
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="danger"]) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.2 2.5h5.6a2.4 2.4 0 0 1 1.7.7l4.3 4.3a2.4 2.4 0 0 1 .7 1.7v5.6a2.4 2.4 0 0 1-.7 1.7l-4.3 4.3a2.4 2.4 0 0 1-1.7.7H9.2a2.4 2.4 0 0 1-1.7-.7l-4.3-4.3a2.4 2.4 0 0 1-.7-1.7V9.2a2.4 2.4 0 0 1 .7-1.7l4.3-4.3a2.4 2.4 0 0 1 1.7-.7z'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7.5v5.25M12 16.4h.01'/%3E%3C/svg%3E");
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="success"]) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.9 12.4l2.8 2.8 5.4-6'/%3E%3C/svg%3E");
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="tip"]) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.25a7 7 0 0 0-7 7c0 2.7 1.3 4.2 2.5 5.4.8.9 1.25 1.5 1.25 2.35h6.5c0-.85.45-1.45 1.25-2.35C17.7 13.45 19 11.95 19 9.25a7 7 0 0 0-7-7zM9 18.75a1 1 0 0 0 0 2h.6a2.5 2.5 0 0 0 4.8 0h.6a1 1 0 0 0 0-2z'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.4 9.4A2.7 2.7 0 0 1 12 6.6'/%3E%3C/svg%3E");
+  }
+  :where(:is(.satrain-prose .satrain-callout, .satrain-sign)[data-variant="note"]) {
+    --_shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 2.75h11a3 3 0 0 1 3 3V14l-7.25 7.25H6.5a3 3 0 0 1-3-3V5.75a3 3 0 0 1 3-3z'/%3E%3C/svg%3E");
+    --_mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.75 8h8.5M7.75 12h5'/%3E%3C/svg%3E");
+  }
+  /* What a selected line in it is tinted over. */
+  :where(.satrain-prose .satrain-callout > *) {
+    --_ground: var(--_bg);
+  }
+  :where(.satrain-prose .satrain-callout__body) {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  /* Quote variants --------------------------------------------------------------------------------------- */
+  :where(.satrain-prose blockquote[data-variant="large"]) {
+    font-size: 1.3em;
+    line-height: 1.5;
+  }
+  :where(.satrain-prose blockquote[data-variant="minimal"]) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+    font-style: italic;
+  }
+  :where(.satrain-prose blockquote[data-cite])::after {
+    display: block;
+    margin-block-start: var(--satrain-space-1);
+    color: var(--satrain-fg-subtle);
+    font-size: var(--satrain-text-sm);
+    font-style: normal;
+    content: attr(data-cite);
+  }
+
+  /* Toggle (static <details> and the editing view) ------------------------------------------------------- */
+  :where(.satrain-prose .satrain-toggle__summary) {
+    cursor: pointer;
+  }
+  /* In the editor the title is text to write in; the arrow is the button. */
+  :where(.satrain-prose div.satrain-toggle .satrain-toggle__summary) {
+    cursor: text;
+  }
+  :where(.satrain-prose details.satrain-toggle > summary) {
+    display: flex;
+    list-style: none;
+  }
+  :where(.satrain-prose details.satrain-toggle > summary)::-webkit-details-marker {
+    display: none;
+  }
+  /* Closed, and its hidden words are part of the selection: the whole box is marked, not only the title. */
+  :where(.satrain-prose .satrain-toggle--covered) {
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-block-selected-bg);
+    box-shadow: 0 0 0 4px var(--satrain-block-selected-bg);
+  }
+  :where(.satrain-prose .satrain-toggle__content) {
+    padding-block-start: var(--satrain-item-gap);
+    padding-inline-start: var(--satrain-marker);
+  }
+  :where(.satrain-prose .satrain-toggle[data-level="1"]) {
+    --_toggle-size: var(--satrain-h1-size);
+    --_toggle-weight: var(--satrain-h1-weight);
+    --_toggle-lh: var(--satrain-h-lh);
+  }
+  :where(.satrain-prose .satrain-toggle[data-level="2"]) {
+    --_toggle-size: var(--satrain-h2-size);
+    --_toggle-weight: var(--satrain-h2-weight);
+    --_toggle-lh: var(--satrain-h-lh);
+  }
+  :where(.satrain-prose .satrain-toggle[data-level="3"]) {
+    --_toggle-size: var(--satrain-h3-size);
+    --_toggle-weight: var(--satrain-h3-weight);
+    --_toggle-lh: var(--satrain-h-lh);
+  }
+  :where(.satrain-prose .satrain-toggle[data-level="4"]) {
+    --_toggle-size: var(--satrain-h4-size);
+    --_toggle-weight: var(--satrain-h4-weight);
+    --_toggle-lh: var(--satrain-h-lh);
+  }
+  :where(.satrain-prose .satrain-toggle:is([data-level="5"], [data-level="6"])) {
+    --_toggle-size: var(--satrain-h5-size);
+    --_toggle-weight: var(--satrain-h5-weight);
+    --_toggle-lh: var(--satrain-h-lh);
+  }
+  :where(.satrain-prose .satrain-toggle[data-level] .satrain-toggle__summary) {
+    font-size: var(--_toggle-size);
+    font-weight: var(--_toggle-weight);
+    line-height: var(--_toggle-lh);
+  }
+  /* A heading that folds stands clear of the text before it, as any heading does. */
+  :where(.satrain-prose .satrain-toggle[data-level]:not(:first-child)) {
+    margin-block-start: min(
+      calc(var(--_toggle-size) * 1.35),
+      calc(var(--satrain-prose-size) * 2.25)
+    );
+  }
+
+  /* Page break ------------------------------------------------------------------------------------------- */
+  :where(.satrain-prose .satrain-page-break) {
+    block-size: 0;
+    margin-block: calc(var(--satrain-surface-gap) * 1.6);
+    border-block-start: 1.5px dashed var(--satrain-border-strong);
+    break-after: page;
+    page-break-after: always;
+  }
+  /* EC-BID-04: the block under the caret says how its first letter reads (`data-auto-dir`, editor DOM only). Blink
+     moves the caret and extends a selection by `direction`, which `unicode-bidi: plaintext` does not change. It is no
+     `dir` attribute because hosts match `[dir]`; these are layered, so a host rule still wins. */
+  :where(.satrain-prose) [data-auto-dir="rtl"] {
+    direction: rtl;
+  }
+  :where(.satrain-prose) [data-auto-dir="ltr"] {
+    direction: ltr;
+  }
+  /* Where reading goes, for what is drawn: `:dir()` knows the attribute only, not a block that found its own way. */
+  :where(.satrain-prose:dir(rtl), .satrain-prose :is([data-auto-dir="rtl"], [dir="rtl"])) {
+    --_way: -1;
+  }
+  :where(.satrain-prose :is([data-auto-dir="ltr"], [dir="ltr"])) {
+    --_way: 1;
+  }
+  /* A line with no letter yet has no way of its own and `plaintext` would send it to the left. An empty block takes
+     the way it inherits; the editor marks the others (`data-auto-lines`) with the way of the text before them. */
+  :where(.satrain-prose)
+  :is(p, h1, h2, h3, h4, h5, h6, summary):is(
+    [data-auto-lines],
+    :has(> br.ProseMirror-trailingBreak:only-child)
+  ) {
+    unicode-bidi: isolate;
+  }
+  /* An item that reads the other way from its list keeps its marker at its own start: the list's indent moves over. */
+  :where(.satrain-prose :is(ul:not([data-type="taskList"]), ol) > li[data-auto-dir]) {
+    margin-inline: var(--satrain-marker) calc(-1 * var(--satrain-marker));
+  }
+  /* EC-BID-03: inline code reads in the direction of its own first letter, sealed off from the line around it.
+     Inherited right-to-left, "x = -1;" would show its semicolon before the x. A code block and math keep
+     their own direction. */
+  :where(.satrain-prose :not(pre, .satrain-math) > code) {
+    unicode-bidi: plaintext;
+  }
+  /* Contents: links in the page's own margin, one line each, the depth shown by where they start. */
+  :where(.satrain-prose nav.satrain-toc) {
+    font-size: 0.9375em;
+    line-height: 1.5;
+  }
+  :where(.satrain-prose nav.satrain-toc ol) {
+    margin: 0;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  :where(.satrain-prose nav.satrain-toc ol ol) {
+    padding-inline-start: calc(var(--satrain-prose-size) * 1.1);
+  }
+  :where(.satrain-prose nav.satrain-toc li) {
+    margin-block-start: 0;
+  }
+  :where(.satrain-prose nav.satrain-toc a) {
+    display: block;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-block: 0.16em;
+    overflow: hidden;
+    color: var(--satrain-fg-muted);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color var(--satrain-duration-fast) var(--satrain-ease-out);
+  }
+  :where(.satrain-prose nav.satrain-toc a:hover) {
+    color: var(--satrain-fg);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  @media print {
+    :where(.satrain-prose .satrain-page-break) {
+      border: 0;
+    }
+  }
+}
+
+@layer satrain.content {
+  :where(.satrain-prose nav.satrain-toc .satrain-toc__empty) {
+    margin: 0;
+    color: var(--satrain-fg-subtle);
+  }
+}
+
+@layer satrain.content {
+  /* Tables --------------------------------------------------------------------------------------------------- */
+  :where(.satrain-prose .tableWrapper) {
+    /* Scrolls horizontally instead of overflowing the page; scrolling starts at the inline-start edge (also in RTL). */
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  :where(.satrain-prose table) {
+    font-size: inherit;
+    inline-size: 100%;
+    position: relative;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--satrain-radius-md);
+    table-layout: fixed;
+  }
+  /* The frame lies over the cells: it takes no room, so the columns keep the exact width they are given, and a filled
+     cell (the head, a color) does not cover its edge. */
+  :where(.satrain-prose table)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  :where(.satrain-prose th, .satrain-prose td) {
+    position: relative;
+    min-inline-size: var(--satrain-control-md);
+    padding: 0.5em 0.75em;
+    border: 0 solid var(--satrain-border);
+    border-block-end-width: var(--satrain-border-width);
+    border-inline-end-width: var(--satrain-border-width);
+    font-size: 0.9375em;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  :where(.satrain-prose tr:first-child > :is(td, th):first-child) {
+    border-start-start-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose tr:first-child > :is(td, th):last-child) {
+    border-start-end-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose tr:last-child > :is(td, th):first-child) {
+    border-end-start-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose tr:last-child > :is(td, th):last-child) {
+    border-end-end-radius: var(--satrain-radius-md);
+  }
+  :where(.satrain-prose th) {
+    background: var(--satrain-bg-subtle);
+    font-weight: 600;
+  }
+  :where(.satrain-prose th, .satrain-prose td)[data-bg] {
+    color: var(--satrain-fg);
+  }
+  /* A column keeps one edge: "960 SAR" and "السيارة" start on the table's side, each still read in its own direction. */
+  :where(.satrain-prose :is(td, th) > :is(p, h1, h2, h3, h4, h5, h6):not([data-align])) {
+    text-align: -webkit-match-parent;
+  }
+  @supports (text-align: match-parent) {
+    :where(.satrain-prose :is(td, th) > :is(p, h1, h2, h3, h4, h5, h6):not([data-align])) {
+      text-align: match-parent;
+    }
+  }
+  :where(.satrain-prose td > :first-child, .satrain-prose th > :first-child) {
+    margin-block-start: 0;
+  }
+  :where(.satrain-prose td > :last-child, .satrain-prose th > :last-child) {
+    margin-block-end: 0;
+  }
+  /* A selection of several cells (`CellSelection`): a light tint, one frame around the range (`data-edge` says which
+     sides are its outside), and no text selection inside. */
+  :where(.satrain-prose .selectedCell)::after {
+    position: absolute;
+    inset-block: 0 calc(-1 * var(--satrain-border-width));
+    inset-inline: 0 calc(-1 * var(--satrain-border-width));
+    z-index: 1;
+    background: color-mix(in srgb, var(--satrain-accent) 8%, transparent);
+    border-radius: inherit;
+    border: 0 solid var(--satrain-accent);
+    content: "";
+    pointer-events: none;
+  }
+  :where(.satrain-prose .selectedCell[data-edge~="top"])::after {
+    border-block-start-width: 2px;
+  }
+  :where(.satrain-prose .selectedCell[data-edge~="bottom"])::after {
+    border-block-end-width: 2px;
+  }
+  :where(.satrain-prose .selectedCell[data-edge~="start"])::after {
+    border-inline-start-width: 2px;
+  }
+  :where(.satrain-prose .selectedCell[data-edge~="end"])::after {
+    border-inline-end-width: 2px;
+  }
+  :where(.satrain-prose .selectedCell) ::selection {
+    background: transparent;
+  }
+  /* Column resize: the cursor over a border is set by the controller (`data-col-resize`). */
+  :where(.satrain-prose [data-col-resize]) {
+    cursor: col-resize;
+  }
+  :where(.satrain-prose [data-col-resize] *) {
+    cursor: col-resize;
+  }
+  :where(.satrain-prose [data-col-resizing]) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media print {
+    :where(.satrain-prose table) {
+      inline-size: 100%;
+    }
+    :where(.satrain-prose tr) {
+      break-inside: avoid;
+    }
+    :where(.satrain-prose thead) {
+      display: table-header-group;
+    }
+  }
+
+  /* A React-rendered block that threw (EC-RCT-04): the rest of the document keeps working. */
+  :where(.satrain-block-error) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--satrain-space-3) var(--satrain-space-4);
+    background: var(--satrain-bg-subtle);
+    border: var(--satrain-border-width) dashed var(--satrain-danger);
+    border-radius: var(--satrain-radius-md);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+  }
+}

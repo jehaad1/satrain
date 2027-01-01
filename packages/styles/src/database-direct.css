@@ -1,0 +1,459 @@
+@layer satrain.ui {
+  /* Direct manipulation: drag handles, "+" bars, drop lines, ghosts (docs/internals/database.md, capabilities) ---------------------------- */
+  :where(.satrain-root .satrain-db-th__label[data-reorder]) {
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  /* A column is carried whole: it follows the pointer, and the columns it passes slide aside. */
+  :where(.satrain-root .satrain-db-grid[data-carrying]) {
+    cursor: grabbing;
+  }
+  :where(.satrain-root .satrain-db-grid[data-carrying]) :is(.satrain-db-th, .satrain-db-td) {
+    pointer-events: none;
+    transition: translate var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-db-grid) [data-carry="back"] {
+    translate: var(--satrain-db-room) 0;
+  }
+  :where(.satrain-root .satrain-db-grid) [data-carry="on"] {
+    translate: calc(-1 * var(--satrain-db-room)) 0;
+  }
+  :where(.satrain-root .satrain-db-grid) :is([data-carry="held"], [data-settling]) {
+    z-index: 4;
+    background: var(--satrain-bg-elevated);
+    box-shadow: var(--satrain-shadow-lg);
+    clip-path: inset(0 -1.5rem); /* the shadow falls beside the column, not between its cells */
+  }
+  :where(.satrain-root .satrain-db-grid[data-carrying]) [data-carry="held"] {
+    transition: none;
+  }
+  :where(.satrain-root .satrain-db-th-add-cell) {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    inline-size: 2rem;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-root .satrain-db-th-add-cell) {
+      inline-size: var(--satrain-hit-target);
+    }
+  }
+  :where(.satrain-root .satrain-db-th-add) {
+    display: flex;
+    inline-size: 100%;
+    block-size: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--satrain-fg-subtle);
+    cursor: col-resize;
+    touch-action: manipulation;
+  }
+  :where(.satrain-root .satrain-db-th-add:hover, .satrain-root .satrain-db-th-add:focus-visible) {
+    background: var(--satrain-hover);
+    color: var(--satrain-fg);
+    outline: none;
+  }
+  :where(.satrain-root .satrain-db-addrow[data-dragging]) {
+    cursor: row-resize;
+    color: var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-db-addrow) {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  :where(.satrain-root .satrain-db-ghost) {
+    background: color-mix(in srgb, var(--satrain-accent) 10%, transparent);
+    border: 1px dashed var(--satrain-accent);
+    border-radius: var(--satrain-radius-sm);
+    pointer-events: none;
+  }
+  :where(.satrain-root .satrain-db-ghost--col) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + 2rem);
+  }
+  :where(.satrain-root .satrain-db-ghost[data-remove]) {
+    min-block-size: 0.5rem;
+    border-color: var(--satrain-danger);
+    background: color-mix(in srgb, var(--satrain-danger) 12%, transparent);
+  }
+  @media (pointer: coarse) {
+    /* What a resting finger drags must not start a text selection or the system's own menu. */
+    :where(
+        .satrain-root .satrain-db-card,
+        .satrain-root .satrain-db-list__row,
+        .satrain-root .satrain-db-th__label,
+        .satrain-root .satrain-db-cal-day,
+        .satrain-root .satrain-db-tg-col,
+        .satrain-root .satrain-db-tl-newlane
+      ) {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+  }
+
+  /* Inputs and dialogs ------------------------------------------------------------------------------------------ */
+  :where(.satrain-root .satrain-db-input) {
+    min-block-size: var(--satrain-control-sm);
+    padding-inline: var(--satrain-space-2);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-bg);
+    color: inherit;
+    font: inherit;
+  }
+  /* Digits are typed; the arrow keys still count. */
+  :where(.satrain-root) .satrain-db-input[type="number"] {
+    appearance: textfield;
+  }
+  :where(.satrain-root) .satrain-db-input[type="number"]::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  /* In a dialog, one look for what is typed and what is chosen. */
+  :where(.satrain-root .satrain-db-dialog .satrain-db-input) {
+    padding-inline: var(--satrain-space-3);
+    border-color: transparent;
+    border-radius: var(--satrain-radius-md);
+    background: var(--satrain-bg-subtle);
+  }
+  /* As high as the choices above and below it. */
+  :where(.satrain-root .satrain-db-dialog .satrain-db-field > input.satrain-db-input) {
+    min-block-size: var(--satrain-control-md);
+  }
+  /* One calm ring: the border itself, a hairline thicker. */
+  :where(.satrain-root .satrain-db-input:focus-visible) {
+    outline: none;
+    border-color: var(--satrain-accent);
+    box-shadow: inset 0 0 0 1px var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-db-formula) {
+    padding-block: var(--satrain-space-2);
+    font-family: var(--satrain-font-mono);
+    /* It grows with what is written, and scrolls from there on: no handle of the browser in its corner. */
+    field-sizing: content;
+    min-block-size: 4lh;
+    max-block-size: 14lh;
+    resize: none;
+  }
+  /* What the formula gives for a row: the line is there from the start, so nothing jumps while somebody types. */
+  :where(.satrain-root .satrain-db-try) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    justify-content: space-between;
+    min-block-size: 1lh;
+    margin-block: 0;
+  }
+  :where(.satrain-root .satrain-db-try > bdi) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-try__value) {
+    flex: none;
+    max-inline-size: 60%;
+    color: var(--satrain-fg);
+    font-weight: 500;
+  }
+  :where(.satrain-root .satrain-db-dialog) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-3);
+    min-inline-size: min(18rem, 80vw);
+    max-inline-size: min(34rem, 92vw);
+    padding: var(--satrain-space-3);
+  }
+  /* The popover has its own padding, and stays inside a phone's edges with it. */
+  :where(.satrain-root .satrain-popover .satrain-db-dialog) {
+    max-inline-size: min(34rem, calc(100vw - 3.5rem));
+    padding: var(--satrain-space-1);
+  }
+  :where(.satrain-root .satrain-db-dialog__title) {
+    margin: 0;
+    font-size: var(--satrain-text-base);
+  }
+  :where(.satrain-root .satrain-db-dialog__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--satrain-space-2);
+    /* Always in sight, however long the panel is. */
+    position: sticky;
+    inset-block-end: calc(-1 * var(--satrain-space-3)); /* over the padding of the panel */
+    margin-block-end: calc(-1 * var(--satrain-space-3));
+    padding-block-start: var(--satrain-space-2);
+    padding-block-end: var(--satrain-space-3);
+    background: var(--satrain-bg-elevated);
+  }
+  /* A sheet has more room under it: nothing of the form shows below its buttons. */
+  :where(.satrain-root .satrain-dock .satrain-db-dialog__actions) {
+    inset-block-end: calc(-1 * var(--satrain-space-4));
+    margin-block-end: calc(-1 * var(--satrain-space-4));
+    padding-block-end: var(--satrain-space-4);
+  }
+  :where(.satrain-root .satrain-db-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  :where(.satrain-root .satrain-db-field > legend) {
+    padding: 0;
+  }
+  /* A choice looks like the inputs around it in a dialog, and like plain text with a chevron in a toolbar. */
+  :where(.satrain-root .satrain-db-choice) {
+    gap: var(--satrain-space-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  :where(.satrain-root .satrain-db-choice[data-look="field"]) {
+    justify-content: space-between;
+    padding-inline: var(--satrain-space-3) var(--satrain-space-2);
+    background: var(--satrain-bg-subtle);
+    color: var(--satrain-fg);
+    font-weight: 400;
+  }
+  :where(.satrain-root .satrain-db-choice[data-look="field"]:hover:not(:disabled)) {
+    background: var(--satrain-bg-muted);
+  }
+  :where(.satrain-root .satrain-db-choice__value) {
+    overflow: hidden;
+    /* Room for the tails, and the same line as a button without a value. */
+    line-height: calc(1em + 0.375rem);
+    text-overflow: ellipsis;
+  }
+  :where(.satrain-root .satrain-db-choice__value[data-empty]) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-choice .satrain-icon) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-choice__swatch) {
+    flex: none;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: var(--satrain-radius-xs);
+    background: var(--satrain-db-solid, var(--satrain-db-solid-gray));
+  }
+  :where(.satrain-root .satrain-db-field-row),
+  :where(.satrain-root .satrain-db-condition),
+  :where(.satrain-root .satrain-db-option-row),
+  :where(.satrain-root .satrain-db-relative),
+  :where(.satrain-root .satrain-db-check-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-group-editor),
+  :where(.satrain-root .satrain-db-subgroup) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-db-subgroup) {
+    padding-inline-start: var(--satrain-space-3);
+    border-inline-start: 2px solid var(--satrain-border);
+  }
+  :where(.satrain-root .satrain-db-functions) {
+    max-block-size: 11rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.satrain-root .satrain-db-fn) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    border: 0;
+    border-radius: var(--satrain-radius-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-fn:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-fn code) {
+    font-family: var(--satrain-font-mono);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-root .satrain-db-fieldlist) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Option picker ---------------------------------------------------------------------------------------------- */
+  :where(.satrain-root .satrain-db-picker) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-2);
+    inline-size: 16rem;
+    max-inline-size: 100%;
+    padding: var(--satrain-space-2);
+  }
+  :where(.satrain-root .satrain-dock .satrain-db-picker) {
+    inline-size: 100%;
+  }
+  :where(.satrain-root .satrain-db-picker__list) {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 16rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  :where(.satrain-root .satrain-db-picker__item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--satrain-row-height);
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    border-radius: var(--satrain-radius-sm);
+    cursor: pointer;
+  }
+  :where(.satrain-root .satrain-db-picker__item[data-active]),
+  :where(.satrain-root .satrain-db-picker__item:hover) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-root .satrain-db-picker__empty) {
+    padding: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+  }
+
+  /* The files of a cell ------------------------------------------------------------------------------------------ */
+  :where(.satrain-root .satrain-popover:has(> .satrain-db-files)) {
+    padding: 0;
+  }
+  :where(.satrain-root .satrain-db-files) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--satrain-space-1);
+    inline-size: 18rem;
+    max-inline-size: 100%;
+    padding: var(--satrain-space-2);
+    border-radius: inherit;
+  }
+  :where(.satrain-root .satrain-db-files[data-over]) {
+    background: var(--satrain-accent-subtle);
+    box-shadow: inset 0 0 0 1px var(--satrain-accent);
+  }
+  :where(.satrain-root .satrain-db-files__list) {
+    max-block-size: 16rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+  :where(.satrain-root .satrain-db-files__one) {
+    display: flex;
+    align-items: center;
+    border-radius: var(--satrain-radius-sm);
+  }
+  @media (hover: hover) {
+    :where(.satrain-root .satrain-db-files__one:hover) {
+      background: var(--satrain-hover);
+    }
+  }
+  :where(.satrain-root .satrain-db-files__open) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    min-inline-size: 0;
+    min-block-size: var(--satrain-control-md);
+    padding-inline: var(--satrain-space-2);
+    color: var(--satrain-fg);
+    text-decoration: none;
+  }
+  :where(.satrain-root .satrain-db-files__open > .satrain-icon) {
+    flex: none;
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-root .satrain-db-files__name) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-root .satrain-db-files__size) {
+    flex: none;
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-root .satrain-db-files__one progress) {
+    flex: none;
+    inline-size: 4rem;
+    accent-color: var(--satrain-accent);
+  }
+
+  /* While an item is dragged its place stays open, and the copy under the pointer is the item. */
+  :where(
+    .satrain-root .satrain-db-list__row[data-lifted],
+    .satrain-root .satrain-db-row[data-lifted]
+  ) {
+    border-radius: var(--satrain-radius-md);
+    background: var(--satrain-bg-muted);
+  }
+  :where(
+      .satrain-root .satrain-db-list__row[data-lifted],
+      .satrain-root .satrain-db-row[data-lifted],
+      .satrain-root .satrain-db-gallery__place[data-lifted]
+    )
+    > * {
+    visibility: hidden;
+  }
+  :where(.satrain-root [data-landing]) {
+    opacity: 0;
+  }
+  :where(.satrain-root .satrain-db-lift) {
+    position: fixed;
+    z-index: var(--satrain-z-toast);
+    margin: 0;
+    background: var(--satrain-bg-elevated);
+    border-radius: var(--satrain-radius-md);
+    box-shadow: var(--satrain-shadow-lg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    pointer-events: none;
+  }
+  /* A card of the gallery rises a little when it is picked up. */
+  :where(.satrain-root .satrain-db-gallery > .satrain-db-lift) {
+    scale: 1.03;
+    animation: satrain-db-rise var(--satrain-duration-slow) var(--satrain-ease-out);
+  }
+  @keyframes satrain-db-rise {
+    from {
+      scale: 1;
+      box-shadow: var(--satrain-shadow-sm);
+    }
+  }
+  :where(
+      .satrain-root :is(.satrain-db-gallery, .satrain-db-board):has([data-lifted], [data-dragging])
+    )
+    * {
+    cursor: grabbing;
+  }
+  /* An item of the calendar keeps its color and its size in the air. */
+  :where(.satrain-root .satrain-db-lift.satrain-db-cal-event) {
+    max-block-size: none;
+    border-radius: var(--satrain-radius-sm);
+    background: var(--satrain-db-tint, var(--satrain-blue-bg));
+    font-size: var(--satrain-text-xs);
+    opacity: 1;
+  }
+}

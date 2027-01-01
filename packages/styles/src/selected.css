@@ -1,0 +1,93 @@
+/* How a selected block looks: one mark, and no box in a box. */
+@layer satrain.ui {
+  /* Block selection (docs/internals/behaviors.md §2) ------------------------------------------------------------------------ */
+  /* One even tint, inside and in the ring around it, and both solid: two selected blocks stand closer than their rings are
+     wide, and a second clear layer would leave a dark stripe between them. */
+  :where(
+    .satrain-prose
+      .satrain-block-selected:not(
+        .tableWrapper,
+        .satrain-figure,
+        [data-bg],
+        .satrain-callout,
+        .satrain-code
+      ),
+    .satrain-prose
+      .ProseMirror-selectednode:not(
+        span,
+        a,
+        time,
+        .satrain-figure,
+        [data-bg],
+        .satrain-callout,
+        .satrain-code
+      )
+  ) {
+    --_ring: color-mix(in srgb, var(--satrain-accent) 11%, var(--_ground, var(--satrain-bg)));
+    background-image: linear-gradient(var(--_ring), var(--_ring));
+    border-radius: 2px;
+    box-shadow: 0 0 0 6px var(--_ring);
+  }
+  /* A block with a color of its own keeps it: it is framed like a picture. Blue over yellow would be a third color. */
+  :where(.satrain-prose .satrain-block-selected:is([data-bg], .satrain-callout, .satrain-code)),
+  :where(.satrain-prose :is([data-bg], .satrain-callout, .satrain-code).ProseMirror-selectednode) {
+    outline: 1.5px solid var(--satrain-accent);
+    outline-offset: 1.5px;
+  }
+  :where(.satrain-prose .satrain-code) {
+    border-radius: var(--satrain-radius-lg);
+  }
+  /* A line in a box is not a box in a box: a thin bar beside it says that it is selected. */
+  :where(
+    .satrain-prose
+      .satrain-callout
+      .satrain-block-selected:not(.tableWrapper, [data-bg], .satrain-callout, .satrain-code)
+  ) {
+    position: relative;
+    background-image: none;
+    box-shadow: none;
+  }
+  :where(
+    .satrain-prose
+      .satrain-callout
+      .satrain-block-selected:not(.tableWrapper, [data-bg], .satrain-callout, .satrain-code)
+  )::after {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-start: calc(-1 * var(--satrain-space-2));
+    inline-size: 2px;
+    background: var(--satrain-accent);
+    border-radius: 1px;
+    content: "";
+    pointer-events: none;
+  }
+  /* Beside its dot, its number or its box too. */
+  :where(.satrain-prose .satrain-callout li.satrain-block-selected)::after {
+    inset-inline-start: calc(-1 * var(--satrain-space-2) - 1.25em);
+  }
+  /* A table is tinted cell by cell, over the color of a header: the box it scrolls in would cut a ring off. */
+  :where(.satrain-prose .satrain-block-selected > table :is(th, td)) {
+    --_tint: color-mix(in srgb, var(--satrain-accent) 11%, transparent);
+    background-image: linear-gradient(var(--_tint), var(--_tint));
+  }
+  :where(.satrain-prose hr.ProseMirror-selectednode) {
+    border-color: var(--satrain-accent);
+  }
+  /* A card has a surface: it is framed like a picture (media.css), on its own border. */
+  :where(.satrain-prose :is(.satrain-file, .satrain-bookmark).ProseMirror-selectednode),
+  :where(.satrain-prose .satrain-bookmark-block.ProseMirror-selectednode > .satrain-bookmark) {
+    background-image: none;
+    border-radius: var(--satrain-radius-md);
+    box-shadow: none;
+    outline: 1.5px solid var(--satrain-accent);
+    outline-offset: -1px;
+  }
+  :where(.satrain-prose .satrain-bookmark-block.ProseMirror-selectednode) {
+    background-image: none;
+    box-shadow: none;
+  }
+  /* What stands among words (a name, a date, a formula) looks like selected words. */
+  :where(.satrain-prose :is(span, a, time).ProseMirror-selectednode) {
+    background: var(--satrain-selection-bg);
+  }
+}

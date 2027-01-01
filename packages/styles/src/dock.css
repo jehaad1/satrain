@@ -1,0 +1,273 @@
+@layer satrain.ui {
+  /* The sheet of a phone (react/ui/mobile-dock.tsx): the form a menu or a popover takes there. It stands on the lower edge
+     of the screen, or on the keyboard while something is typed in it, and is drawn over everything else. */
+  /* One corner for what stands at the lower edge of a phone: a sheet, and the list of what is typed. */
+  :where(.satrain-root :is(.satrain-dock, .satrain-dock-list)) {
+    --_corner: 28px;
+  }
+  @supports (corner-shape: squircle) {
+    :where(.satrain-root :is(.satrain-dock, .satrain-dock-list)) {
+      --_corner: 40px;
+    }
+  }
+  :where(.satrain-root .satrain-dock-layer) {
+    position: fixed;
+    inset: 0;
+    z-index: var(--satrain-z-dialog);
+  }
+  :where(.satrain-root .satrain-dock-shade) {
+    position: absolute;
+    /* Past the edges: a strip of the page shows below the layout while the browser's own bars move. */
+    inset: -100px 0;
+    /* Faint, and clear at the very top: Safari paints the bar around the clock in the color that is there, and keeps it
+       after the sheet has gone. */
+    --_shade: color-mix(in srgb, var(--satrain-backdrop) 45%, transparent);
+    background: linear-gradient(transparent 108px, var(--_shade) 164px);
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(.satrain-root .satrain-dock) {
+    position: absolute;
+    inset-block-end: calc(
+      var(--satrain-keyboard-inset, 0px) +
+      max(8px, var(--satrain-safe-bottom, 0px) - 8px)
+    );
+    inset-inline: max(8px, var(--satrain-safe-inline-start, 0px))
+      max(8px, var(--satrain-safe-inline-end, 0px));
+    display: flex;
+    flex-direction: column;
+    max-inline-size: 28rem;
+    max-block-size: min(36rem, 100dvh - 5rem - var(--satrain-keyboard-inset, 0px));
+    margin-inline: auto;
+    overflow: hidden;
+    color: var(--satrain-fg);
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--_corner);
+    box-shadow: var(--satrain-shadow-lg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-base);
+    transition:
+      translate 280ms var(--satrain-ease-out),
+      inset-block-end 280ms var(--satrain-ease-out);
+  }
+  :where(.satrain-root .satrain-dock[data-dragging]) {
+    transition: none;
+  }
+  :where(.satrain-root .satrain-dock-grab) {
+    flex: none;
+    block-size: 20px;
+  }
+  :where(.satrain-root .satrain-dock-grab)::after {
+    display: block;
+    inline-size: 36px;
+    block-size: 5px;
+    margin: 7px auto 0;
+    background: var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    content: "";
+    opacity: 0.7;
+  }
+  /* Two quick taps on two controls are two taps, not a zoom that swallows the first. Pinching still works. */
+  :where(
+    .satrain-root .satrain-dock,
+    .satrain-root .satrain-dock-list,
+    .satrain-root .satrain-db-grid
+  ) {
+    touch-action: manipulation;
+  }
+  /* What the menu or popover looked like on its own is the sheet's now. */
+  :where(.satrain-root .satrain-dock > .satrain-dock-body) {
+    --satrain-row-height: 48px;
+    position: static;
+    flex: 1 1 auto;
+    min-block-size: 0;
+    min-inline-size: 0;
+    max-inline-size: none;
+    inline-size: auto;
+    padding: 0 8px 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: inherit;
+    scrollbar-width: none;
+  }
+  /* The sheet moves, not what is in it: the picture of a sheet that goes would begin with an empty one. */
+  :where(.satrain-root .satrain-dock > .satrain-dock-body)[data-ready] {
+    animation: none;
+  }
+  /* Everything that scrolls in a sheet ends the same way: it dissolves over one row toward the edge behind which there is
+     more, and is whole where it ends (the keyframes are in scroll-edges.css). A list needs no veil of its own there. */
+  :where(.satrain-root .satrain-dock > .satrain-menu)::before,
+  :where(.satrain-root .satrain-dock > .satrain-menu)::after {
+    content: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-root)
+      .satrain-dock
+      :where(
+        .satrain-dock-body,
+        .satrain-look__grid,
+        .satrain-comments__list,
+        .satrain-versions__list,
+        .satrain-db-functions,
+        .satrain-db-picker__list,
+        .satrain-db-files__list,
+        .satrain-db-fieldlist
+      ) {
+      --satrain-fade-size: var(--satrain-space-12);
+      mask-image: linear-gradient(
+        transparent,
+        black var(--satrain-fade-start),
+        black calc(100% - var(--satrain-fade-end)),
+        transparent
+      );
+      animation: satrain-scroll-edges linear both;
+      animation-timeline: scroll(self block);
+      scroll-padding-block: var(--satrain-space-12);
+    }
+  }
+  :where(.satrain-root) .satrain-dock > .satrain-popover {
+    padding: 4px 16px 16px;
+  }
+  /* A form has a width of its own in a popover; a sheet it fills. */
+  :where(.satrain-root) .satrain-dock > .satrain-popover > * {
+    inline-size: 100%;
+    max-inline-size: none;
+    padding: 0;
+  }
+  :where(.satrain-root .satrain-dock:focus) {
+    outline: none;
+  }
+  :where(.satrain-root) .satrain-dock .satrain-db-picker__item {
+    min-block-size: 44px;
+    margin-inline: -0.5rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--satrain-radius-lg);
+  }
+  :where(.satrain-root .satrain-dock .satrain-menu-item) {
+    gap: 0.875rem;
+    padding-inline: 0.75rem;
+    border-radius: var(--satrain-radius-lg);
+  }
+  :where(.satrain-root .satrain-dock .satrain-menu-item > .satrain-icon) {
+    inline-size: 22px;
+    block-size: 22px;
+  }
+  /* A finger does not point: only the row that is pressed is washed, and the keys of a keyboard are not on the screen. */
+  @media (hover: none) {
+    :where(.satrain-root .satrain-dock .satrain-menu-item:not(:active)) {
+      background: transparent;
+    }
+    :where(.satrain-root .satrain-dock .satrain-menu-item:not(:active) > .satrain-icon) {
+      color: var(--satrain-fg-muted);
+    }
+    :where(.satrain-root .satrain-dock .satrain-menu-hint) {
+      display: none;
+    }
+    /* A finger leaves its `:hover` behind on what it pressed. */
+    :where(
+        .satrain-root
+          .satrain-btn:hover:not(
+            :active,
+            [aria-pressed="true"],
+            [aria-expanded="true"],
+            [data-active="true"],
+            [data-variant="primary"]
+          )
+      ) {
+      background: transparent;
+    }
+  }
+  :where(.satrain-root .satrain-dock .satrain-menu-heading) {
+    padding: 0.875rem 0.75rem 0.375rem;
+    font-size: var(--satrain-text-sm);
+  }
+  /* Everything that can be added: two to a row, so that most of it is in sight; one where the names would not fit. */
+  :where(.satrain-root .satrain-dock .satrain-insert > div) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.9rem), 1fr));
+    column-gap: 4px;
+  }
+  :where(.satrain-root .satrain-dock .satrain-insert .satrain-menu-item) {
+    padding-inline: 0.625rem;
+  }
+  :where(.satrain-root .satrain-dock .satrain-insert .satrain-menu-heading) {
+    grid-column: 1 / -1;
+  }
+  /* The first heading stands right under the handle. */
+  :where(.satrain-root .satrain-dock-body > div > .satrain-menu-heading:first-child) {
+    padding-block-start: 0.25rem;
+  }
+  :where(.satrain-root .satrain-dock .satrain-swatch) {
+    border-radius: var(--satrain-radius-lg);
+    font-size: 1.125rem;
+  }
+  /* Eight signs to a row, each as large as a finger: the signs reach a little past the field above them. */
+  :where(.satrain-root .satrain-dock .satrain-look__grid) {
+    margin-inline: -6px;
+  }
+  :where(.satrain-root .satrain-dock .satrain-look__cell) {
+    aspect-ratio: auto;
+    min-block-size: 2.75rem;
+  }
+  :where(.satrain-root .satrain-dock .satrain-menu-separator) {
+    margin-inline: 0.75rem;
+  }
+  /* A list that follows what is typed (react/ui/mobile-list.tsx): on the keyboard, over the toolbar and as wide as it. */
+  :where(.satrain-root .satrain-menu.satrain-dock-list) {
+    --satrain-row-height: 44px;
+    position: fixed;
+    inset-block: auto
+      calc(var(--satrain-keyboard-inset, 0px) + max(8px, var(--satrain-safe-bottom, 0px)));
+    inset-inline: max(8px, var(--satrain-safe-inline-start, 0px))
+      max(8px, var(--satrain-safe-inline-end, 0px));
+    inline-size: auto;
+    max-inline-size: 34rem;
+    min-block-size: 60px;
+    max-block-size: min(24rem, var(--satrain-seen, 100dvh) - 4.5rem);
+    margin-inline: auto;
+    padding: 6px;
+    border-radius: var(--_corner);
+    box-shadow: var(--satrain-shadow-docked);
+    font-size: var(--satrain-text-base);
+  }
+  :where(.satrain-root .satrain-dock-list .satrain-menu-item) {
+    gap: 0.875rem;
+    border-radius: var(--satrain-radius-lg);
+  }
+  :where(.satrain-root .satrain-dock-list .satrain-menu-hint) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.satrain-root .satrain-dock) {
+      animation: satrain-dock-in 320ms var(--satrain-ease-out);
+    }
+    :where(.satrain-root .satrain-dock-shade) {
+      animation: satrain-shade-in 200ms var(--satrain-ease-out);
+    }
+  }
+  :where(.satrain-root[data-satrain-motion="reduce"] .satrain-dock-layer > *) {
+    animation: none;
+    transition: none;
+  }
+  /* The picture of a sheet that has just gone moves by itself (react/ui/mobile-dock.tsx). */
+  :where(.satrain-root .satrain-dock-layer[data-leaving] > *) {
+    animation: none;
+    transition: none;
+  }
+  @keyframes satrain-dock-in {
+    from {
+      translate: 0 calc(100% + 2rem);
+    }
+  }
+  @keyframes satrain-shade-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

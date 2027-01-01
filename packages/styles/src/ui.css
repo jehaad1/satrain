@@ -1,0 +1,471 @@
+@layer satrain.ui {
+  /* Editor shell */
+  :where(.satrain-editor) {
+    /* What is free beside the text. */
+    --_side: var(--satrain-gutter);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background: var(--satrain-bg);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+  }
+  :where(.satrain-editor[data-frame="none"]) {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  /* The page is the whole of it: no box drawn around the text. */
+  :where(.satrain-editor[data-frame="page"]) {
+    flex: 1 0 auto;
+    border: 0;
+    border-radius: 0;
+  }
+  /* As tall as the place it is given: a press below the last line writes there, and the counts are at the foot. */
+  :where(.satrain-root:has(> .satrain-editor[data-frame="page"])) {
+    display: flex;
+    flex-direction: column;
+  }
+  :where(.satrain-editor:focus-within) {
+    border-color: var(--satrain-border-strong);
+  }
+  /* One `display` in every frame, with [data-flows] and without: a change of it makes the browser style and lay out the
+     whole text once more, before a long page is first seen. */
+  :where(.satrain-editor-body) {
+    display: flow-root;
+    position: relative;
+    flex: 1;
+    min-block-size: 0;
+    padding-inline: var(--_side);
+    overflow: auto;
+  }
+  /* Everything fits: the page is what scrolls. */
+  :where(.satrain-editor-body[data-flows]) {
+    flex: 1 0 auto;
+    overflow: clip visible;
+  }
+  /* Safari fills the room beside and between selected lines, in patches: it stops at columns, equations and code. In a
+     flex box it tints only the words, as every other browser does. (A grid does the same, and each key costs half as much
+     again in a long page.) The query is true in Safari only. Placed after [data-flows] so Safari keeps overflow: clip visible
+     while still flexing cleanly. */
+  @supports (font: -apple-system-body) {
+    :where(.satrain-editor-body) {
+      display: flex;
+      flex-direction: column;
+    }
+    :where(.satrain-editor-body > *) {
+      flex: none;
+    }
+  }
+  /* With a mouse the block grip stands beside the text: a narrow editor keeps just enough margin for it. */
+  @media (pointer: fine) {
+    :where(
+        .satrain-editor[data-preset="blocks"],
+        .satrain-editor[data-preset="article"],
+        .satrain-editor[data-preset="document"]
+      ) {
+      --_side: max(
+        var(--satrain-gutter),
+        calc(var(--satrain-handle-size) + var(--satrain-space-3))
+      );
+    }
+  }
+  :where(.satrain-editor-body > .satrain-prose) {
+    inline-size: 100%;
+    max-inline-size: var(--satrain-content-width);
+    margin-inline: auto;
+  }
+  /* Room to click into. A document shown without an editor is only as tall as its text. */
+  :where(.satrain-editor-body > .satrain-prose) {
+    min-block-size: 8em;
+  }
+  :where(.satrain-editor[data-preset="inline"]) .satrain-prose {
+    min-block-size: 0;
+    padding-block: var(--satrain-space-2);
+  }
+  :where(
+      .satrain-editor[data-preset="mini"],
+      .satrain-editor[data-preset="chat"],
+      .satrain-editor[data-preset="comment"]
+    )
+    .satrain-prose {
+    min-block-size: 3.25em;
+    padding-block: var(--satrain-space-2);
+  }
+  :where(
+    .satrain-editor[data-preset="mini"],
+    .satrain-editor[data-preset="chat"],
+    .satrain-editor[data-preset="comment"],
+    .satrain-editor[data-preset="inline"]
+  ) {
+    --satrain-content-width: 100%;
+  }
+  :where(.satrain-editor[data-width="narrow"]) {
+    --satrain-content-width: var(--satrain-width-narrow);
+  }
+  :where(.satrain-editor[data-width="wide"]) {
+    --satrain-content-width: var(--satrain-width-wide);
+  }
+  :where(.satrain-editor[data-width="full"]) {
+    --satrain-content-width: 100%;
+  }
+
+  /* Buttons */
+  :where(.satrain-btn) {
+    display: inline-flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--satrain-control-md);
+    block-size: var(--satrain-control-md);
+    padding-block: 0;
+    padding-inline: var(--satrain-space-3);
+    background: transparent;
+    border: 0;
+    border-radius: var(--satrain-radius-md);
+    color: var(--satrain-fg);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background var(--satrain-duration-fast) var(--satrain-ease-out),
+      color var(--satrain-duration-fast) var(--satrain-ease-out),
+      scale var(--satrain-duration-fast) var(--satrain-ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(.satrain-btn:hover:not(:disabled)) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-btn:active:not(:disabled, [aria-disabled="true"])) {
+    background: var(--satrain-active);
+    scale: var(--satrain-press-scale);
+  }
+  :where(
+    .satrain-btn[aria-pressed="true"],
+    .satrain-btn[aria-expanded="true"],
+    .satrain-btn[data-active="true"]
+  ) {
+    background: var(--satrain-accent-subtle);
+    color: var(--satrain-accent);
+  }
+  :where(.satrain-btn:disabled, .satrain-btn[aria-disabled="true"]) {
+    color: var(--satrain-fg-subtle);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  :where(.satrain-btn[data-variant="primary"]) {
+    background: var(--satrain-accent);
+    color: var(--satrain-fg-on-accent);
+  }
+  :where(.satrain-btn[data-variant="primary"]:hover:not(:disabled)) {
+    background: var(--satrain-accent-hover);
+  }
+  :where(.satrain-btn[data-variant="outline"]) {
+    border: var(--satrain-border-width) solid var(--satrain-border-strong);
+  }
+  /* A button that shows the current choice and opens the list of the others. */
+  :where(.satrain-btn[data-menu]) {
+    gap: 0.25rem;
+    padding-inline: 0.625rem 0.375rem;
+  }
+  :where(.satrain-btn[data-menu] > .satrain-icon:last-child) {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    color: var(--satrain-fg-subtle);
+  }
+  /* Its list is open: held down, not switched on. */
+  :where(.satrain-btn[aria-haspopup][aria-expanded="true"]) {
+    background: var(--satrain-active);
+    color: var(--satrain-fg);
+  }
+  /* The letter wears the colors of the words. */
+  /* A letter among icons: like them, it does not grow with the letters of the page. */
+  :where(.satrain-ink) {
+    display: grid;
+    place-items: center;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: var(--satrain-radius-xs);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 2px;
+  }
+  :where(.satrain-btn[data-icon-only]) {
+    padding-inline: 0;
+    inline-size: var(--satrain-hit-target);
+    block-size: var(--satrain-hit-target);
+  }
+  /* The block handle stands in the margin: its buttons have a size of their own (here, after the icon button's). */
+  :where(.satrain-root .satrain-handle .satrain-btn) {
+    min-inline-size: 0;
+    inline-size: var(--satrain-handle-size);
+    block-size: var(--satrain-handle-size);
+    border-radius: var(--satrain-radius-sm);
+    color: var(--satrain-fg-subtle);
+  }
+  :where(.satrain-icon) {
+    display: block;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  :where(.satrain-icon[data-mirror]) {
+    transform: scaleX(1);
+  }
+  :where(:dir(rtl) .satrain-icon[data-mirror]) {
+    transform: scaleX(-1);
+  }
+
+  /* Text color button: the letter with a bar in the current color (the toolbar never changes size). */
+  :where(.satrain-color-button) {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  :where(.satrain-color-button .satrain-icon) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+  :where(.satrain-color-bar) {
+    inline-size: 1rem;
+    block-size: 3px;
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    box-shadow: inset 0 0 0 1px var(--satrain-border);
+  }
+
+  /* Toolbar */
+  /* A toolbar never wraps: what does not fit collapses into the trailing "more" button (react/geometry/toolbar-fit.ts). */
+  :where(.satrain-toolbar) {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--satrain-space-1);
+    align-items: center;
+    overflow: hidden;
+    /* The width comes from the page, never from the sum of the items (those collapse instead of pushing the layout wide). */
+    contain: inline-size;
+    padding: var(--satrain-space-1) var(--satrain-space-2);
+    background: var(--satrain-bg);
+    border-block-end: var(--satrain-border-width) solid var(--satrain-border);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  /* The one of the editor stays in sight in a long document, below a header of the page if that names its height. */
+  :where(.satrain-toolbar[data-sticky], .satrain-editor > .satrain-toolbar) {
+    position: sticky;
+    inset-block-start: var(--satrain-sticky-top);
+    z-index: var(--satrain-z-handle);
+  }
+  /* On a page the buttons begin where the words do, and have all the room up to the other edge. */
+  :where(.satrain-editor[data-frame="page"] > .satrain-toolbar) {
+    padding-inline: calc(
+        max(var(--_side), (100% - var(--satrain-content-width)) / 2) -
+        var(--satrain-space-2)
+      )
+      var(--_side);
+    border-color: transparent;
+  }
+  :where(.satrain-toolbar > *) {
+    flex: none;
+  }
+  /* Room for "Heading 1": the buttons beside it stay where they are when the caret goes from a heading to text. */
+  :where(.satrain-toolbar .satrain-btn:has(> .satrain-toolbar-kind)) {
+    justify-content: flex-start;
+    min-inline-size: calc(4.9em + 2.125rem);
+  }
+  :where(.satrain-toolbar-cell) {
+    display: flex;
+    align-items: center;
+  }
+  /* Not fitting: kept in the page (so it can be measured and keeps its state) but out of sight and out of reach. */
+  :where(.satrain-toolbar [data-overflow]) {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  :where(.satrain-toolbar .satrain-toolbar-more) {
+    inline-size: 2.75rem;
+    margin-inline-start: auto;
+  }
+  :where(.satrain-toolbar .satrain-toolbar-more[hidden]) {
+    display: none;
+  }
+  @media (pointer: coarse) {
+    :where(.satrain-toolbar .satrain-toolbar-more) {
+      block-size: 2.75rem;
+    }
+  }
+  :where(.satrain-toolbar-group) {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+  :where(.satrain-toolbar-sep) {
+    inline-size: var(--satrain-border-width);
+    block-size: 1.25rem;
+    margin-block: 0;
+    margin-inline: var(--satrain-space-1);
+    background: var(--satrain-border);
+    border: 0;
+  }
+  :where(.satrain-bubble .satrain-toolbar-sep) {
+    block-size: 1.125rem;
+    margin-inline: 0.25rem;
+  }
+
+  /* Status bar */
+  :where(.satrain-status) {
+    display: flex;
+    gap: var(--satrain-space-4);
+    align-items: center;
+    padding: var(--satrain-space-1) var(--satrain-space-3);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    /* A count that grows does not push the next one with every letter. */
+    font-variant-numeric: tabular-nums;
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+  }
+  /* On a page: a quiet line at the foot of the window, under the words. */
+  :where(.satrain-editor[data-frame="page"] > .satrain-status) {
+    padding-inline: max(var(--_side), calc((100% - var(--satrain-content-width)) / 2));
+    border-color: transparent;
+    background: var(--satrain-bg);
+  }
+  @media (pointer: fine) {
+    :where(.satrain-editor[data-frame="page"] > .satrain-status) {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+    }
+  }
+  /* The counts stand together at the start, what is said about the page at the end. */
+  :where(.satrain-status > :nth-child(3)) {
+    margin-inline-start: auto;
+  }
+  /* The row keeps its height: only the area to press is larger, and upward, so that the page ends with the row. */
+  :where(.satrain-status .satrain-status__a11y) {
+    position: relative;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--satrain-fg);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  :where(.satrain-status .satrain-status__a11y)::before {
+    position: absolute;
+    inset: auto -8px calc(-1 * var(--satrain-space-1));
+    block-size: var(--satrain-hit-target);
+    content: "";
+  }
+  :where(.satrain-status .satrain-status__a11y:hover) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Compliance watermark slot: a diagonal tiling label that never takes pointer events and never enters the document. */
+  :where(.satrain-root .satrain-watermark) {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    z-index: var(--satrain-z-handle);
+  }
+  :where(.satrain-root .satrain-watermark__grid) {
+    position: absolute;
+    inset-block-start: -50%;
+    inset-inline-start: -50%;
+    inline-size: 200%;
+    block-size: 200%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-around;
+    justify-content: space-around;
+    gap: var(--satrain-space-8) var(--satrain-space-6);
+    rotate: -24deg;
+  }
+  :where(.satrain-root .satrain-watermark__tile) {
+    color: var(--satrain-fg-muted);
+    opacity: 0.18;
+    font-size: var(--satrain-text-lg);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  @media print {
+    :where(.satrain-root .satrain-watermark__tile) {
+      opacity: 0.3;
+    }
+  }
+
+  /* `image.requireAlt`: the findings are mandatory, not advice. */
+  :where(.satrain-status .satrain-status__a11y[data-required]) {
+    color: var(--satrain-danger);
+  }
+
+  /* Upload tray */
+  :where(.satrain-upload-tray) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+    padding: var(--satrain-space-2) var(--satrain-space-3);
+    border-block-start: var(--satrain-border-width) solid var(--satrain-border);
+    font-size: var(--satrain-text-sm);
+    /* A file that is up at once shows no row: it would only flash. */
+    animation: satrain-tray-in var(--satrain-duration-base) 400ms both;
+  }
+  @keyframes satrain-tray-in {
+    from {
+      opacity: 0;
+    }
+  }
+  :where(.satrain-upload-row) {
+    display: flex;
+    gap: var(--satrain-space-3);
+    align-items: center;
+  }
+  :where(.satrain-upload-name) {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-upload-waiting) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-upload-row progress) {
+    inline-size: 8rem;
+    accent-color: var(--satrain-accent);
+  }
+  :where(.satrain-upload-row[data-status="failed"] progress) {
+    opacity: 0.35;
+  }
+
+  @media (forced-colors: active) {
+    :where(.satrain-popover, .satrain-menu, .satrain-tooltip, .satrain-bubble, .satrain-editor) {
+      border: 1px solid CanvasText;
+    }
+    :where(.satrain-btn[aria-pressed="true"]) {
+      outline: 2px solid Highlight;
+    }
+  }
+}

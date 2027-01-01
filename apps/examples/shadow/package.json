@@ -1,0 +1,22 @@
+{
+  "name": "@satrain/example-shadow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A bilingual note with a live word count in ShadowJS.",
+  "scripts": {
+    "dev": "vite --port 3014",
+    "build": "vite build",
+    "start": "vite preview --port 3014",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@satrain/core": "0.1.0",
+    "@satrain/shadow": "0.1.0",
+    "@satrain/styles": "0.1.0",
+    "@shadow-js/core": "1.3.0",
+    "@shadow-js/vite": "1.3.0",
+    "@shadow-js/web": "1.3.0",
+    "vite": "^7.3.8"
+  }
+}

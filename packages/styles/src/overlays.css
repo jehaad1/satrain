@@ -1,0 +1,357 @@
+@layer satrain.ui {
+  /* Floating surfaces (selection toolbar, popover, menu, tooltip): one material, one corner, one shade. */
+  :where(.satrain-popover, .satrain-menu, .satrain-tooltip, .satrain-bubble) {
+    /* Coordinates are applied inline (physical viewport px from the positioning engine). */
+    position: fixed;
+    z-index: var(--satrain-z-popover);
+    color: var(--satrain-fg);
+    background: var(--satrain-bg-elevated);
+    border: var(--satrain-border-width) solid var(--satrain-border);
+    border-radius: var(--satrain-radius-lg);
+    box-shadow: var(--satrain-shadow-md);
+    font-family: var(--satrain-font-ui);
+    font-size: var(--satrain-text-sm);
+    /* Never wider than the window with its 8 px margins (EC-OVL-04): what is inside gives way or scrolls. */
+    max-inline-size: calc(100vw - var(--satrain-space-4));
+  }
+  /* Invisible (but focusable) until positioned, so nothing ever flashes at the origin; then it grows out of what it
+     belongs to: down from its top when it stands below, up from its foot when it stands above. */
+  :where(.satrain-popover, .satrain-menu, .satrain-tooltip, .satrain-bubble):not(
+    [data-ready],
+    [data-leaving]
+  ) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  :where(.satrain-popover, .satrain-menu, .satrain-tooltip, .satrain-bubble)[data-ready] {
+    --_from: -4px;
+    animation: satrain-pop calc(var(--satrain-duration-fast) * 1.2) var(--satrain-ease-out);
+  }
+  :where(
+    .satrain-popover,
+    .satrain-menu,
+    .satrain-tooltip,
+    .satrain-bubble
+  )[data-ready][data-placement^="top"] {
+    --_from: 4px;
+  }
+  /* A list beside a row comes out of that row, sideways. */
+  :where(.satrain-submenu)[data-ready] {
+    --_from: 0;
+    --_side: -6px;
+    animation-duration: var(--satrain-duration-fast);
+  }
+  :where(.satrain-submenu)[data-ready][data-placement^="left"] {
+    --_side: 6px;
+  }
+  /* The picture of a surface that has just gone (react/ui/leave.ts). */
+  :where(.satrain-portal [data-leaving]) {
+    pointer-events: none;
+    animation: none;
+  }
+  /* One row, also where the buttons stand right in the surface (tools of selected cells, of a picture). */
+  :where(.satrain-bubble__bar, .satrain-table-tools, .satrain-media-tools) {
+    display: flex;
+    gap: 1px;
+    align-items: center;
+    padding: 4px;
+  }
+  /* In the row of a file or a sound they are a part of it: no box in a box. */
+  :where(.satrain-media-tools--row) {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+  :where(.satrain-bubble .satrain-btn, .satrain-bubble .satrain-toolbar-sep) {
+    flex: none;
+  }
+  /* No room for it and for the link field at the words: it is away until the field is closed (`geometry/alongside.ts`). */
+  :where(.satrain-bubble)[data-aside] {
+    visibility: hidden;
+  }
+  :where(.satrain-bubble .satrain-btn) {
+    border-radius: calc(var(--satrain-radius-lg) - 4px);
+  }
+  :where(.satrain-bubble) {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  :where(.satrain-popover) {
+    overflow-y: auto;
+    overscroll-behavior: contain; /* at the end of a long list the page under it stays where it is */
+    padding: var(--satrain-space-3);
+    min-inline-size: min(18rem, 100vw - var(--satrain-space-4));
+  }
+  /* Where the link goes, and what can be done with it. One row; a warning about the host stands under it. */
+  :where(.satrain-link-card) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-inline-size: min(26rem, 100vw - var(--satrain-space-4));
+    min-inline-size: 0;
+    padding: 4px;
+  }
+  :where(.satrain-link-card > .satrain-btn) {
+    border-radius: calc(var(--satrain-radius-lg) - 4px);
+  }
+  :where(.satrain-link-card__address) {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 18rem;
+  }
+  :where(.satrain-link-card__address > bdi) {
+    overflow: hidden;
+    line-height: 1.5; /* the tails of the letters are not cut */
+    color: var(--satrain-fg-link);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :where(.satrain-link-card > .satrain-chip) {
+    flex: 1 0 100%;
+    padding: var(--satrain-space-1) var(--satrain-space-2) var(--satrain-space-2);
+  }
+  :where(.satrain-menu) {
+    z-index: var(--satrain-z-menu);
+    /* With large letters a rem is wide. */
+    min-inline-size: min(13rem, calc(100vw - var(--satrain-space-4)));
+    padding: var(--satrain-menu-inset);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: var(
+      --satrain-space-8
+    ); /* a row reached with the keys is clear of the fading edge */
+  }
+  /* A list that goes on fades at that edge, at every height, so a row that is cut reads as "there is more". Pure CSS: it
+     follows the scroll position and is nothing where everything fits or where the browser has no scroll timelines. */
+  @supports (animation-timeline: scroll()) {
+    :where(.satrain-menu)::before,
+    :where(.satrain-menu)::after {
+      content: "";
+      position: sticky;
+      z-index: 1;
+      display: block;
+      block-size: var(--satrain-space-8);
+      margin-inline: calc(-1 * var(--satrain-menu-inset));
+      background: linear-gradient(var(--_to), transparent, var(--satrain-bg-elevated));
+      opacity: 0;
+      pointer-events: none;
+      animation: satrain-list-more linear both;
+      animation-timeline: scroll(nearest block);
+    }
+    :where(.satrain-menu)::before {
+      --_to: to top;
+      inset-block-start: calc(-1 * var(--satrain-menu-inset));
+      margin-block-end: calc(-1 * var(--satrain-space-8));
+    }
+    :where(.satrain-menu)::after {
+      --_to: to bottom;
+      inset-block-end: calc(-1 * var(--satrain-menu-inset));
+      margin-block-start: calc(-1 * var(--satrain-space-8));
+      animation-direction: reverse;
+    }
+    @keyframes satrain-list-more {
+      8%,
+      100% {
+        opacity: 1;
+      }
+    }
+    @media (forced-colors: active) {
+      :where(.satrain-menu)::before,
+      :where(.satrain-menu)::after {
+        display: none;
+      }
+    }
+  }
+  /* The list takes the focus so its items can be highlighted in turn; the highlighted item already shows the place,
+     so the list draws no ring of its own (a second, square ring inside the rounded menu). */
+  :where(.satrain-menu :is([role="menu"], [role="listbox"])):focus-visible {
+    box-shadow: none;
+  }
+  /* The wash follows the keys and the pointer at once: a fade behind a moving highlight smears over the rows. */
+  :where(.satrain-menu-item) {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: var(--satrain-row-height);
+    padding-block: 0;
+    padding-inline: 0.625rem;
+    background: transparent;
+    border: 0;
+    border-radius: calc(var(--satrain-radius-lg) - var(--satrain-menu-inset));
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  :where(.satrain-menu-item > .satrain-icon) {
+    color: var(--satrain-fg-muted);
+  }
+  :where(.satrain-menu-item:hover, .satrain-menu-item[data-highlighted="true"]) {
+    background: var(--satrain-hover);
+  }
+  :where(.satrain-menu-item[data-highlighted="true"] > .satrain-icon) {
+    color: var(--satrain-fg);
+  }
+  :where(.satrain-menu-item:active) {
+    background: var(--satrain-active);
+  }
+  :where(.satrain-menu-item[aria-disabled="true"]) {
+    color: var(--satrain-fg-subtle);
+    background: transparent;
+    cursor: default;
+    opacity: 0.55;
+  }
+  /* Slash and inline menus pick a row by pointer movement: a resting pointer does not wash a second row. */
+  :where(.satrain-menu .satrain-menu-item:not([data-highlighted="true"]):hover) {
+    background: transparent;
+  }
+  /* The current choice carries a check; its words stay as readable as the others. */
+  :where(.satrain-menu-item[aria-checked="true"] > .satrain-icon:last-child) {
+    color: var(--satrain-accent);
+  }
+  :where(.satrain-tooltip) {
+    padding: 0.3125rem 0.5rem;
+    background: var(--satrain-tooltip-bg);
+    border-color: transparent;
+    border-radius: var(--satrain-radius-md);
+    box-shadow: var(--satrain-shadow-sm);
+    color: var(--satrain-tooltip-fg);
+    font-size: var(--satrain-text-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    pointer-events: none;
+    z-index: var(--satrain-z-toast);
+  }
+  :where(.satrain-portal) {
+    /* The top-layer host is a transparent, non-interactive full-viewport box. */
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+  }
+  /* With nothing open it is not there: Safari on a phone paints a strip behind its buttons for a box above the page. */
+  :where(.satrain-portal:empty) {
+    display: none;
+  }
+  :where(.satrain-portal > *) {
+    pointer-events: auto;
+  }
+  @keyframes satrain-pop {
+    from {
+      opacity: 0;
+      /* Individual transform properties: the inline \`transform\` carries the position and must not be overridden. */
+      translate: var(--_side, 0) var(--_from, -4px);
+      scale: 0.97;
+    }
+  }
+
+  /* Form controls inside popovers */
+  :where(.satrain-field) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--satrain-space-1);
+  }
+  :where(.satrain-field > label) {
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+    font-weight: 600;
+  }
+  :where(.satrain-input) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--satrain-control-md);
+    padding-inline: var(--satrain-space-3);
+    background: var(--satrain-bg);
+    border: var(--satrain-border-width) solid var(--satrain-border-strong);
+    border-radius: var(--satrain-radius-md);
+  }
+  /* A field for a few lines is as tall as its lines and grows with them; no corner to pull. */
+  :where(textarea.satrain-input) {
+    field-sizing: content;
+    block-size: auto;
+    min-block-size: calc(2lh + 2 * var(--satrain-space-2));
+    max-block-size: calc(8lh + 2 * var(--satrain-space-2));
+    padding-block: var(--satrain-space-2);
+    line-height: var(--satrain-lh-normal);
+    resize: none;
+  }
+  /* iOS zooms the page into a field whose text is under 16 px. */
+  @media (pointer: coarse) {
+    :where(.satrain-input) {
+      font-size: max(1rem, 16px);
+    }
+  }
+  /* One calm ring: the border turns accent and thickens by a hairline. No gap ring around it (that read as a double ring). */
+  :where(.satrain-input:focus, .satrain-input:focus-visible) {
+    border-color: var(--satrain-accent);
+    box-shadow: 0 0 0 var(--satrain-border-width) var(--satrain-accent);
+    outline: none;
+  }
+  :where(.satrain-input[aria-invalid="true"]) {
+    border-color: var(--satrain-danger);
+  }
+  :where(.satrain-field-error) {
+    color: var(--satrain-danger);
+    font-size: var(--satrain-text-xs);
+  }
+  :where(.satrain-field-hint) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--satrain-space-2);
+    color: var(--satrain-fg-muted);
+    font-size: var(--satrain-text-xs);
+  }
+  /* A warning is read, not shouted: words in the page's ink after the yellow sign, no frame. */
+  :where(.satrain-chip[data-tone="warning"]) {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: baseline;
+    color: var(--satrain-fg);
+    font-size: var(--satrain-text-sm);
+  }
+  :where(.satrain-chip[data-tone="warning"])::before {
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    translate: 0 -0.1em;
+    background: var(--satrain-sign);
+    border-radius: var(--satrain-radius-full);
+    corner-shape: round;
+    content: "";
+  }
+  :where(.satrain-row) {
+    display: flex;
+    gap: var(--satrain-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    margin-block-start: var(--satrain-space-3);
+  }
+  /* One line: the address takes what the buttons leave. */
+  :where(.satrain-link) {
+    inline-size: min(23rem, 100%);
+  }
+  /* A link that is there already has two buttons more: its address keeps its room. */
+  :where(.satrain-link:has([data-icon-only])) {
+    inline-size: min(28rem, 100%);
+  }
+  :where(.satrain-link .satrain-btn) {
+    flex: none;
+  }
+  /* A row that opens its container (the link popover's address line) has nothing above it to space from. */
+  :where(.satrain-row:first-child) {
+    margin-block-start: 0;
+  }
+  /* On paper there is the document, and nothing to press. */
+  @media print {
+    :where(.satrain-portal, .satrain-toolbar, .satrain-status, .satrain-find) {
+      display: none;
+    }
+  }
+}
